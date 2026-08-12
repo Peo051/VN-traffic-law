@@ -31,10 +31,22 @@ RE_CLAUSE_OCR_PREFIX = re.compile(
 )
 RE_CLAUSE_OCR_COMMA = re.compile(r"^(?P<number>\d+),\s*(?P<body>.*)$")
 RE_POINT = re.compile(r"^([a-zđĐ])[\)\.]\s*(.*)$", re.IGNORECASE)
+RE_POINT_OCR_GLYPH = re.compile(
+    r"^[„\.,;:_*#\-—_]*\s*(?P<glyph>[©ø4])\)\s*(?P<body>.*)$",
+    re.IGNORECASE,
+)
 
 OCR_CLAUSE_NUMBER_GLYPHS = {
     "§": 8,
 }
+
+OCR_POINT_GLYPHS = {
+    "©": "c",
+    "4": "d",
+    "ø": "g",
+}
+
+POINT_SEQUENCE = ("a", "b", "c", "d", "đ", "e", "g", "h", "i", "k", "l", "m", "n")
 
 # Body citation filter
 RE_BODY_CITATION = re.compile(r"^(của|tại|theo|về|được|nêu)\s+(Luật|Nghị định|Thông tư|Quy định|Khoản|Điều)\b", re.IGNORECASE)
@@ -61,7 +73,7 @@ class StructuralParser:
         if stripped.startswith("bỏ "):
             return True
         folded = StructuralParser._ascii_fold(stripped)
-        if re.match(r"^bo+\s+sung\b", folded):
+        if re.match(r"^b[eo]+\s+sung\b", folded):
             return True
         return folded.startswith((
             "sua ",
@@ -93,6 +105,13 @@ class StructuralParser:
     def looks_like_signature_footer(text: str) -> bool:
         """Detect the promulgation footer that terminates operative legal text."""
         return StructuralParser._ascii_fold(text).strip().startswith("noi nhan")
+
+    @staticmethod
+    def looks_like_enactment_footer(text: str) -> bool:
+        """Detect a signed-law enactment attestation after the final provision."""
+        return StructuralParser._ascii_fold(text).strip().startswith(
+            "luat nay duoc quoc hoi"
+        )
 
     @staticmethod
     def strip_opening_quote(line: str) -> str:
@@ -207,6 +226,45 @@ class StructuralParser:
             pt_ltr = m.group(1).lower()
             return pt_ltr, m.group(2).strip()
         return None
+
+    @staticmethod
+    def match_ocr_point(
+        line: str,
+        expected_point: Optional[str],
+    ) -> Optional[Tuple[str, str]]:
+        """Recover a point label only when its glyph matches the next sequence slot."""
+        if expected_point is None:
+            return None
+        match = RE_POINT_OCR_GLYPH.match(line.strip())
+        if not match:
+            return None
+        recovered = OCR_POINT_GLYPHS.get(match.group("glyph").lower())
+        if recovered != expected_point:
+            return None
+        return recovered, match.group("body").strip()
+
+    @staticmethod
+    def next_point(point: Optional[str]) -> Optional[str]:
+        if point is None:
+            return POINT_SEQUENCE[0]
+        normalized = point.lower()
+        try:
+            index = POINT_SEQUENCE.index(normalized)
+        except ValueError:
+            return None
+        if index + 1 >= len(POINT_SEQUENCE):
+            return None
+        return POINT_SEQUENCE[index + 1]
+
+    @staticmethod
+    def point_follows(candidate: str, expected: Optional[str]) -> bool:
+        """Return whether candidate occurs later than the expected sequence slot."""
+        if expected is None:
+            return False
+        try:
+            return POINT_SEQUENCE.index(candidate.lower()) > POINT_SEQUENCE.index(expected)
+        except ValueError:
+            return False
 
     @staticmethod
     def normalize_point_id(point_str: str) -> str:

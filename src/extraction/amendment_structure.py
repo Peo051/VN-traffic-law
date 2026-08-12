@@ -22,8 +22,13 @@ QUOTED_HEADING_ISSUES = (
     "quoted_point_heading_ignored",
 )
 
+PAYLOAD_POINT_ISSUE = "payload_point_heading_ignored"
+
 RECOVERY_ISSUES = (
+    "ocr_quote_boundary_recovered",
+    "ocr_clause_heading_recovered",
     "ocr_outer_clause_number_recovered",
+    "ocr_outer_point_letter_recovered",
     "payload_boundary_inferred",
     "payload_to_outer_transition_recovered",
 )
@@ -114,6 +119,10 @@ def audit_amendment_document(
             review_by_article[match.group(1).lower()] += 1
 
     gold_articles = _gold_articles(gold, document_id)
+    gold_document = gold.get("documents", {}).get(document_id, {})
+    all_outer_clauses_have_point_gold = (
+        gold_document.get("point_coverage") == "all_outer_clauses"
+    )
     all_articles = set(article_numbers) | set(gold_articles)
     articles: List[Dict[str, Any]] = []
     blocking_errors: List[str] = []
@@ -131,6 +140,7 @@ def audit_amendment_document(
         expected_points: Dict[str, List[str]] = {}
         actual_points: Dict[str, List[str]] = {}
         point_mismatches: Dict[str, Dict[str, List[str]]] = {}
+        point_regions: List[Dict[str, Any]] = []
         expected_source_pages: Optional[List[int]] = None
         actual_source_pages: Optional[List[int]] = article_pages.get(article)
         source_page_mismatch = False
@@ -138,10 +148,16 @@ def audit_amendment_document(
             expected = list(gold_region.get("outer_clauses", []))
             missing = [value for value in expected if value not in sequence]
             unexpected = [value for value in sequence if value not in expected]
-            expected_points = {
+            if all_outer_clauses_have_point_gold:
+                expected_points = {str(clause): [] for clause in expected}
+            expected_points.update({
                 str(clause): list(values)
                 for clause, values in gold_region.get("outer_points", {}).items()
-            }
+            })
+            expected_points.update({
+                str(clause): list(region.get("outer_points", []))
+                for clause, region in gold_region.get("clauses", {}).items()
+            })
             actual_points = {
                 clause: points.get((article, int(clause)), [])
                 for clause in expected_points
@@ -154,6 +170,28 @@ def audit_amendment_document(
                 for clause in expected_points
                 if actual_points[clause] != expected_points[clause]
             }
+            point_regions = [
+                {
+                    "article": article,
+                    "clause": clause,
+                    "expected": expected_points[clause],
+                    "actual": actual_points[clause],
+                    "missing": [
+                        value for value in expected_points[clause]
+                        if value not in actual_points[clause]
+                    ],
+                    "unexpected": [
+                        value for value in actual_points[clause]
+                        if value not in expected_points[clause]
+                    ],
+                    "status": (
+                        "PASS"
+                        if actual_points[clause] == expected_points[clause]
+                        else "FAIL"
+                    ),
+                }
+                for clause in expected_points
+            ]
             expected_source_pages = list(gold_region.get("source_pages", []))
             source_page_mismatch = actual_source_pages != expected_source_pages
             gold_status = (
@@ -161,7 +199,6 @@ def audit_amendment_document(
                 if (
                     sequence == expected
                     and not duplicates
-                    and not point_mismatches
                     and not source_page_mismatch
                 )
                 else "FAIL"
@@ -171,9 +208,19 @@ def audit_amendment_document(
                     f"{document_id} Article {article} gold mismatch: "
                     f"expected {expected}, actual {sequence}, missing {missing}, "
                     f"unexpected {unexpected}, duplicates {duplicates}, "
-                    f"point_mismatches {point_mismatches}, source_pages "
+                    f"source_pages "
                     f"expected {expected_source_pages}, actual {actual_source_pages}"
                 )
+            for point_region in point_regions:
+                if point_region["status"] == "FAIL":
+                    blocking_errors.append(
+                        f"{document_id} Article {article} Clause "
+                        f"{point_region['clause']} structural gold point mismatch: "
+                        f"expected {point_region['expected']}, "
+                        f"actual {point_region['actual']}, "
+                        f"missing {point_region['missing']}, "
+                        f"unexpected {point_region['unexpected']}"
+                    )
         elif duplicates:
             blocking_errors.append(
                 f"{document_id} Article {article} has duplicate outer clauses {duplicates}"
@@ -192,6 +239,7 @@ def audit_amendment_document(
             "expected_outer_points": expected_points,
             "actual_outer_points": actual_points,
             "point_mismatches": point_mismatches,
+            "point_regions": point_regions,
             "expected_source_pages": expected_source_pages,
             "actual_source_pages": actual_source_pages,
             "source_page_mismatch": source_page_mismatch,
@@ -216,6 +264,29 @@ def audit_amendment_document(
         "point_mismatch_count": sum(
             len(article["point_mismatches"]) for article in gold_rows
         ),
+        "point_region_count": sum(
+            len(article["point_regions"]) for article in gold_rows
+        ),
+        "point_regions_passed": sum(
+            point["status"] == "PASS"
+            for article in gold_rows
+            for point in article["point_regions"]
+        ),
+        "point_regions_failed": sum(
+            point["status"] == "FAIL"
+            for article in gold_rows
+            for point in article["point_regions"]
+        ),
+        "missing_gold_point_count": sum(
+            len(point["missing"])
+            for article in gold_rows
+            for point in article["point_regions"]
+        ),
+        "unexpected_gold_point_count": sum(
+            len(point["unexpected"])
+            for article in gold_rows
+            for point in article["point_regions"]
+        ),
         "source_page_mismatch_count": sum(
             article["source_page_mismatch"] for article in gold_rows
         ),
@@ -225,6 +296,7 @@ def audit_amendment_document(
             issue_type: issue_counts.get(issue_type, 0)
             for issue_type in QUOTED_HEADING_ISSUES
         },
+        "payload_point_heading_ignored": issue_counts.get(PAYLOAD_POINT_ISSUE, 0),
         "recovery_counts": {
             issue_type: issue_counts.get(issue_type, 0)
             for issue_type in RECOVERY_ISSUES
@@ -257,7 +329,7 @@ def audit_amendment_corpus(
         for document in documents.values()
         for error in document["blocking_errors"]
     ]
-    matrix = [
+    article_matrix = [
         {
             "document": document_id,
             "article": article["article"],
@@ -274,12 +346,46 @@ def audit_amendment_corpus(
         for article in document["articles"]
         if article["gold_status"] is not None
     ]
+    point_matrix = [
+        {
+            "document": document_id,
+            "article": article["article"],
+            "clause": point["clause"],
+            "expected": point["expected"],
+            "actual": point["actual"],
+            "missing": point["missing"],
+            "unexpected": point["unexpected"],
+            "status": point["status"],
+        }
+        for document_id, document in documents.items()
+        for article in document["articles"]
+        if article["gold_status"] is not None
+        for point in article["point_regions"]
+    ]
+    article_passed = sum(row["status"] == "PASS" for row in article_matrix)
+    point_passed = sum(row["status"] == "PASS" for row in point_matrix)
+    article_failed = sum(row["status"] == "FAIL" for row in article_matrix)
+    point_failed = sum(row["status"] == "FAIL" for row in point_matrix)
     return {
         "documents": documents,
-        "structural_gold_regions": len(matrix),
-        "structural_gold_passed": sum(row["status"] == "PASS" for row in matrix),
-        "structural_gold_failed": sum(row["status"] == "FAIL" for row in matrix),
-        "matrix": matrix,
+        "structural_gold_articles": len(article_matrix),
+        "structural_gold_clauses": sum(
+            len(row["expected_outer_clauses"]) for row in article_matrix
+        ),
+        "structural_gold_point_regions": len(point_matrix),
+        "structural_gold_regions": len(article_matrix) + len(point_matrix),
+        "structural_gold_articles_passed": article_passed,
+        "structural_gold_articles_failed": article_failed,
+        "structural_gold_points_passed": point_passed,
+        "structural_gold_points_failed": point_failed,
+        "structural_gold_passed": article_passed + point_passed,
+        "structural_gold_failed": article_failed + point_failed,
+        "unexpected_gold_points": sum(
+            len(row["unexpected"]) for row in point_matrix
+        ),
+        "missing_gold_points": sum(len(row["missing"]) for row in point_matrix),
+        "matrix": article_matrix,
+        "point_matrix": point_matrix,
         "blocking_errors": blocking_errors,
         "status": "PASS" if not blocking_errors else "FAIL",
     }

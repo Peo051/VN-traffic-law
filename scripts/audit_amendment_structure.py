@@ -6,6 +6,10 @@ import os
 import sys
 
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
@@ -49,6 +53,19 @@ def main() -> int:
         )
 
     print()
+    print("Point Gold Matrix")
+    print("document | article | clause | expected_points | actual_points | missing | unexpected | status")
+    for row in audit["point_matrix"]:
+        expected = ",".join(row["expected"]) or "none"
+        actual = ",".join(row["actual"]) or "none"
+        missing = ",".join(row["missing"]) or "-"
+        unexpected = ",".join(row["unexpected"]) or "-"
+        print(
+            f"{row['document']} | ART_{row['article']} | CL_{row['clause']} | "
+            f"{expected} | {actual} | {missing} | {unexpected} | {row['status']}"
+        )
+
+    print()
     print("Full amendment-document audit summary")
     print()
     for document_id in AMENDMENT_DOCUMENT_IDS:
@@ -62,15 +79,22 @@ def main() -> int:
             f"unexpected={document['unexpected_outer_clause_count']}; "
             f"duplicates={document['duplicate_clause_count']}; "
             f"point_mismatches={document['point_mismatch_count']}; "
+            f"point_regions={document['point_region_count']}; "
+            f"payload_points_ignored={document['payload_point_heading_ignored']}; "
             f"source_page_mismatches={document['source_page_mismatch_count']}; "
             f"recovered_ocr={recovery['ocr_outer_clause_number_recovered']}; "
             f"payload_headings_ignored={sum(quoted.values())}; "
             f"blocking={len(document['blocking_errors'])}; status={document['status']}"
         )
     print()
-    print(f"Structural gold regions: {audit['structural_gold_regions']}")
+    print(f"Structural gold Articles:      {audit['structural_gold_articles']}")
+    print(f"Structural gold Clauses:       {audit['structural_gold_clauses']}")
+    print(f"Structural gold Point regions: {audit['structural_gold_point_regions']}")
+    print(f"Structural gold regions:       {audit['structural_gold_regions']}")
     print(f"Structural gold passed:  {audit['structural_gold_passed']}")
     print(f"Structural gold failed:  {audit['structural_gold_failed']}")
+    print(f"Unexpected gold Points: {audit['unexpected_gold_points']}")
+    print(f"Missing gold Points:    {audit['missing_gold_points']}")
     print(f"Blocking errors: {len(audit['blocking_errors'])}")
     print(f"Structural audit: {audit['status']}")
     for error in audit["blocking_errors"]:

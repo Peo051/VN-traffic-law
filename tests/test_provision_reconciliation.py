@@ -2,6 +2,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from src.extraction.amendment_structure import (
+    audit_amendment_corpus,
+    load_amendment_structure_gold,
+)
 from src.extraction.reconciliation import evaluate_readiness
 
 
@@ -152,6 +156,65 @@ def test_nd241_article3_payload_preserved():
     article = provision_map()["ND_241_2026_ART_3"]
     assert "Điều 7. Điều chỉnh loại đường theo cấp quản lý" in article["text"]
     assert "5. Việc điều chuyên tài sản kết cấu hạ tầng đường bộ" in article["text"]
+
+
+def test_nd241_article5_exact_outer_clause_sequence():
+    assert [
+        record["hierarchy"]["clause"]
+        for record in article_clauses("ND_241_2026", "5")
+    ] == [1, 2]
+
+
+def test_nd241_article5_clause2_has_no_outer_points():
+    assert not [
+        record for record in document_records("ND_241_2026")
+        if record["provision_type"] == "point"
+        and record["parent_provision_id"] == "ND_241_2026_ART_5_CL_2"
+    ]
+
+
+def test_nd241_article5_target_points_not_promoted():
+    records = provision_map()
+    for point in ("A", "B", "C", "D"):
+        assert f"ND_241_2026_ART_5_CL_2_PT_{point}" not in records
+
+
+def test_nd241_article5_target_point_payload_preserved():
+    clause = provision_map()["ND_241_2026_ART_5_CL_2"]
+    assert all(
+        heading in clause["text"]
+        for heading in ("a) Đối với", "b) Đối với", "c) Đối với", "d) Đối với")
+    )
+
+
+def test_nd241_article5_clause2_empty_point_gold_is_enforced():
+    registry = read_json(ROOT / "metadata" / "documents.json")
+    per_document = {
+        document["document_id"]: document_records(document["document_id"])
+        for document in registry["documents"]
+    }
+    reviews = read_json(ROOT / "metadata" / "provision_review_required.json")
+    audit = audit_amendment_corpus(
+        per_document,
+        reviews,
+        load_amendment_structure_gold(str(ROOT)),
+    )
+    row = next(
+        row for row in audit["point_matrix"]
+        if row["document"] == "ND_241_2026"
+        and row["article"] == "5"
+        and row["clause"] == "2"
+    )
+    assert row == {
+        "document": "ND_241_2026",
+        "article": "5",
+        "clause": "2",
+        "expected": [],
+        "actual": [],
+        "missing": [],
+        "unexpected": [],
+        "status": "PASS",
+    }
 
 
 def test_nd241_article6_exact_outer_clause_sequence():

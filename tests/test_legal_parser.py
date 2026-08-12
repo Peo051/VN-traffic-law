@@ -376,6 +376,76 @@ def test_ascii_quote_payload_survives_stray_leading_quote_across_page():
     ) >= 6
 
 
+def test_unquoted_full_clause_payload_points_are_not_promoted():
+    doc_meta = {
+        "document_id": "ND_241_2026",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    text = """
+Điều 5. Sửa đổi, bổ sung Điều 10
+2. Bổ sung khoản 7 vào sau khoản 6 như sau:
+7. Target clause text
+a) target point A
+b) target point B
+c) target point C
+"""
+    page = PageData(
+        document_id="ND_241_2026",
+        logical_page=9,
+        source=PageSource(file="test.pdf", source_page=9, sequence=1),
+        extraction=PageExtractionMeta(method="ocr_fallback"),
+        raw_text=text,
+        normalized_text=text.strip(),
+    )
+
+    provisions, reviews = LegalParser(doc_meta).parse_pages([page])
+    clause = next(
+        provision for provision in provisions
+        if provision.provision_id == "ND_241_2026_ART_5_CL_2"
+    )
+    assert not any(provision.provision_type == "point" for provision in provisions)
+    assert all(value in clause.text for value in (
+        "a) target point A", "b) target point B", "c) target point C"
+    ))
+    payload_reviews = [
+        item for item in reviews
+        if item.issue_type == "payload_point_heading_ignored"
+    ]
+    assert len(payload_reviews) == 3
+    assert all(item.recovery["outer_clause"] == 2 for item in payload_reviews)
+
+
+def test_genuine_outer_amendment_points_are_retained():
+    doc_meta = {
+        "document_id": "ND_241_2026",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    text = """
+Điều 2. Sửa đổi, bổ sung Điều 9
+2. Sửa đổi một số điểm như sau:
+a) Thay cụm từ cũ bằng cụm từ mới;
+b) Bỏ cụm từ không còn phù hợp.
+"""
+    page = PageData(
+        document_id="ND_241_2026",
+        logical_page=2,
+        source=PageSource(file="test.pdf", source_page=2, sequence=1),
+        extraction=PageExtractionMeta(method="native_text"),
+        raw_text=text,
+        normalized_text=text.strip(),
+    )
+
+    provisions, _ = LegalParser(doc_meta).parse_pages([page])
+    assert [
+        provision.hierarchy.point for provision in provisions
+        if provision.provision_type == "point"
+    ] == ["a", "b"]
+
+
 def test_punctuation_prefixed_expected_outer_clause_is_recovered():
     doc_meta = {
         "document_id": "ND_241_2026",

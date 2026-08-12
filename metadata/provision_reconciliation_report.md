@@ -6,10 +6,10 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 
 | metric | old report | actual before | corrected after |
 |---|---:|---:|---:|
-| legal provisions | 4737 | 4737 | 4731 |
+| legal provisions | 4737 | 4737 | 4726 |
 | articles | 432 | 432 | 432 |
 | clauses | 1921 | 1921 | 1937 |
-| points | 2384 | 2384 | 2362 |
+| points | 2384 | 2384 | 2357 |
 | QCVN nodes | 97 | 97 | 97 |
 | appendix nodes | 1 | 1 | 1 |
 
@@ -37,7 +37,7 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 - Duplicate after correction: `[]`
 - Root cause: OCR omitted an opening amendment-payload quote, so its inner Clause 6 was promoted and later genuine outer clauses were rejected as out of order.
 - Parser fix: Combined amendment payload-introduction context, quote-closure lookahead, operation-heading detection, and expected sequence recovery.
-- Quoted structures ignored: `{'quoted_article_heading_ignored': 24, 'quoted_clause_heading_ignored': 161, 'quoted_point_heading_ignored': 281}`
+- Quoted structures ignored: `{'quoted_article_heading_ignored': 24, 'quoted_clause_heading_ignored': 161, 'quoted_point_heading_ignored': 280}`
 
 ## Per-document Final Table
 
@@ -51,9 +51,9 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 | ND_165_2024 | 144 | 70 | 269 | 408 | 0 | 747 | 0 | 1 | 158 | 1 | 0 |
 | ND_168_2024 | 111 | 55 | 308 | 708 | 0 | 1071 | 0 | 0 | 140 | 0 | 0 |
 | LAW_112_2025 | 52 | 58 | 266 | 289 | 0 | 613 | 0 | 0 | 81 | 0 | 0 |
-| LAW_118_2025 | 28 | 11 | 123 | 82 | 0 | 216 | 0 | 0 | 212 | 0 | 0 |
-| ND_238_2026 | 14 | 21 | 47 | 9 | 0 | 77 | 0 | 0 | 126 | 0 | 0 |
-| ND_241_2026 | 77 | 28 | 62 | 29 | 0 | 119 | 0 | 0 | 278 | 0 | 0 |
+| LAW_118_2025 | 28 | 11 | 123 | 80 | 0 | 214 | 0 | 0 | 226 | 0 | 0 |
+| ND_238_2026 | 14 | 21 | 47 | 8 | 0 | 76 | 0 | 0 | 128 | 0 | 0 |
+| ND_241_2026 | 77 | 28 | 62 | 27 | 0 | 117 | 0 | 0 | 285 | 0 | 0 |
 
 ## Status
 

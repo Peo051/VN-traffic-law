@@ -25,9 +25,14 @@ class LegalParser:
     canonical hierarchy.
     """
 
-    VERSION = "0.7"
+    VERSION = "0.8"
     QUOTE_AWARE_DOCUMENTS = frozenset({
         "LAW_112_2025",
+        "LAW_118_2025",
+        "ND_238_2026",
+        "ND_241_2026",
+    })
+    NESTED_POINT_AWARE_DOCUMENTS = frozenset({
         "LAW_118_2025",
         "ND_238_2026",
         "ND_241_2026",
@@ -290,6 +295,7 @@ class LegalParser:
         current_point: Optional[Dict[str, Any]] = None
         seen_clause_numbers: Set[int] = set()
         seen_point_ids: Set[str] = set()
+        last_point_letter: Optional[str] = None
         last_clause_number = 0
         recovered_quote_end: Optional[int] = None
         payload_mode: Optional[str] = None
@@ -348,6 +354,44 @@ class LegalParser:
                     "The structural-looking line is inside deterministic quoted "
                     "amendment payload and is not part of the outer hierarchy."
                 ),
+            ))
+
+        def record_payload_point_heading(
+            line: str,
+            page: PageData,
+            *,
+            reason: str,
+        ) -> None:
+            point = StructuralParser.match_quoted_point(line)
+            if point is None or current_clause is None:
+                return
+            normalized_heading = f"{point[0]}) {point[1]}".rstrip()
+            review_items.append(ReviewItem(
+                document_id=self.doc_id,
+                source_file=page.source.file,
+                page=page.logical_page,
+                issue_type="payload_point_heading_ignored",
+                severity="info",
+                context=line,
+                parser_decision=f"preserved_in_{current_clause['provision_id']}",
+                reason=(
+                    "The outer Clause announces a replacement/addition payload, "
+                    "while this Point is target text rather than an outer Point."
+                ),
+                recovery={
+                    "event": "payload_point_heading_ignored",
+                    "document_id": self.doc_id,
+                    "article": (
+                        current_article["article_number"]
+                        if current_article else None
+                    ),
+                    "outer_clause": current_clause["clause_number"],
+                    "raw_heading": line,
+                    "normalized_heading": normalized_heading,
+                    "source_page": page.logical_page,
+                    "reason": reason,
+                    "confidence": 1.0,
+                },
             ))
 
         def finalize_point() -> None:
@@ -451,7 +495,13 @@ class LegalParser:
                 continue
             if (
                 self.doc_id in self.QUOTE_AWARE_DOCUMENTS
-                and StructuralParser.looks_like_signature_footer(line)
+                and (
+                    StructuralParser.looks_like_signature_footer(line)
+                    or (
+                        self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                        and StructuralParser.looks_like_enactment_footer(line)
+                    )
+                )
             ):
                 finalize_article()
                 document_body_ended = True
@@ -471,6 +521,7 @@ class LegalParser:
                 self._extend_source(current_article, page)
                 seen_clause_numbers = set()
                 seen_point_ids = set()
+                last_point_letter = None
                 last_clause_number = 0
                 recovered_quote_end = None
                 payload_mode = None
@@ -532,7 +583,14 @@ class LegalParser:
                         line,
                         expected_number=last_clause_number + 1,
                     )
-                if not (
+                reset_point = StructuralParser.match_point(line)
+                resumes_outer_point = bool(
+                    current_clause is not None
+                    and reset_point is not None
+                    and self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                    and StructuralParser.looks_like_amendment_heading(reset_point[1])
+                )
+                if not resumes_outer_point and not (
                     reset_clause
                     and reset_clause[0] == last_clause_number + 1
                     and StructuralParser.looks_like_amendment_heading(reset_clause[1])
@@ -544,6 +602,11 @@ class LegalParser:
                     continue
                 quoted = False
                 record["quoted"] = False
+                resumed_outer = (
+                    f"point_{reset_point[0]}"
+                    if resumes_outer_point and reset_point is not None
+                    else f"clause_{reset_clause[0]}"
+                )
                 review_items.append(ReviewItem(
                     document_id=self.doc_id,
                     source_file=page.source.file,
@@ -551,7 +614,7 @@ class LegalParser:
                     issue_type="ocr_quote_boundary_recovered",
                     severity="info",
                     context=line,
-                    parser_decision=f"resumed_outer_clause_{reset_clause[0]}",
+                    parser_decision=f"resumed_outer_{resumed_outer}",
                     reason=(
                         "The next expected outer amendment operation closes a stale "
                         "OCR quote state whose source closing mark was omitted."
@@ -564,7 +627,7 @@ class LegalParser:
                     issue_type="payload_to_outer_transition_recovered",
                     severity="info",
                     context=line,
-                    parser_decision=f"resumed_outer_clause_{reset_clause[0]}",
+                    parser_decision=f"resumed_outer_{resumed_outer}",
                     reason=(
                         "Expected numbering and amendment-operation wording identify "
                         "a genuine outer clause after payload."
@@ -591,7 +654,17 @@ class LegalParser:
                     and payload_clause[0] == last_clause_number + 1
                     and StructuralParser.looks_like_amendment_heading(payload_clause[1])
                 ):
-                    record_quoted_heading(line, page)
+                    if (
+                        self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                        and StructuralParser.match_quoted_point(line)
+                    ):
+                        record_payload_point_heading(
+                            line,
+                            page,
+                            reason="inferred_clause_payload_state",
+                        )
+                    else:
+                        record_quoted_heading(line, page)
                     append_to(current_point, line, page, True)
                     append_to(current_clause, line, page, True)
                     append_to(current_article, line, page, True)
@@ -773,25 +846,128 @@ class LegalParser:
                     append_to(current_article, canonical_line, page, False)
                     seen_clause_numbers.add(clause_number)
                     seen_point_ids = set()
+                    last_point_letter = None
                     last_clause_number = clause_number
                     continue
 
             point_match = StructuralParser.match_point(line)
+            expected_point = StructuralParser.next_point(last_point_letter)
+            if (
+                point_match is None
+                and current_clause is not None
+                and self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+            ):
+                point_match = StructuralParser.match_ocr_point(line, expected_point)
+                if point_match is not None:
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="ocr_outer_point_letter_recovered",
+                        severity="info",
+                        context=line,
+                        parser_decision=f"normalized_to_outer_point_{point_match[0]}",
+                        reason=(
+                            "The OCR glyph maps to the next expected outer Point and "
+                            "the surrounding source hierarchy supports a point heading."
+                        ),
+                        recovery={
+                            "event": "ocr_outer_point_letter_recovered",
+                            "document_id": self.doc_id,
+                            "article": (
+                                current_article["article_number"]
+                                if current_article else None
+                            ),
+                            "outer_clause": current_clause["clause_number"],
+                            "raw_heading": line,
+                            "normalized_heading": f"{point_match[0]}) {point_match[1]}",
+                            "source_page": page.logical_page,
+                            "reason": "next_outer_point_sequence_and_source_glyph",
+                            "confidence": 1.0,
+                        },
+                    ))
             if point_match and current_clause is not None:
-                point_letter = point_match[0]
+                point_letter, point_body = point_match
+                current_heading = current_clause["lines"][0]
+                current_intro = StructuralParser.match_clause(current_heading)
+                introduces_payload = bool(
+                    current_intro
+                    and StructuralParser.looks_like_payload_introducer(current_intro[1])
+                )
+                is_amendment_operation = StructuralParser.looks_like_amendment_heading(
+                    point_body
+                )
+
+                if (
+                    self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                    and last_point_letter is not None
+                    and expected_point is not None
+                    and point_letter.lower() != expected_point
+                    and StructuralParser.point_follows(point_letter, expected_point)
+                    and (not introduces_payload or is_amendment_operation)
+                ):
+                    raw_heading = line
+                    point_letter = expected_point
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="ocr_outer_point_letter_recovered",
+                        severity="info",
+                        context=raw_heading,
+                        parser_decision=f"normalized_to_outer_point_{point_letter}",
+                        reason=(
+                            "A later OCR point letter was normalized to the next expected "
+                            "outer Point using sequence and hierarchy context."
+                        ),
+                        recovery={
+                            "event": "ocr_outer_point_letter_recovered",
+                            "document_id": self.doc_id,
+                            "article": (
+                                current_article["article_number"]
+                                if current_article else None
+                            ),
+                            "outer_clause": current_clause["clause_number"],
+                            "raw_heading": raw_heading,
+                            "normalized_heading": f"{point_letter}) {point_body}",
+                            "source_page": page.logical_page,
+                            "reason": "next_outer_point_sequence_and_hierarchy_context",
+                            "confidence": 1.0,
+                        },
+                    ))
+
+                if (
+                    self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                    and introduces_payload
+                    and not is_amendment_operation
+                ):
+                    record_payload_point_heading(
+                        line,
+                        page,
+                        reason="payload_introducer_and_nonoperation_point_heading",
+                    )
+                    append_to(current_point, line, page, True)
+                    append_to(current_clause, line, page, True)
+                    append_to(current_article, line, page, True)
+                    continue
+
                 point_suffix = StructuralParser.normalize_point_id(point_letter)
                 if point_suffix not in seen_point_ids:
                     finalize_point()
+                    canonical_line = line
+                    if point_letter != point_match[0]:
+                        canonical_line = f"{point_letter}) {point_body}".rstrip()
                     current_point = {
                         "point_letter": point_letter,
-                        "lines": [line],
+                        "lines": [canonical_line],
                         "source_spans": [],
                         "contains_amendment_payload": False,
                     }
                     self._extend_source(current_point, page)
-                    append_to(current_clause, line, page, False)
-                    append_to(current_article, line, page, False)
+                    append_to(current_clause, canonical_line, page, False)
+                    append_to(current_article, canonical_line, page, False)
                     seen_point_ids.add(point_suffix)
+                    last_point_letter = point_letter.lower()
                     continue
 
             append_to(current_point, line, page, False)
