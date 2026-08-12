@@ -42,7 +42,7 @@ def main():
     else:
         doc_ids = pipeline.resolver.get_all_document_ids()
 
-    print(f"Starting Legal Provision Extraction Pipeline v0.1 for {len(doc_ids)} documents...\n", flush=True)
+    print(f"Starting Legal Provision Extraction Pipeline v{pipeline.VERSION} for {len(doc_ids)} documents...\n", flush=True)
     report = pipeline.run_documents(doc_ids, force=args.force)
 
     totals = report.get("dataset_totals", {})
@@ -53,10 +53,13 @@ def main():
     print(f"Total pages:         {totals.get('pages', 0)}", flush=True)
     print(f"Native pages:        {totals.get('pages_native_text', 0)}", flush=True)
     print(f"OCR pages:           {totals.get('pages_ocr', 0)}", flush=True)
+    print(f"Legal provisions:    {totals.get('legal_provision_records', 0)}", flush=True)
     print(f"Articles parsed:     {totals.get('articles', 0)}", flush=True)
     print(f"Clauses parsed:      {totals.get('clauses', 0)}", flush=True)
     print(f"Points parsed:       {totals.get('points', 0)}", flush=True)
-    print(f"Review items:        {totals.get('review_items', 0)}", flush=True)
+    print(f"QCVN nodes:          {totals.get('qcvn_nodes', 0)}", flush=True)
+    print(f"Appendix nodes:      {totals.get('appendix_nodes', 0)}", flush=True)
+    print(f"Review items:        {totals.get('review_items_total', 0)}", flush=True)
     print("-" * 50, flush=True)
 
 if __name__ == "__main__":

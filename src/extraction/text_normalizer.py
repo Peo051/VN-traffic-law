@@ -11,6 +11,8 @@ import unicodedata
 from typing import List, Dict, Any
 
 class TextNormalizer:
+    VERSION = "0.2"
+
     def __init__(self):
         # QCVN & PDF extraction artifact replacements
         self.artifact_replacements = [
@@ -32,7 +34,12 @@ class TextNormalizer:
         # 2. Normalize line endings (CRLF / CR -> LF)
         text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-        # 3. Clean line by line
+        # 3. PDF text layers frequently use C0 control characters as visual
+        # word separators. Preserve line breaks but normalize the other
+        # controls to spaces so legal headings remain machine-readable.
+        text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", text)
+
+        # 4. Clean line by line
         lines = text.split("\n")
         cleaned_lines = []
 

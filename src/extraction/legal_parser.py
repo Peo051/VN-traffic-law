@@ -1,18 +1,38 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Legal Parser for Legal Provision Extraction Pipeline v0.1.
-Parses Vietnamese laws, decrees, and circulars into canonical LegalProvision records.
-Supports quote tracking to prevent embedded quoted text from creating duplicate clauses/points.
-"""
+"""Deterministic parser for Vietnamese legal article hierarchies."""
 
-from typing import List, Dict, Any, Optional, Tuple
+import re
+from typing import Any, Dict, List, Optional, Set, Tuple
+
 from src.extraction.models import (
-    PageData, LegalProvision, Hierarchy, SourceSpan, TemporalInfo, ParseMeta, ReviewItem
+    Hierarchy,
+    LegalProvision,
+    PageData,
+    ParseMeta,
+    ReviewItem,
+    SourceSpan,
+    TemporalInfo,
 )
 from src.extraction.structural_parser import StructuralParser
 
+
 class LegalParser:
+    """Parse canonical outer Articles, Clauses, and Points.
+
+    Amendment payloads remain verbatim inside their outer provision text, but
+    quoted replacement headings are not promoted into the amendment document's
+    canonical hierarchy.
+    """
+
+    VERSION = "0.4"
+    QUOTE_AWARE_DOCUMENTS = frozenset({
+        "LAW_112_2025",
+        "LAW_118_2025",
+        "ND_238_2026",
+        "ND_241_2026",
+    })
+
     def __init__(self, doc_metadata: Dict[str, Any]):
         self.doc_metadata = doc_metadata
         self.doc_id = doc_metadata["document_id"]
@@ -20,371 +40,431 @@ class LegalParser:
         self.doc_effective_to = doc_metadata.get("effective_to")
         self.effective_exceptions = doc_metadata.get("effective_exceptions", [])
 
+    @staticmethod
+    def _article_number_parts(article_number: str) -> Tuple[int, str]:
+        match = re.fullmatch(r"(\d+)([a-z]?)", article_number, re.IGNORECASE)
+        if not match:
+            return -1, ""
+        return int(match.group(1)), match.group(2).lower()
+
+    @staticmethod
+    def _quote_state(line: str, in_quote: bool) -> Tuple[bool, bool]:
+        stripped = line.lstrip()
+        if in_quote:
+            closes_typographic = "”" in line
+            closes_ascii = '"' in line
+            return True, not (closes_typographic or closes_ascii)
+
+        starts_typographic = stripped.startswith("“")
+        starts_ascii = stripped.startswith('"')
+        if not starts_typographic and not starts_ascii:
+            return False, False
+
+        if starts_typographic:
+            return True, "”" not in stripped[1:]
+        return True, stripped[1:].count('"') == 0
+
+    def _flatten_lines(self, pages: List[PageData]) -> List[Dict[str, Any]]:
+        records: List[Dict[str, Any]] = []
+        in_quote = False
+        quote_aware = self.doc_id in self.QUOTE_AWARE_DOCUMENTS
+        for page in pages:
+            for raw_line in page.normalized_text.split("\n"):
+                line = raw_line.strip()
+                if not line:
+                    continue
+                if quote_aware:
+                    quoted, in_quote = self._quote_state(line, in_quote)
+                else:
+                    quoted, in_quote = False, False
+                records.append({
+                    "page": page,
+                    "line": line,
+                    "quoted": quoted,
+                    "starts_quote": line.lstrip().startswith(('"', "“", "”")),
+                })
+        return records
+
+    def _select_canonical_articles(
+        self,
+        records: List[Dict[str, Any]],
+        review_items: List[ReviewItem],
+    ) -> Set[int]:
+        candidates: List[Tuple[int, str, str]] = []
+        for index, record in enumerate(records):
+            if record["starts_quote"]:
+                continue
+            match = StructuralParser.match_article(record["line"])
+            if match:
+                candidates.append((index, match[0], match[1]))
+
+        accepted: Set[int] = set()
+        last_number = 0
+        last_suffix = ""
+        started = False
+        has_article_one = any(
+            self._article_number_parts(article_number) == (1, "")
+            for _record_index, article_number, _title in candidates
+        )
+
+        for candidate_index, (record_index, article_number, _title) in enumerate(candidates):
+            number, suffix = self._article_number_parts(article_number)
+            accept = False
+            gap = False
+
+            if not started:
+                accept = (number == 1 and not suffix) or not has_article_one
+            elif suffix:
+                accept = number == last_number and suffix > last_suffix
+            elif number == last_number + 1:
+                accept = True
+            elif number > last_number + 1:
+                next_number = None
+                if candidate_index + 1 < len(candidates):
+                    next_number, _ = self._article_number_parts(candidates[candidate_index + 1][1])
+                # Recover from a single OCR-missed heading only when the next
+                # candidate confirms a continuing outer sequence.
+                if number - last_number <= 2 and next_number == number + 1:
+                    accept = True
+                    gap = True
+
+            if accept:
+                accepted.add(record_index)
+                started = True
+                last_number = number
+                last_suffix = suffix
+                if gap:
+                    page = records[record_index]["page"]
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="article_sequence_gap",
+                        severity="warning",
+                        context=f"Accepted Article {article_number} after an OCR-visible numbering gap.",
+                        parser_decision="accepted_with_sequence_gap",
+                        reason="The following heading confirmed the canonical outer sequence.",
+                    ))
+                continue
+
+            page = records[record_index]["page"]
+            review_items.append(ReviewItem(
+                document_id=self.doc_id,
+                source_file=page.source.file,
+                page=page.logical_page,
+                issue_type="noncanonical_article_heading",
+                severity="info",
+                context=records[record_index]["line"],
+                parser_decision="preserved_as_parent_text",
+                reason="Heading is quoted, duplicated, out of sequence, or a body citation.",
+            ))
+
+        return accepted
+
+    def _apply_canonical_quote_resets(
+        self,
+        records: List[Dict[str, Any]],
+        canonical_article_lines: Set[int],
+    ) -> None:
+        if self.doc_id not in self.QUOTE_AWARE_DOCUMENTS:
+            return
+        in_quote = False
+        for index, record in enumerate(records):
+            if index in canonical_article_lines:
+                record["quoted"] = False
+                in_quote = False
+                continue
+            record["quoted"], in_quote = self._quote_state(record["line"], in_quote)
+
+    def _resolve_temporal(
+        self,
+        article_number: Optional[str],
+        clause_number: Optional[int],
+        point_letter: Optional[str],
+    ) -> TemporalInfo:
+        default = TemporalInfo(
+            effective_from=self.doc_effective_from,
+            effective_to=self.doc_effective_to,
+            source="document_default",
+        )
+        if not article_number:
+            return default
+
+        article_int, _ = self._article_number_parts(article_number)
+        for exception in self.effective_exceptions:
+            for target in exception.get("targets", []):
+                if target.get("article") != article_int:
+                    continue
+                target_clause = target.get("clause")
+                target_points = [str(value).lower() for value in target.get("points", [])]
+                if target_clause is not None and target_clause != clause_number:
+                    continue
+                if target_points and point_letter is not None and point_letter.lower() not in target_points:
+                    continue
+                if target_points and point_letter is None and clause_number is not None:
+                    # The clause inherits the exception because it contains
+                    # point-level targets, matching the v0.1 temporal semantics.
+                    pass
+                return TemporalInfo(
+                    effective_from=exception.get("effective_from"),
+                    effective_to=exception.get("effective_to"),
+                    source="document_effective_exception",
+                )
+        return default
+
+    @staticmethod
+    def _extend_source(container: Dict[str, Any], page: PageData) -> None:
+        spans = container["source_spans"]
+        if spans and spans[-1]["file"] == page.source.file:
+            spans[-1]["page_end"] = page.logical_page
+        else:
+            spans.append({
+                "file": page.source.file,
+                "page_start": page.logical_page,
+                "page_end": page.logical_page,
+            })
+
+    @staticmethod
+    def _source_spans(container: Dict[str, Any]) -> List[SourceSpan]:
+        return [SourceSpan(**span) for span in container["source_spans"]]
+
     def parse_pages(self, pages: List[PageData]) -> Tuple[List[LegalProvision], List[ReviewItem]]:
         provisions: List[LegalProvision] = []
         review_items: List[ReviewItem] = []
 
+        for page in pages:
+            if not page.normalized_text.strip():
+                review_items.append(ReviewItem(
+                    document_id=self.doc_id,
+                    source_file=page.source.file,
+                    page=page.logical_page,
+                    issue_type="empty_page",
+                    severity="warning",
+                    context=f"Page {page.logical_page} extracted text is empty.",
+                    parser_decision="skipped_empty_page",
+                    reason="No readable text was extracted from the source page.",
+                ))
+
+        records = self._flatten_lines(pages)
+        canonical_article_lines = self._select_canonical_articles(records, review_items)
+        self._apply_canonical_quote_resets(records, canonical_article_lines)
+
         current_part: Optional[str] = None
         current_chapter: Optional[str] = None
         current_section: Optional[str] = None
-
         current_article: Optional[Dict[str, Any]] = None
         current_clause: Optional[Dict[str, Any]] = None
         current_point: Optional[Dict[str, Any]] = None
+        seen_clause_numbers: Set[int] = set()
+        seen_point_ids: Set[str] = set()
+        last_clause_number = 0
 
-        in_quote = False
+        def parse_meta(container: Dict[str, Any]) -> ParseMeta:
+            return ParseMeta(
+                method="deterministic",
+                confidence=1.0,
+                needs_review=False,
+                contains_amendment_payload=container.get("contains_amendment_payload", False),
+            )
 
-        def resolve_temporal(art_str: Optional[str], cl_num: Optional[int], pt_ltr: Optional[str]) -> TemporalInfo:
-            if not art_str:
-                return TemporalInfo(effective_from=self.doc_effective_from, effective_to=self.doc_effective_to, source="document_default")
+        def append_to(container: Optional[Dict[str, Any]], line: str, page: PageData, quoted: bool) -> None:
+            if container is None:
+                return
+            container["lines"].append(line)
+            self._extend_source(container, page)
+            if quoted:
+                container["contains_amendment_payload"] = True
 
-            art_int = None
-            try:
-                clean_art = "".join(filter(str.isdigit, art_str))
-                if clean_art:
-                    art_int = int(clean_art)
-            except ValueError:
-                pass
-
-            for exc in self.effective_exceptions:
-                eff_from = exc.get("effective_from")
-                eff_to = exc.get("effective_to")
-                targets = exc.get("targets", [])
-
-                for t in targets:
-                    target_art = t.get("article")
-                    if art_int is not None and target_art == art_int:
-                        target_cl = t.get("clause")
-                        target_pts = t.get("points")
-
-                        if target_cl is None:
-                            return TemporalInfo(effective_from=eff_from, effective_to=eff_to, source="document_effective_exception")
-                        elif target_cl == cl_num:
-                            if target_pts is None or len(target_pts) == 0 or pt_ltr is None:
-                                return TemporalInfo(effective_from=eff_from, effective_to=eff_to, source="document_effective_exception")
-                            elif pt_ltr and pt_ltr.lower() in [p.lower() for p in target_pts]:
-                                return TemporalInfo(effective_from=eff_from, effective_to=eff_to, source="document_effective_exception")
-
-            return TemporalInfo(effective_from=self.doc_effective_from, effective_to=self.doc_effective_to, source="document_default")
-
-        def finalize_point():
+        def finalize_point() -> None:
             nonlocal current_point
-            if current_point and current_clause:
-                pt_letter = current_point["point_letter"]
-                pt_id_suffix = StructuralParser.normalize_point_id(pt_letter)
-                prov_id = f"{current_clause['provision_id']}_PT_{pt_id_suffix}"
-
-                temp_info = resolve_temporal(
-                    current_article["article_number"],
-                    current_clause["clause_number"],
-                    pt_letter
-                )
-
-                h = Hierarchy(
+            if current_point is None or current_clause is None or current_article is None:
+                current_point = None
+                return
+            point_letter = current_point["point_letter"]
+            point_id = f"{current_clause['provision_id']}_PT_{StructuralParser.normalize_point_id(point_letter)}"
+            provisions.append(LegalProvision(
+                provision_id=point_id,
+                document_id=self.doc_id,
+                provision_type="point",
+                parent_provision_id=current_clause["provision_id"],
+                hierarchy=Hierarchy(
                     part=current_part,
                     chapter=current_chapter,
                     section=current_section,
                     article=current_article["article_number"],
                     clause=current_clause["clause_number"],
-                    point=pt_letter
-                )
+                    point=point_letter,
+                ),
+                title=None,
+                text="\n".join(current_point["lines"]).strip(),
+                text_scope="self",
+                source_spans=self._source_spans(current_point),
+                temporal=self._resolve_temporal(
+                    current_article["article_number"],
+                    current_clause["clause_number"],
+                    point_letter,
+                ),
+                parse=parse_meta(current_point),
+            ))
+            current_point = None
 
-                span = SourceSpan(
-                    file=current_point["file"],
-                    page_start=current_point["page_start"],
-                    page_end=current_point["page_end"]
-                )
-
-                pt_text = "\n".join(current_point["lines"]).strip()
-
-                provision = LegalProvision(
-                    provision_id=prov_id,
-                    document_id=self.doc_id,
-                    provision_type="point",
-                    parent_provision_id=current_clause["provision_id"],
-                    hierarchy=h,
-                    title=None,
-                    text=pt_text,
-                    text_scope="self",
-                    source_spans=[span],
-                    temporal=temp_info,
-                    parse=ParseMeta(method="deterministic", confidence=1.0, needs_review=False)
-                )
-                provisions.append(provision)
-                current_point = None
-
-        def finalize_clause():
+        def finalize_clause() -> None:
             nonlocal current_clause
             finalize_point()
-            if current_clause and current_article:
-                cl_num = current_clause["clause_number"]
-                prov_id = current_clause["provision_id"]
-
-                temp_info = resolve_temporal(
-                    current_article["article_number"],
-                    cl_num,
-                    None
-                )
-
-                h = Hierarchy(
+            if current_clause is None or current_article is None:
+                current_clause = None
+                return
+            provisions.append(LegalProvision(
+                provision_id=current_clause["provision_id"],
+                document_id=self.doc_id,
+                provision_type="clause",
+                parent_provision_id=current_article["provision_id"],
+                hierarchy=Hierarchy(
                     part=current_part,
                     chapter=current_chapter,
                     section=current_section,
                     article=current_article["article_number"],
-                    clause=cl_num,
-                    point=None
-                )
+                    clause=current_clause["clause_number"],
+                    point=None,
+                ),
+                title=None,
+                text="\n".join(current_clause["lines"]).strip(),
+                text_scope="full",
+                source_spans=self._source_spans(current_clause),
+                temporal=self._resolve_temporal(
+                    current_article["article_number"],
+                    current_clause["clause_number"],
+                    None,
+                ),
+                parse=parse_meta(current_clause),
+            ))
+            current_clause = None
 
-                span = SourceSpan(
-                    file=current_clause["file"],
-                    page_start=current_clause["page_start"],
-                    page_end=current_clause["page_end"]
-                )
-
-                cl_text = "\n".join(current_clause["lines"]).strip()
-
-                provision = LegalProvision(
-                    provision_id=prov_id,
-                    document_id=self.doc_id,
-                    provision_type="clause",
-                    parent_provision_id=current_article["provision_id"],
-                    hierarchy=h,
-                    title=None,
-                    text=cl_text,
-                    text_scope="full",
-                    source_spans=[span],
-                    temporal=temp_info,
-                    parse=ParseMeta(method="deterministic", confidence=1.0, needs_review=False)
-                )
-                provisions.append(provision)
-                current_clause = None
-
-        def finalize_article():
+        def finalize_article() -> None:
             nonlocal current_article
             finalize_clause()
-            if current_article:
-                art_num = current_article["article_number"]
-                prov_id = current_article["provision_id"]
-
-                temp_info = resolve_temporal(
-                    art_num,
-                    None,
-                    None
-                )
-
-                h = Hierarchy(
+            if current_article is None:
+                return
+            provisions.append(LegalProvision(
+                provision_id=current_article["provision_id"],
+                document_id=self.doc_id,
+                provision_type="article",
+                parent_provision_id=None,
+                hierarchy=Hierarchy(
                     part=current_part,
                     chapter=current_chapter,
                     section=current_section,
-                    article=art_num,
+                    article=current_article["article_number"],
                     clause=None,
-                    point=None
-                )
+                    point=None,
+                ),
+                title=current_article["title"],
+                text="\n".join(current_article["lines"]).strip(),
+                text_scope="full",
+                source_spans=self._source_spans(current_article),
+                temporal=self._resolve_temporal(current_article["article_number"], None, None),
+                parse=parse_meta(current_article),
+            ))
+            current_article = None
 
-                span = SourceSpan(
-                    file=current_article["file"],
-                    page_start=current_article["page_start"],
-                    page_end=current_article["page_end"]
-                )
+        for record_index, record in enumerate(records):
+            page: PageData = record["page"]
+            line = record["line"]
+            quoted = record["quoted"]
 
-                art_text = "\n".join(current_article["lines"]).strip()
-
-                provision = LegalProvision(
-                    provision_id=prov_id,
-                    document_id=self.doc_id,
-                    provision_type="article",
-                    parent_provision_id=None,
-                    hierarchy=h,
-                    title=current_article["title"],
-                    text=art_text,
-                    text_scope="full",
-                    source_spans=[span],
-                    temporal=temp_info,
-                    parse=ParseMeta(method="deterministic", confidence=1.0, needs_review=False)
-                )
-                provisions.append(provision)
-                current_article = None
-
-        # Parse text line by line across all pages
-        for pdata in pages:
-            rel_file = pdata.source.file
-            log_page = pdata.logical_page
-            norm_text = pdata.normalized_text
-
-            if not norm_text or not norm_text.strip():
-                review_items.append(ReviewItem(
-                    document_id=self.doc_id,
-                    source_file=rel_file,
-                    page=log_page,
-                    issue_type="empty_page",
-                    severity="warning",
-                    context=f"Page {log_page} extracted text is empty.",
-                    parser_decision="skipped_empty_page",
-                    reason="No readable text extracted for page."
-                ))
+            if record_index in canonical_article_lines:
+                finalize_article()
+                article_number, title = StructuralParser.match_article(line)  # type: ignore[misc]
+                current_article = {
+                    "article_number": article_number,
+                    "title": title or None,
+                    "provision_id": f"{self.doc_id}_ART_{article_number.upper()}",
+                    "lines": [line],
+                    "source_spans": [],
+                    "contains_amendment_payload": False,
+                }
+                self._extend_source(current_article, page)
+                seen_clause_numbers = set()
+                seen_point_ids = set()
+                last_clause_number = 0
                 continue
 
-            lines = norm_text.split("\n")
-            for line in lines:
-                line_s = line.strip()
-                if not line_s:
-                    continue
+            if quoted:
+                append_to(current_point, line, page, True)
+                append_to(current_clause, line, page, True)
+                append_to(current_article, line, page, True)
+                continue
 
-                open_q = line_s.count('“') + line_s.count('"')
-                close_q = line_s.count('”') + line_s.count('"')
+            part_match = StructuralParser.match_part(line)
+            if part_match:
+                current_part = part_match[0]
+                continue
+            chapter_match = StructuralParser.match_chapter(line)
+            if chapter_match:
+                current_chapter = chapter_match[0]
+                continue
+            section_match = StructuralParser.match_section(line)
+            if section_match:
+                current_section = section_match[0]
+                continue
 
-                # If inside a quote block, treat lines as continuation text until quote closes
-                if in_quote:
-                    if close_q > 0 and (close_q >= open_q):
-                        in_quote = False
-                    
-                    if current_point is not None:
-                        current_point["page_end"] = log_page
-                        current_point["lines"].append(line_s)
-                    if current_clause is not None:
-                        current_clause["page_end"] = log_page
-                        current_clause["lines"].append(line_s)
-                    if current_article is not None:
-                        current_article["page_end"] = log_page
-                        current_article["lines"].append(line_s)
-                    continue
-
-                # 1. Match Part
-                part_match = StructuralParser.match_part(line_s)
-                if part_match:
-                    current_part = part_match[0]
-                    continue
-
-                # 2. Match Chapter
-                chap_match = StructuralParser.match_chapter(line_s)
-                if chap_match:
-                    current_chapter = chap_match[0]
-                    continue
-
-                # 3. Match Section
-                sec_match = StructuralParser.match_section(line_s)
-                if sec_match:
-                    current_section = sec_match[0]
-                    continue
-
-                # 4. Match Article
-                art_match = StructuralParser.match_article(line_s)
-                if art_match:
-                    finalize_article()
-                    art_num, art_title = art_match
-                    current_article = {
-                        "article_number": art_num,
-                        "title": art_title if art_title else None,
-                        "provision_id": f"{self.doc_id}_ART_{art_num.upper()}",
-                        "file": rel_file,
-                        "page_start": log_page,
-                        "page_end": log_page,
-                        "lines": [line_s]
-                    }
-                    if open_q > close_q:
-                        in_quote = True
-                    continue
-
-                # 5. Match Clause
-                cl_match = StructuralParser.match_clause(line_s)
-                if cl_match and current_article is not None:
-                    cl_num, cl_text_rest = cl_match
+            clause_match = StructuralParser.match_clause(line)
+            if clause_match and current_article is not None:
+                clause_number = clause_match[0]
+                if clause_number not in seen_clause_numbers and clause_number > last_clause_number:
                     finalize_clause()
                     current_clause = {
-                        "clause_number": cl_num,
-                        "provision_id": f"{current_article['provision_id']}_CL_{cl_num}",
-                        "file": rel_file,
-                        "page_start": log_page,
-                        "page_end": log_page,
-                        "lines": [line_s]
+                        "clause_number": clause_number,
+                        "provision_id": f"{current_article['provision_id']}_CL_{clause_number}",
+                        "lines": [line],
+                        "source_spans": [],
+                        "contains_amendment_payload": False,
                     }
-                    current_article["page_end"] = log_page
-                    current_article["lines"].append(line_s)
-                    if open_q > close_q:
-                        in_quote = True
+                    self._extend_source(current_clause, page)
+                    append_to(current_article, line, page, False)
+                    seen_clause_numbers.add(clause_number)
+                    seen_point_ids = set()
+                    last_clause_number = clause_number
                     continue
 
-                # 6. Match Point
-                pt_match = StructuralParser.match_point(line_s)
-                if pt_match and current_clause is not None:
-                    pt_ltr, pt_text_rest = pt_match
+            point_match = StructuralParser.match_point(line)
+            if point_match and current_clause is not None:
+                point_letter = point_match[0]
+                point_suffix = StructuralParser.normalize_point_id(point_letter)
+                if point_suffix not in seen_point_ids:
                     finalize_point()
                     current_point = {
-                        "point_letter": pt_ltr,
-                        "file": rel_file,
-                        "page_start": log_page,
-                        "page_end": log_page,
-                        "lines": [line_s]
+                        "point_letter": point_letter,
+                        "lines": [line],
+                        "source_spans": [],
+                        "contains_amendment_payload": False,
                     }
-                    current_clause["page_end"] = log_page
-                    current_clause["lines"].append(line_s)
-                    current_article["page_end"] = log_page
-                    current_article["lines"].append(line_s)
-                    if open_q > close_q:
-                        in_quote = True
+                    self._extend_source(current_point, page)
+                    append_to(current_clause, line, page, False)
+                    append_to(current_article, line, page, False)
+                    seen_point_ids.add(point_suffix)
                     continue
 
-                # Check if quote opens on non-heading continuation line
-                if open_q > close_q:
-                    in_quote = True
+            append_to(current_point, line, page, False)
+            append_to(current_clause, line, page, False)
+            append_to(current_article, line, page, False)
 
-                # Continuation line
-                if current_point is not None:
-                    current_point["page_end"] = log_page
-                    current_point["lines"].append(line_s)
-
-                if current_clause is not None:
-                    current_clause["page_end"] = log_page
-                    current_clause["lines"].append(line_s)
-
-                if current_article is not None:
-                    current_article["page_end"] = log_page
-                    current_article["lines"].append(line_s)
-
-        # Finalize remaining open provisions at end of document
         finalize_article()
 
-        # Deduplicate provisions by provision_id if any duplicate clause/point keys occurred
-        dedup_provisions: List[LegalProvision] = []
-        seen_ids = set()
-        for prov in provisions:
-            if prov.provision_id not in seen_ids:
-                seen_ids.add(prov.provision_id)
-                dedup_provisions.append(prov)
-            else:
+        seen_ids: Set[str] = set()
+        for provision in provisions:
+            if provision.provision_id in seen_ids:
+                span = provision.source_spans[0]
                 review_items.append(ReviewItem(
                     document_id=self.doc_id,
-                    source_file=prov.source_spans[0].file,
-                    page=prov.source_spans[0].page_start,
+                    source_file=span.file,
+                    page=span.page_start,
                     issue_type="duplicate_provision_id",
-                    severity="warning",
-                    context=f"Duplicate provision_id {prov.provision_id} ignored.",
-                    parser_decision="deduplicated",
-                    reason="Retained first occurrence, dropped sub-duplicate."
+                    severity="error",
+                    context=f"Duplicate provision_id {provision.provision_id} was emitted.",
+                    parser_decision="retained_for_validation_failure",
+                    reason="Canonical IDs must be unique; the parser must be corrected.",
                 ))
+            seen_ids.add(provision.provision_id)
 
-        # Sanity check: verify article numbering continuity
-        prev_art_num = None
-        for prov in dedup_provisions:
-            if prov.provision_type == "article":
-                art_str = prov.hierarchy.article
-                try:
-                    clean_art = "".join(filter(str.isdigit, art_str))
-                    if clean_art:
-                        art_num = int(clean_art)
-                        if prev_art_num is not None and (art_num <= prev_art_num or art_num > prev_art_num + 5):
-                            review_items.append(ReviewItem(
-                                document_id=self.doc_id,
-                                source_file=prov.source_spans[0].file,
-                                page=prov.source_spans[0].page_start,
-                                issue_type="article_order_jump",
-                                severity="warning",
-                                context=f"Article {art_str} follows Article {prev_art_num}.",
-                                parser_decision="flagged_for_review",
-                                reason="Discontinuity or jump in article numbering sequence."
-                            ))
-                        prev_art_num = art_num
-                except ValueError:
-                    pass
-
-        return dedup_provisions, review_items
+        return provisions, review_items

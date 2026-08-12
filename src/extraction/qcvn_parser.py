@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-QCVN Parser for Legal Provision Extraction Pipeline v0.1.
-Specialized parser for QCVN 41:2024/BGTVT technical provisions, road signs, pavement markings, and annexes.
-"""
+"""Deterministic parser for QCVN technical Articles and appendices."""
 
 import re
-from typing import List, Dict, Any, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
+
 from src.extraction.models import (
-    PageData, LegalProvision, Hierarchy, SourceSpan, TemporalInfo, ParseMeta, ReviewItem
+    Hierarchy,
+    LegalProvision,
+    PageData,
+    ParseMeta,
+    ReviewItem,
+    SourceSpan,
+    TemporalInfo,
 )
 from src.extraction.structural_parser import StructuralParser
 
+
+RE_QCVN_APPENDIX = re.compile(
+    r"^(?:PHỤ LỤC|Phụ lục)\s+([A-ZĐ\d]+)\s*[\.:]?\s*(.*)$",
+    re.IGNORECASE,
+)
+
+
 class QCVNParser:
+    VERSION = "0.2"
+
     def __init__(self, doc_metadata: Dict[str, Any]):
         self.doc_metadata = doc_metadata
         self.doc_id = doc_metadata["document_id"]
@@ -20,111 +33,130 @@ class QCVNParser:
         self.doc_effective_to = doc_metadata.get("effective_to")
 
     def parse_pages(self, pages: List[PageData]) -> Tuple[List[LegalProvision], List[ReviewItem]]:
-        provisions: List[LegalProvision] = []
-        review_items: List[ReviewItem] = []
+        records: List[Tuple[PageData, str]] = []
+        for page in pages:
+            for raw_line in page.normalized_text.split("\n"):
+                line = raw_line.strip()
+                if line:
+                    records.append((page, line))
 
+        article_lines: Set[int] = set()
+        expected_article = 1
+        last_article_index = -1
+        for index, (page, line) in enumerate(records):
+            match = StructuralParser.match_article(line)
+            if not match:
+                continue
+            article_number = match[0]
+            if article_number.isdigit() and int(article_number) == expected_article:
+                article_lines.add(index)
+                last_article_index = index
+                expected_article += 1
+
+        appendix_lines: Set[int] = set()
+        seen_appendices: Set[str] = set()
+        for index, (page, line) in enumerate(records):
+            if index <= last_article_index:
+                continue
+            match = RE_QCVN_APPENDIX.match(line)
+            if not match:
+                continue
+            appendix_number = match.group(1).upper()
+            if appendix_number not in seen_appendices:
+                seen_appendices.add(appendix_number)
+                appendix_lines.add(index)
+
+        provisions: List[LegalProvision] = []
+        current_node: Optional[Dict[str, Any]] = None
         current_chapter: Optional[str] = None
         current_section: Optional[str] = None
-        current_article: Optional[Dict[str, Any]] = None
 
-        RE_QCVN_ARTICLE = re.compile(r"^(ĐIỀU|Điều)\s+(\d+)\s*[\.\:]?\s*(.*)$")
-        RE_QCVN_APPENDIX = re.compile(r"^(PHỤ LỤC|Phụ lục)\s+([A-Z\d]+)\s*[\.\:]?\s*(.*)$")
+        def extend_source(node: Dict[str, Any], page: PageData) -> None:
+            spans = node["source_spans"]
+            if spans and spans[-1]["file"] == page.source.file:
+                spans[-1]["page_end"] = page.logical_page
+            else:
+                spans.append({
+                    "file": page.source.file,
+                    "page_start": page.logical_page,
+                    "page_end": page.logical_page,
+                })
 
-        def finalize_article():
-            nonlocal current_article
-            if current_article:
-                art_num = current_article["number"]
-                node_type = current_article["node_type"]
-                prov_id = f"{self.doc_id}_{node_type.upper()}_{art_num}"
-
-                h = Hierarchy(
-                    chapter=current_chapter,
-                    section=current_section,
-                    article=str(art_num)
-                )
-
-                span = SourceSpan(
-                    file=current_article["file"],
-                    page_start=current_article["page_start"],
-                    page_end=current_article["page_end"]
-                )
-
-                text = "\n".join(current_article["lines"]).strip()
-
-                temp_info = TemporalInfo(
+        def finalize_node() -> None:
+            nonlocal current_node
+            if current_node is None:
+                return
+            node_type = current_node["node_type"]
+            number = current_node["number"]
+            provisions.append(LegalProvision(
+                provision_id=f"{self.doc_id}_{node_type.upper()}_{number}",
+                document_id=self.doc_id,
+                provision_type=node_type,
+                parent_provision_id=None,
+                hierarchy=Hierarchy(
+                    chapter=current_node["chapter"],
+                    section=current_node["section"],
+                    article=str(number),
+                ),
+                title=current_node["title"],
+                text="\n".join(current_node["lines"]).strip(),
+                text_scope="full",
+                source_spans=[SourceSpan(**span) for span in current_node["source_spans"]],
+                temporal=TemporalInfo(
                     effective_from=self.doc_effective_from,
                     effective_to=self.doc_effective_to,
-                    source="document_default"
-                )
+                    source="document_default",
+                ),
+                parse=ParseMeta(method="qcvn_deterministic", confidence=1.0, needs_review=False),
+            ))
+            current_node = None
 
-                provision = LegalProvision(
-                    provision_id=prov_id,
-                    document_id=self.doc_id,
-                    provision_type=node_type,
-                    parent_provision_id=None,
-                    hierarchy=h,
-                    title=current_article["title"],
-                    text=text,
-                    text_scope="full",
-                    source_spans=[span],
-                    temporal=temp_info,
-                    parse=ParseMeta(method="qcvn_deterministic", confidence=1.0, needs_review=False)
-                )
-                provisions.append(provision)
-                current_article = None
-
-        for pdata in pages:
-            rel_file = pdata.source.file
-            log_page = pdata.logical_page
-            norm_text = pdata.normalized_text
-
-            if not norm_text or not norm_text.strip():
+        for index, (page, line) in enumerate(records):
+            if index in article_lines:
+                finalize_node()
+                article_number, title = StructuralParser.match_article(line)  # type: ignore[misc]
+                current_node = {
+                    "node_type": "article",
+                    "number": article_number,
+                    "title": title or f"Điều {article_number}",
+                    "chapter": current_chapter,
+                    "section": current_section,
+                    "lines": [line],
+                    "source_spans": [],
+                }
+                extend_source(current_node, page)
                 continue
 
-            lines = norm_text.split("\n")
-            for line in lines:
-                line_s = line.strip()
-                if not line_s:
-                    continue
+            if index in appendix_lines:
+                finalize_node()
+                match = RE_QCVN_APPENDIX.match(line)
+                assert match is not None
+                appendix_number = match.group(1).upper()
+                title = match.group(2).strip() or f"Phụ lục {appendix_number}"
+                current_node = {
+                    "node_type": "appendix",
+                    "number": appendix_number,
+                    "title": title,
+                    "chapter": None,
+                    "section": None,
+                    "lines": [line],
+                    "source_spans": [],
+                }
+                extend_source(current_node, page)
+                continue
 
-                chap_match = StructuralParser.match_chapter(line_s)
-                if chap_match:
-                    current_chapter = chap_match[0]
-                    continue
+            chapter_match = StructuralParser.match_chapter(line)
+            if chapter_match and current_node is None:
+                current_chapter = chapter_match[0]
+                continue
+            section_match = StructuralParser.match_section(line)
+            if section_match and current_node is None:
+                current_section = section_match[0]
+                continue
 
-                app_match = RE_QCVN_APPENDIX.match(line_s)
-                if app_match:
-                    finalize_article()
-                    app_ltr, app_title = app_match.group(2), app_match.group(3)
-                    current_article = {
-                        "number": app_ltr.upper(),
-                        "title": app_title if app_title else f"Phụ lục {app_ltr}",
-                        "node_type": "appendix",
-                        "file": rel_file,
-                        "page_start": log_page,
-                        "page_end": log_page,
-                        "lines": [line_s]
-                    }
-                    continue
+            if current_node is not None:
+                current_node["lines"].append(line)
+                extend_source(current_node, page)
 
-                art_match = RE_QCVN_ARTICLE.match(line_s)
-                if art_match:
-                    finalize_article()
-                    art_num, art_title = art_match.group(2), art_match.group(3)
-                    current_article = {
-                        "number": art_num,
-                        "title": art_title if art_title else f"Điều {art_num}",
-                        "node_type": "article",
-                        "file": rel_file,
-                        "page_start": log_page,
-                        "page_end": log_page,
-                        "lines": [line_s]
-                    }
-                    continue
-
-                if current_article is not None:
-                    current_article["page_end"] = log_page
-                    current_article["lines"].append(line_s)
-
-        finalize_article()
-        return provisions, review_items
+        finalize_node()
+        return provisions, []

@@ -1,180 +1,216 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Validator script for Legal Provision Extraction Pipeline v0.1.
-Executes 20 strict validation checks on normalized legal provisions.
-"""
+"""Strict validator for canonical legal provision extraction artifacts."""
 
+import json
 import os
 import sys
-import json
-from typing import Dict, Any, List
+from collections import Counter, defaultdict
+from typing import Any, Dict, List
 
-def validate_provisions():
-    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    registry_path = os.path.join(root_dir, "metadata", "documents.json")
-    provisions_path = os.path.join(root_dir, "normalized", "legal_provisions.jsonl")
 
-    if not os.path.exists(provisions_path):
-        print(f"[ERROR] Legal provisions file missing at {provisions_path}")
-        return False
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
-    with open(registry_path, "r", encoding="utf-8") as f:
-        registry_data = json.load(f)
+from src.extraction.reconciliation import (  # noqa: E402
+    AMENDMENT_DOCUMENTS,
+    LEGAL_PROVISION_TYPES,
+    collect_worktree_snapshot,
+    read_json,
+    read_jsonl,
+)
 
-    reg_doc_ids = {d["document_id"] for d in registry_data.get("documents", [])}
 
-    provisions: List[Dict[str, Any]] = []
-    with open(provisions_path, "r", encoding="utf-8") as f:
-        for line_idx, line in enumerate(f, 1):
-            line_str = line.strip()
-            if line_str:
-                try:
-                    provisions.append(json.loads(line_str))
-                except Exception as e:
-                    print(f"[ERROR] Line {line_idx} in legal_provisions.jsonl is invalid JSON: {e}")
-                    return False
+TEMPORAL_CHECKS = [
+    ("LAW_36_2024_ART_10_CL_3", "2026-01-01", "document_effective_exception"),
+    ("LAW_35_2024_ART_42_CL_2_PT_A", "2024-10-01", "document_effective_exception"),
+    ("LAW_35_2024_ART_42_CL_2_PT_B", "2024-10-01", "document_effective_exception"),
+    ("LAW_35_2024_ART_43", "2024-10-01", "document_effective_exception"),
+    ("LAW_35_2024_ART_50", "2024-10-01", "document_effective_exception"),
+    ("LAW_35_2024_ART_84_CL_1", "2024-10-01", "document_effective_exception"),
+    ("LAW_118_2025_ART_7_CL_20_PT_A", "2026-01-01", "document_effective_exception"),
+]
 
-    print(f"Starting Legal Provision Validation v0.1 on {len(provisions)} records...\n")
 
-    prov_map = {}
-    doc_provisions: Dict[str, List[Dict[str, Any]]] = {}
-
-    errors_cnt = 0
-    warnings_cnt = 0
-
-    # 1. Unique provision_id & Basic Structure
-    for p in provisions:
-        pid = p.get("provision_id")
-        did = p.get("document_id")
-        ptype = p.get("provision_type")
-
-        if not pid:
-            print("[ERROR] Record missing provision_id")
-            errors_cnt += 1
+def _numeric_article_sequence(records: List[Dict[str, Any]]) -> List[int]:
+    numbers: List[int] = []
+    for record in records:
+        if record.get("provision_type") != "article":
             continue
+        value = str(record.get("hierarchy", {}).get("article", ""))
+        if value.isdigit():
+            numbers.append(int(value))
+    return numbers
 
-        if pid in prov_map:
-            print(f"[ERROR] Duplicate provision_id found: '{pid}'")
-            errors_cnt += 1
-        prov_map[pid] = p
 
-        # 2. Document ID exists in registry
-        if did not in reg_doc_ids:
-            print(f"[ERROR] Provision '{pid}' references unknown document_id '{did}'")
-            errors_cnt += 1
+def validate_provisions() -> bool:
+    registry = read_json(os.path.join(ROOT_DIR, "metadata", "documents.json"), {})
+    registered_ids = {doc["document_id"] for doc in registry.get("documents", [])}
+    provisions = read_jsonl(
+        os.path.join(ROOT_DIR, "normalized", "legal_provisions.jsonl")
+    )
+    per_document = {
+        document_id: read_jsonl(
+            os.path.join(ROOT_DIR, "normalized", "documents", f"{document_id}.jsonl")
+        )
+        for document_id in registered_ids
+    }
+    review_items = read_json(
+        os.path.join(ROOT_DIR, "metadata", "provision_review_required.json"), []
+    )
+    report = read_json(
+        os.path.join(ROOT_DIR, "metadata", "provision_extraction_report.json"), {}
+    )
+    manifest = read_json(
+        os.path.join(ROOT_DIR, "metadata", "provision_dataset_manifest.json"), {}
+    )
 
-        if did not in doc_provisions:
-            doc_provisions[did] = []
-        doc_provisions[did].append(p)
+    errors: List[str] = []
+    warnings: List[str] = []
+    provision_map: Dict[str, Dict[str, Any]] = {}
+    document_provisions: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
 
-        # 3 & 4. Source file & pages valid
-        spans = p.get("source_spans", [])
+    for provision in provisions:
+        provision_id = provision.get("provision_id")
+        document_id = provision.get("document_id")
+        provision_type = provision.get("provision_type")
+        if not provision_id:
+            errors.append("record missing provision_id")
+            continue
+        if provision_id in provision_map:
+            errors.append(f"duplicate provision_id: {provision_id}")
+        provision_map[provision_id] = provision
+        document_provisions[str(document_id)].append(provision)
+
+        if document_id not in registered_ids:
+            errors.append(f"{provision_id} references unknown document_id {document_id}")
+        if provision_type not in LEGAL_PROVISION_TYPES:
+            errors.append(
+                f"{provision_id} has non-canonical master provision_type {provision_type}"
+            )
+        if not str(provision.get("text", "")).strip():
+            errors.append(f"{provision_id} has empty text")
+        spans = provision.get("source_spans", [])
         if not spans:
-            print(f"[ERROR] Provision '{pid}' has empty source_spans")
-            errors_cnt += 1
-        else:
-            for span in spans:
-                fpath = span.get("file")
-                p_start = span.get("page_start", 0)
-                p_end = span.get("page_end", 0)
+            errors.append(f"{provision_id} has no source_spans")
+        for span in spans:
+            source_file = span.get("file")
+            page_start = span.get("page_start", 0)
+            page_end = span.get("page_end", 0)
+            if not source_file or page_start < 1 or page_end < page_start:
+                errors.append(f"{provision_id} has invalid source span {span!r}")
+            elif not os.path.exists(os.path.join(ROOT_DIR, source_file.replace("/", os.sep))):
+                errors.append(f"{provision_id} source file does not exist: {source_file}")
 
-                if not fpath or p_start <= 0 or p_end < p_start:
-                    print(f"[ERROR] Provision '{pid}' has invalid source_span: {span}")
-                    errors_cnt += 1
-                else:
-                    abs_p = os.path.join(root_dir, fpath.replace("/", os.sep))
-                    if not os.path.exists(abs_p):
-                        print(f"[ERROR] Provision '{pid}': source file '{fpath}' does not exist on disk.")
-                        errors_cnt += 1
+    for provision in provisions:
+        provision_id = provision.get("provision_id")
+        provision_type = provision.get("provision_type")
+        parent_id = provision.get("parent_provision_id")
+        if provision_type == "article" and parent_id is not None:
+            errors.append(f"article {provision_id} unexpectedly has parent {parent_id}")
+        elif provision_type == "clause":
+            if parent_id not in provision_map:
+                errors.append(f"clause {provision_id} references missing parent {parent_id}")
+            elif provision_map[parent_id].get("provision_type") != "article":
+                errors.append(f"clause {provision_id} parent is not an article")
+        elif provision_type == "point":
+            if parent_id not in provision_map:
+                errors.append(f"point {provision_id} references missing parent {parent_id}")
+            elif provision_map[parent_id].get("provision_type") != "clause":
+                errors.append(f"point {provision_id} parent is not a clause")
 
-        # 5. Non-empty text
-        text = p.get("text", "")
-        if not text or not text.strip():
-            print(f"[ERROR] Provision '{pid}' has empty text.")
-            errors_cnt += 1
+    for document_id, records in per_document.items():
+        article_numbers = [
+            str(record.get("hierarchy", {}).get("article"))
+            for record in records
+            if record.get("provision_type") == "article"
+        ]
+        duplicates = [value for value, count in Counter(article_numbers).items() if count > 1]
+        if duplicates:
+            errors.append(
+                f"{document_id} has duplicate canonical Article numbers: {sorted(duplicates)}"
+            )
+        numeric_sequence = _numeric_article_sequence(records)
+        if numeric_sequence and numeric_sequence != list(range(1, max(numeric_sequence) + 1)):
+            errors.append(
+                f"{document_id} numeric Article sequence is not continuous from 1: {numeric_sequence}"
+            )
 
-    # 6-11. Parent & Orphan Checks
-    for p in provisions:
-        pid = p.get("provision_id")
-        ptype = p.get("provision_type")
-        parent_id = p.get("parent_provision_id")
+    tt51_articles = _numeric_article_sequence(per_document.get("TT_51_2024", []))
+    if tt51_articles != [1, 2]:
+        errors.append(f"TT_51_2024 outer Articles are {tt51_articles}, expected [1, 2]")
 
-        if ptype == "clause":
-            if not parent_id:
-                print(f"[ERROR] Orphan Clause found: '{pid}' has no parent_provision_id")
-                errors_cnt += 1
-            elif parent_id not in prov_map:
-                print(f"[ERROR] Clause '{pid}' references missing parent '{parent_id}'")
-                errors_cnt += 1
-            elif prov_map[parent_id].get("provision_type") != "article":
-                print(f"[ERROR] Clause '{pid}' parent '{parent_id}' is not an article (type: {prov_map[parent_id].get('provision_type')})")
-                errors_cnt += 1
+    for document_id in AMENDMENT_DOCUMENTS:
+        articles = _numeric_article_sequence(per_document.get(document_id, []))
+        if not articles:
+            errors.append(f"{document_id} has no canonical outer Articles")
+        elif articles[0] != 1:
+            errors.append(f"{document_id} canonical outer structure does not begin at Article 1")
 
-        elif ptype == "point":
-            if not parent_id:
-                print(f"[ERROR] Orphan Point found: '{pid}' has no parent_provision_id")
-                errors_cnt += 1
-            elif parent_id not in prov_map:
-                print(f"[ERROR] Point '{pid}' references missing parent '{parent_id}'")
-                errors_cnt += 1
-            elif prov_map[parent_id].get("provision_type") != "clause":
-                print(f"[ERROR] Point '{pid}' parent '{parent_id}' is not a clause (type: {prov_map[parent_id].get('provision_type')})")
-                errors_cnt += 1
+    for provision_id, effective_from, source in TEMPORAL_CHECKS:
+        provision = provision_map.get(provision_id)
+        if provision is None:
+            errors.append(f"temporal regression provision missing: {provision_id}")
+            continue
+        temporal = provision.get("temporal", {})
+        if temporal.get("effective_from") != effective_from or temporal.get("source") != source:
+            errors.append(
+                f"{provision_id} temporal mismatch: expected ({effective_from}, {source}), "
+                f"got ({temporal.get('effective_from')}, {temporal.get('source')})"
+            )
 
-    # 12-15. Article / Clause / Point ordering and duplicate checks per document
-    for did, d_provs in doc_provisions.items():
-        art_ids = set()
-        for p in d_provs:
-            if p.get("provision_type") == "article":
-                art_num = p.get("hierarchy", {}).get("article")
-                if art_num in art_ids:
-                    print(f"[ERROR] Document '{did}': Duplicate Article number '{art_num}' parsed.")
-                    errors_cnt += 1
-                if art_num:
-                    art_ids.add(art_num)
+    law36_files = {
+        span.get("file")
+        for provision in document_provisions.get("LAW_36_2024", [])
+        for span in provision.get("source_spans", [])
+    }
+    expected_law36_files = {
+        "raw/laws/36-2024-qh15.pdf",
+        "raw/laws/36-2024-qh15_tiep.pdf",
+    }
+    if law36_files != expected_law36_files:
+        errors.append(
+            f"LAW_36_2024 provenance mismatch: expected {sorted(expected_law36_files)}, "
+            f"got {sorted(value for value in law36_files if value)}"
+        )
 
-    # 16-17. Temporal Exception Anchors Check
-    REGRESSION_TEMPORAL_CHECKS = [
-        ("LAW_36_2024_ART_10_CL_3", "2026-01-01", "document_effective_exception"),
-        ("LAW_35_2024_ART_42_CL_2_PT_A", "2024-10-01", "document_effective_exception"),
-        ("LAW_35_2024_ART_42_CL_2_PT_B", "2024-10-01", "document_effective_exception"),
-        ("LAW_35_2024_ART_43", "2024-10-01", "document_effective_exception"),
-        ("LAW_35_2024_ART_50", "2024-10-01", "document_effective_exception"),
-        ("LAW_35_2024_ART_84_CL_1", "2024-10-01", "document_effective_exception"),
-        ("LAW_118_2025_ART_7_CL_20_PT_A", "2026-01-01", "document_effective_exception"),
-    ]
+    snapshot = collect_worktree_snapshot(ROOT_DIR)
+    errors.extend(f"artifact reconciliation: {message}" for message in snapshot["mismatches"])
 
-    for pid, exp_eff, exp_src in REGRESSION_TEMPORAL_CHECKS:
-        if pid in prov_map:
-            p = prov_map[pid]
-            actual_eff = p.get("temporal", {}).get("effective_from")
-            actual_src = p.get("temporal", {}).get("source")
+    review_errors = sum(1 for item in review_items if item.get("severity") == "error")
+    amendment_warnings = sum(
+        1
+        for item in review_items
+        if item.get("severity") == "warning"
+        and item.get("document_id") in AMENDMENT_DOCUMENTS
+    )
+    readiness = report.get("readiness", {})
+    manifest_readiness = manifest.get("handshake", {})
+    expected_ready = review_errors == 0 and amendment_warnings == 0 and not errors
+    if readiness.get("READY_FOR_AMENDMENT_MAPPING") != (review_errors == 0 and amendment_warnings == 0):
+        errors.append("extraction report readiness does not follow the review policy")
+    if manifest_readiness != readiness:
+        errors.append("manifest handshake differs from extraction report readiness")
+    if warnings:
+        for warning in warnings:
+            print(f"[WARNING] {warning}")
+    for error in errors:
+        print(f"[ERROR] {error}")
 
-            if actual_eff != exp_eff or actual_src != exp_src:
-                print(f"[ERROR] Temporal regression failure on '{pid}': Expected ({exp_eff}, {exp_src}), got ({actual_eff}, {actual_src})")
-                errors_cnt += 1
-        else:
-            print(f"[ERROR] Temporal regression provision '{pid}' not found in dataset!")
-            errors_cnt += 1
+    print("-" * 56)
+    print(f"Total legal provisions validated: {len(provisions)}")
+    print(f"Unique provision IDs:             {len(provision_map)}")
+    print(f"Review items:                     {len(review_items)}")
+    print(f"Review ERROR items:               {review_errors}")
+    print(f"Amendment WARNING items:          {amendment_warnings}")
+    print(f"Validation errors:                {len(errors)}")
+    print(f"Validation warnings:              {len(warnings)}")
+    print(f"Artifact reconciliation:          {'PASS' if snapshot['consistent'] else 'FAIL'}")
+    print(f"Readiness policy:                 {'PASS' if expected_ready else 'FAIL'}")
+    print("-" * 56)
+    return not errors
 
-    # 18. Multi-file provenance check (LAW_36_2024 spans 2 source files)
-    law_36_provs = doc_provisions.get("LAW_36_2024", [])
-    law_36_files = {s["file"] for p in law_36_provs for s in p.get("source_spans", [])}
-    if len(law_36_files) < 2:
-        print(f"[ERROR] LAW_36_2024 expected multi-file provenance from 2 files, found {len(law_36_files)}")
-        errors_cnt += 1
-
-    print("-" * 50)
-    print(f"Total provisions validated: {len(provisions)}")
-    print(f"Validation errors:          {errors_cnt}")
-    print(f"Validation warnings:        {warnings_cnt}")
-    print("-" * 50)
-
-    if errors_cnt > 0:
-        return False
-    return True
 
 if __name__ == "__main__":
-    success = validate_provisions()
-    sys.exit(0 if success else 1)
+    sys.exit(0 if validate_provisions() else 1)

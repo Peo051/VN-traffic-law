@@ -1,0 +1,165 @@
+import json
+from collections import Counter
+from pathlib import Path
+
+from src.extraction.reconciliation import evaluate_readiness
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_jsonl(path: Path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+
+
+def master_records():
+    return read_jsonl(ROOT / "normalized" / "legal_provisions.jsonl")
+
+
+def document_records(document_id: str):
+    return read_jsonl(ROOT / "normalized" / "documents" / f"{document_id}.jsonl")
+
+
+def article_numbers(document_id: str):
+    return [
+        int(record["hierarchy"]["article"])
+        for record in document_records(document_id)
+        if record["provision_type"] == "article"
+        and str(record["hierarchy"]["article"]).isdigit()
+    ]
+
+
+def provision_map():
+    return {record["provision_id"]: record for record in master_records()}
+
+
+def assert_temporal_target(provision_id: str, effective_from: str):
+    record = provision_map()[provision_id]
+    assert record["temporal"] == {
+        "effective_from": effective_from,
+        "effective_to": None,
+        "source": "document_effective_exception",
+    }
+
+
+def test_master_count_equals_actual_jsonl():
+    records = master_records()
+    report = read_json(ROOT / "metadata" / "provision_extraction_report.json")
+    assert report["dataset_totals"]["legal_provision_records"] == len(records)
+
+
+def test_per_document_counts_reconcile():
+    registry = read_json(ROOT / "metadata" / "documents.json")
+    master_ids = {record["provision_id"] for record in master_records()}
+    per_document_ids = {
+        record["provision_id"]
+        for document in registry["documents"]
+        for record in document_records(document["document_id"])
+    }
+    assert per_document_ids == master_ids
+
+
+def test_extraction_report_counts_reconcile():
+    records = master_records()
+    counts = Counter(record["provision_type"] for record in records)
+    report = read_json(ROOT / "metadata" / "provision_extraction_report.json")
+    totals = report["dataset_totals"]
+    assert totals["articles"] == counts["article"]
+    assert totals["clauses"] == counts["clause"]
+    assert totals["points"] == counts["point"]
+    assert totals["other_legal_nodes"] == 0
+
+
+def test_no_duplicate_provision_ids():
+    ids = [record["provision_id"] for record in master_records()]
+    assert len(ids) == len(set(ids))
+
+
+def test_tt51_has_exactly_articles_1_and_2():
+    assert article_numbers("TT_51_2024") == [1, 2]
+
+
+def test_tt51_exact_outer_articles():
+    test_tt51_has_exactly_articles_1_and_2()
+
+
+def test_law112_has_outer_articles():
+    numbers = article_numbers("LAW_112_2025")
+    assert numbers
+    assert numbers == list(range(1, max(numbers) + 1))
+
+
+def test_nd238_has_outer_articles():
+    numbers = article_numbers("ND_238_2026")
+    assert numbers
+    assert numbers == list(range(1, max(numbers) + 1))
+
+
+def test_nd241_has_outer_articles():
+    numbers = article_numbers("ND_241_2026")
+    assert numbers
+    assert numbers == list(range(1, max(numbers) + 1))
+
+
+def test_law118_temporal_target_exists():
+    assert_temporal_target("LAW_118_2025_ART_7_CL_20_PT_A", "2026-01-01")
+
+
+def test_law35_temporal_targets_exist():
+    for provision_id in [
+        "LAW_35_2024_ART_42_CL_2_PT_A",
+        "LAW_35_2024_ART_42_CL_2_PT_B",
+        "LAW_35_2024_ART_43",
+        "LAW_35_2024_ART_50",
+        "LAW_35_2024_ART_84_CL_1",
+    ]:
+        assert_temporal_target(provision_id, "2024-10-01")
+
+
+def test_law36_temporal_target_exists():
+    assert_temporal_target("LAW_36_2024_ART_10_CL_3", "2026-01-01")
+
+
+def test_law36_continuation_no_duplicate_articles():
+    records = document_records("LAW_36_2024")
+    numbers = article_numbers("LAW_36_2024")
+    assert len(numbers) == len(set(numbers))
+    assert numbers == list(range(1, max(numbers) + 1))
+    source_files = {
+        span["file"]
+        for record in records
+        for span in record["source_spans"]
+    }
+    assert source_files == {
+        "raw/laws/36-2024-qh15.pdf",
+        "raw/laws/36-2024-qh15_tiep.pdf",
+    }
+
+
+def test_review_count_consistency():
+    reviews = read_json(ROOT / "metadata" / "provision_review_required.json")
+    report = read_json(ROOT / "metadata" / "provision_extraction_report.json")
+    manifest = read_json(ROOT / "metadata" / "provision_dataset_manifest.json")
+    severity = Counter(item["severity"] for item in reviews)
+    expected = {
+        "review_items_total": len(reviews),
+        "review_items_info": severity["info"],
+        "review_items_warning": severity["warning"],
+        "review_items_error": severity["error"],
+    }
+    for key, value in expected.items():
+        assert report["dataset_totals"][key] == value
+        assert manifest["dataset_totals"][key] == value
+
+
+def test_review_error_count_blocks_readiness():
+    readiness = evaluate_readiness({
+        "review_items_error": 1,
+        "by_document_and_severity": {},
+    })
+    assert readiness["READY_FOR_AMENDMENT_MAPPING"] is False
+    assert readiness["blockers"]

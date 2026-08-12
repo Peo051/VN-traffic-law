@@ -99,11 +99,12 @@
     },
     "parse": {
       "type": "object",
-      "required": ["method", "confidence", "needs_review"],
+      "required": ["method", "confidence", "needs_review", "contains_amendment_payload"],
       "properties": {
         "method": { "type": "string" },
         "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-        "needs_review": { "type": "boolean" }
+        "needs_review": { "type": "boolean" },
+        "contains_amendment_payload": { "type": "boolean" }
       },
       "additionalProperties": false
     }

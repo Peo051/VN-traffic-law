@@ -102,3 +102,35 @@ e) Hành vi e.
     assert "TEST_DOC_ART_1_CL_1_PT_D" in prov_map
     assert "TEST_DOC_ART_1_CL_1_PT_DD" in prov_map
     assert "TEST_DOC_ART_1_CL_1_PT_E" in prov_map
+
+
+def test_quoted_amendment_article_is_not_canonical():
+    doc_meta = {
+        "document_id": "ND_238_2026",
+        "effective_from": "2026-08-15",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    sample_text = """
+Điều 1. Sửa đổi Điều 42
+1. Sửa đổi như sau:
+"Điều 42. Thẩm quyền xử phạt
+1. Nội dung thay thế.";
+Điều 2. Điều khoản thi hành
+1. Nghị định này có hiệu lực.
+"""
+    page = PageData(
+        document_id="ND_238_2026",
+        logical_page=1,
+        source=PageSource(file="test.pdf", source_page=1, sequence=1),
+        extraction=PageExtractionMeta(method="native_text"),
+        raw_text=sample_text,
+        normalized_text=sample_text.strip(),
+    )
+    provisions, _ = LegalParser(doc_meta).parse_pages([page])
+    article_ids = {
+        provision.provision_id
+        for provision in provisions
+        if provision.provision_type == "article"
+    }
+    assert article_ids == {"ND_238_2026_ART_1", "ND_238_2026_ART_2"}

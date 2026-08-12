@@ -21,6 +21,8 @@ class PageExtractionMeta:
     method: str  # native_text, layout_text, ocr_fallback
     confidence: float = 1.0
     warnings: List[str] = field(default_factory=list)
+    extractor_version: str = "0.1"
+    normalizer_version: str = "0.1"
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -67,6 +69,7 @@ class ParseMeta:
     method: str = "deterministic"
     confidence: float = 1.0
     needs_review: bool = False
+    contains_amendment_payload: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
