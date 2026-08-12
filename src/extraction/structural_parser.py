@@ -6,6 +6,7 @@ Regex patterns for detecting Vietnamese legal headings (Phần, Chương, Mục,
 """
 
 import re
+import unicodedata
 from typing import Optional, Tuple, List
 
 # Heading patterns
@@ -25,6 +26,10 @@ RE_ARTICLE_OCR_A4 = re.compile(
 
 RE_CLAUSE = re.compile(r"^(\d+)\.\s*(.*)$")
 RE_CLAUSE_OCR_GLYPH = re.compile(r"^(?P<glyph>§)\.\s*(?P<body>.*)$")
+RE_CLAUSE_OCR_PREFIX = re.compile(
+    r"^[„\.,;:_*#]+\s*(?P<number>\d+)\.\s*(?P<body>.*)$"
+)
+RE_CLAUSE_OCR_COMMA = re.compile(r"^(?P<number>\d+),\s*(?P<body>.*)$")
 RE_POINT = re.compile(r"^([a-zđĐ])[\)\.]\s*(.*)$", re.IGNORECASE)
 
 OCR_CLAUSE_NUMBER_GLYPHS = {
@@ -35,6 +40,40 @@ OCR_CLAUSE_NUMBER_GLYPHS = {
 RE_BODY_CITATION = re.compile(r"^(của|tại|theo|về|được|nêu)\s+(Luật|Nghị định|Thông tư|Quy định|Khoản|Điều)\b", re.IGNORECASE)
 
 class StructuralParser:
+    @staticmethod
+    def _ascii_fold(value: str) -> str:
+        folded = unicodedata.normalize("NFD", value.lower())
+        return "".join(char for char in folded if unicodedata.category(char) != "Mn").replace(
+            "đ", "d"
+        )
+
+    @staticmethod
+    def looks_like_amendment_heading(text: str) -> bool:
+        """Return whether text begins with a canonical amendment operation.
+
+        OCR introduces many accent substitutions in scanned amendment laws, so
+        the comparison intentionally folds Vietnamese diacritics. This helper
+        classifies structure only; it does not infer amendment semantics.
+        """
+        stripped = unicodedata.normalize("NFC", text.lower()).lstrip(
+            ".,;:_-*# '“”\""
+        )
+        if stripped.startswith("bỏ "):
+            return True
+        folded = StructuralParser._ascii_fold(stripped)
+        return folded.startswith((
+            "sua ",
+            "bo sung ",
+            "bai bo ",
+            "thay ",
+            "doi ten ",
+            "danh so ",
+        ))
+
+    @staticmethod
+    def strip_opening_quote(line: str) -> str:
+        return line.strip().lstrip('"“').lstrip()
+
     @staticmethod
     def match_part(line: str) -> Optional[Tuple[str, str]]:
         m = RE_PART.match(line.strip())
@@ -104,12 +143,36 @@ class StructuralParser:
         in body text from being promoted into the canonical hierarchy.
         """
         match = RE_CLAUSE_OCR_GLYPH.match(line.strip())
-        if not match:
+        if match:
+            recovered_number = OCR_CLAUSE_NUMBER_GLYPHS.get(match.group("glyph"))
+            if recovered_number == expected_number:
+                return recovered_number, match.group("body").strip()
+
+        prefixed = RE_CLAUSE_OCR_PREFIX.match(line.strip())
+        comma = RE_CLAUSE_OCR_COMMA.match(line.strip())
+        candidate = prefixed or comma
+        if not candidate:
             return None
-        recovered_number = OCR_CLAUSE_NUMBER_GLYPHS.get(match.group("glyph"))
-        if recovered_number != expected_number:
-            return None
-        return recovered_number, match.group("body").strip()
+        recovered_number = int(candidate.group("number"))
+        body = candidate.group("body").strip()
+        if (
+            recovered_number == expected_number
+            and StructuralParser.looks_like_amendment_heading(body)
+        ):
+            return recovered_number, body
+        return None
+
+    @staticmethod
+    def match_quoted_article(line: str) -> Optional[Tuple[str, str]]:
+        return StructuralParser.match_article(StructuralParser.strip_opening_quote(line))
+
+    @staticmethod
+    def match_quoted_clause(line: str) -> Optional[Tuple[int, str]]:
+        return StructuralParser.match_clause(StructuralParser.strip_opening_quote(line))
+
+    @staticmethod
+    def match_quoted_point(line: str) -> Optional[Tuple[str, str]]:
+        return StructuralParser.match_point(StructuralParser.strip_opening_quote(line))
 
     @staticmethod
     def match_point(line: str) -> Optional[Tuple[str, str]]:

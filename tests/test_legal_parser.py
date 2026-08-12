@@ -1,6 +1,7 @@
 import pytest
 from src.extraction.models import PageData, PageSource, PageExtractionMeta
 from src.extraction.legal_parser import LegalParser
+from src.extraction.structural_parser import StructuralParser
 
 def test_legal_parser_article_clause_point():
     doc_meta = {
@@ -199,4 +200,214 @@ d) Bãi bỏ khoản 2 Điều 10;
         item.issue_type == "ocr_clause_heading_recovered"
         and item.parser_decision == "normalized_to_clause_8"
         for item in reviews
+    )
+
+
+def test_missing_open_quote_does_not_promote_inner_clause_heading():
+    doc_meta = {
+        "document_id": "LAW_118_2025",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    page_22 = """
+Điều 8. Sửa đổi, bổ sung một số điều của Luật Đường bộ
+1. Sửa đổi, bổ sung khoản 6 Điều 2 như sau:
+6. Cơ quan quản lý đường bộ là cơ quan thuộc Bộ Xây dựng;
+cơ quan chuyên môn thuộc Ủy ban nhân dân cấp tỉnh.”.
+2. Sửa đổi, bổ sung một số điểm, khoản của Điều 5 như sau:
+a) Sửa đổi, bổ sung điểm c khoản 1 như sau:
+“c) Bộ Xây dựng tổ chức lập quy hoạch mạng lưới đường bộ.”;
+b) Sửa đổi, bổ sung điểm c khoản 2 như sau:
+“c) Bộ Xây dựng tổ chức lập quy hoạch kết cấu hạ tầng đường bộ.”
+3. Sửa đổi, bổ sung Điều 8 như sau:
+“Điều 8. Phân loại đường bộ theo cấp quản lý
+1. Đường bộ theo cấp quản lý bao gồm các loại đường sau đây:
+a) Quốc lộ;
+b) Đường tỉnh;
+6. Chính phủ quy định chi tiết Điều này.”.
+4. Sửa đổi, bổ sung khoản 3 Điều 27 như sau:
+“3. Trách nhiệm công bố tải trọng được quy định như sau:”
+5. Sửa đổi, bổ sung khoản 1 Điều 29 như sau:
+“1. Đường bộ được thẩm tra về an toàn giao thông.”.
+"""
+    page_24 = """
+6. Sửa đổi, bổ sung điểm a và điểm b khoản 1 Điều 39 như sau:
+“a) Bến xe được xây dựng tại các khu vực cần thiết;
+b) Bãi đỗ xe được xây dựng phù hợp với nhu cầu.”.
+7. Sửa đổi, bổ sung khoản 3 Điều 78 như sau:
+“3. Người thuê phương tiện để tự lái.”.
+§. Thay thế cụm từ “Bộ Giao thông vận tải” bằng cụm từ “Bộ Xây dựng”.
+9. Bỏ một số cụm từ tại một số khoản, điều như sau:
+a) Bỏ cụm từ tại khoản 3 Điều 10;
+b) Bỏ cụm từ tại khoản 1 Điều 12.
+10. Bãi bỏ khoản 4 Điều 10, Điều 83.
+"""
+    pages = [
+        PageData(
+            document_id="LAW_118_2025",
+            logical_page=22,
+            source=PageSource(file="raw/laws/118-2025-qh15.pdf", source_page=22, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_22,
+            normalized_text=page_22.strip(),
+        ),
+        PageData(
+            document_id="LAW_118_2025",
+            logical_page=24,
+            source=PageSource(file="raw/laws/118-2025-qh15.pdf", source_page=24, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_24,
+            normalized_text=page_24.strip(),
+        ),
+    ]
+
+    provisions, reviews = LegalParser(doc_meta).parse_pages(pages)
+    clauses = [
+        provision
+        for provision in provisions
+        if provision.provision_type == "clause"
+        and provision.hierarchy.article == "8"
+    ]
+    clause_map = {provision.hierarchy.clause: provision for provision in clauses}
+    assert [provision.hierarchy.clause for provision in clauses] == list(range(1, 11))
+    assert "6. Cơ quan quản lý đường bộ" in clause_map[1].text
+    assert clause_map[6].text.startswith("6. Sửa đổi, bổ sung")
+    assert "Điều 39" in clause_map[6].text.splitlines()[0]
+    assert {
+        provision.hierarchy.point
+        for provision in provisions
+        if provision.parent_provision_id == "LAW_118_2025_ART_8_CL_2"
+    } == {"a", "b"}
+    assert any(
+        item.issue_type == "quoted_clause_heading_ignored"
+        and item.context.startswith("6. Cơ quan quản lý đường bộ")
+        for item in reviews
+    )
+    assert sum(
+        item.issue_type == "quoted_point_heading_ignored" for item in reviews
+    ) >= 2
+
+
+def test_ocr_prefixed_expected_amendment_clause_is_recovered():
+    doc_meta = {
+        "document_id": "LAW_118_2025",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    text = """
+Điều 6. Sửa đổi, bổ sung một số điều của Luật có liên quan
+1. Sửa đổi khoản 3 Điều 30 như sau:
+“3. Nội dung thay thế.”.
+„2. Thay thế từ “thị trấn” bằng từ “đặc khu”.
+3. Bỏ một cụm từ tại khoản 2 Điều 14.
+"""
+    page = PageData(
+        document_id="LAW_118_2025",
+        logical_page=16,
+        source=PageSource(file="raw/laws/118-2025-qh15.pdf", source_page=16, sequence=1),
+        extraction=PageExtractionMeta(method="ocr_fallback"),
+        raw_text=text,
+        normalized_text=text.strip(),
+    )
+    provisions, _ = LegalParser(doc_meta).parse_pages([page])
+    assert [
+        provision.hierarchy.clause
+        for provision in provisions
+        if provision.provision_type == "clause"
+    ] == [1, 2, 3]
+
+
+def test_ascii_quote_payload_survives_stray_leading_quote_across_page():
+    doc_meta = {
+        "document_id": "ND_241_2026",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    page_23 = """
+Điều 19. Sửa đổi, bổ sung Điều 46
+"Điều 46. Lập dự án đầu tư mở rộng, nâng cấp đường cao tốc
+1. Cơ quan ký kết hợp đồng thỏa thuận với nhà đầu tư hiện hữu.
+2. Trường hợp các bên thống nhất thì đơn vị chuẩn bị dự án lập báo cáo.
+3. Việc lập, thẩm định báo cáo thực hiện theo pháp luật về đầu tư theo phương thức đối
+"tác công tư.
+"""
+    page_24 = """
+4. Trường hợp nhà đầu tư hiện hữu tham gia thực hiện dự án mở rộng.
+5. Nhà đầu tư hiện hữu và nhà đầu tư mở rộng có trách nhiệm phối hợp.
+6. Trường hợp cơ quan ký kết hợp đồng không thỏa thuận được với nhà đầu tư hiện hữu.".
+Điều 20. Sửa đổi, bổ sung Điều 47
+"Điều 47. Điều chỉnh dự án để mở rộng, nâng cấp đường cao tốc".
+"""
+    pages = [
+        PageData(
+            document_id="ND_241_2026",
+            logical_page=23,
+            source=PageSource(file="raw/decrees/241-ndcp.signed.pdf", source_page=23, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_23,
+            normalized_text=page_23.strip(),
+        ),
+        PageData(
+            document_id="ND_241_2026",
+            logical_page=24,
+            source=PageSource(file="raw/decrees/241-ndcp.signed.pdf", source_page=24, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_24,
+            normalized_text=page_24.strip(),
+        ),
+    ]
+    provisions, reviews = LegalParser(doc_meta).parse_pages(pages)
+    assert not any(
+        provision.provision_type == "clause"
+        and provision.hierarchy.article == "19"
+        for provision in provisions
+    )
+    article_19 = next(
+        provision
+        for provision in provisions
+        if provision.provision_id == "ND_241_2026_ART_19"
+    )
+    assert "4. Trường hợp nhà đầu tư hiện hữu" in article_19.text
+    assert sum(
+        item.issue_type == "quoted_clause_heading_ignored" for item in reviews
+    ) >= 6
+
+
+def test_punctuation_prefixed_expected_outer_clause_is_recovered():
+    doc_meta = {
+        "document_id": "ND_241_2026",
+        "effective_from": "2026-07-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    text = """
+Điều 25. Bổ sung, thay thế, bãi bỏ một số quy định
+._ 1. Thay thế cụm từ “Bộ Giao thông vận tải” bằng cụm từ “Bộ Xây dựng”.
+2. Thay thế cụm từ “Bộ Kế hoạch và Đầu tư” bằng cụm từ “Bộ Tài chính”.
+"""
+    page = PageData(
+        document_id="ND_241_2026",
+        logical_page=28,
+        source=PageSource(file="raw/decrees/241-ndcp.signed.pdf", source_page=28, sequence=1),
+        extraction=PageExtractionMeta(method="ocr_fallback"),
+        raw_text=text,
+        normalized_text=text.strip(),
+    )
+    provisions, _ = LegalParser(doc_meta).parse_pages([page])
+    assert [
+        provision.hierarchy.clause
+        for provision in provisions
+        if provision.provision_type == "clause"
+    ] == [1, 2]
+
+
+def test_amendment_heading_does_not_confuse_bo_with_bo_ministry():
+    assert StructuralParser.looks_like_amendment_heading(
+        "Bỏ cụm từ tại khoản 1 Điều 12"
+    )
+    assert not StructuralParser.looks_like_amendment_heading(
+        "Bộ Xây dựng tổ chức lập quy hoạch"
     )

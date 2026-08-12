@@ -201,3 +201,61 @@ def test_law112_article55_no_duplicate_outer_clauses():
         for record in law112_article55_clauses()
     ]
     assert len(clause_numbers) == len(set(clause_numbers))
+
+
+def law118_article8_clauses():
+    return [
+        record
+        for record in document_records("LAW_118_2025")
+        if record["provision_type"] == "clause"
+        and str(record["hierarchy"]["article"]) == "8"
+    ]
+
+
+def test_law118_article8_exact_outer_clause_sequence():
+    assert [
+        record["hierarchy"]["clause"] for record in law118_article8_clauses()
+    ] == list(range(1, 11))
+
+
+def test_law118_article8_quoted_clause6_not_outer_clause():
+    clauses = {
+        record["provision_id"]: record for record in law118_article8_clauses()
+    }
+    clause_6 = clauses["LAW_118_2025_ART_8_CL_6"]
+    assert clause_6["text"].startswith("6. Sửa đổi, bổ sung")
+    assert "Điều 39" in clause_6["text"].splitlines()[0]
+    assert not clause_6["text"].startswith("6. Cơ quan quản lý đường bộ")
+
+
+def test_law118_article8_clauses_2_to_5_exist():
+    ids = [record["provision_id"] for record in law118_article8_clauses()]
+    for clause_number in range(2, 6):
+        assert ids.count(f"LAW_118_2025_ART_8_CL_{clause_number}") == 1
+
+
+def test_law118_article8_outer_clause_provenance():
+    clauses = law118_article8_clauses()
+    assert len(clauses) == 10
+    for record in clauses:
+        assert record["text"].strip()
+        assert record["source_spans"]
+        for span in record["source_spans"]:
+            assert span["file"] == "raw/laws/118-2025-qh15.pdf"
+            assert 22 <= span["page_start"] <= span["page_end"] <= 24
+
+
+def test_law118_article8_quoted_points_remain_payload():
+    records = document_records("LAW_118_2025")
+    clause_1 = next(
+        record for record in records
+        if record["provision_id"] == "LAW_118_2025_ART_8_CL_1"
+    )
+    clause_2_points = [
+        record
+        for record in records
+        if record.get("parent_provision_id") == "LAW_118_2025_ART_8_CL_2"
+    ]
+    assert "6. Cơ quan quản lý đường bộ" in clause_1["text"]
+    assert [record["hierarchy"]["point"] for record in clause_2_points] == ["a", "b"]
+    assert all("c) Bộ Xây dựng" in record["text"] for record in clause_2_points)

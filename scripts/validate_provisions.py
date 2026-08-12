@@ -20,6 +20,9 @@ from src.extraction.reconciliation import (  # noqa: E402
     read_json,
     read_jsonl,
 )
+from src.extraction.amendment_structure import (  # noqa: E402
+    audit_amendment_corpus,
+)
 
 
 TEMPORAL_CHECKS = [
@@ -147,6 +150,58 @@ def validate_provisions() -> bool:
             errors.append(f"{document_id} has no canonical outer Articles")
         elif articles[0] != 1:
             errors.append(f"{document_id} canonical outer structure does not begin at Article 1")
+
+    amendment_audit = audit_amendment_corpus(per_document, review_items)
+    errors.extend(
+        f"amendment structure: {message}"
+        for message in amendment_audit["blocking_errors"]
+    )
+    for document_id, document_audit in amendment_audit["documents"].items():
+        if document_audit["sequence_jump_count"]:
+            warnings.append(
+                f"{document_id} has {document_audit['sequence_jump_count']} "
+                "informational outer-clause sequence jumps"
+            )
+
+    law118_article8 = [
+        record
+        for record in per_document.get("LAW_118_2025", [])
+        if record.get("provision_type") == "clause"
+        and str(record.get("hierarchy", {}).get("article")) == "8"
+    ]
+    article8_sequence = [
+        record.get("hierarchy", {}).get("clause") for record in law118_article8
+    ]
+    if article8_sequence != list(range(1, 11)):
+        errors.append(
+            f"LAW_118_2025 Article 8 outer clauses are {article8_sequence}, "
+            "expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+        )
+    article8_map = {record.get("provision_id"): record for record in law118_article8}
+    clause1 = article8_map.get("LAW_118_2025_ART_8_CL_1", {})
+    clause6 = article8_map.get("LAW_118_2025_ART_8_CL_6", {})
+    clause1_text = str(clause1.get("text", ""))
+    clause6_text = str(clause6.get("text", ""))
+    if "Cơ quan quản lý đường bộ" not in clause1_text:
+        errors.append("LAW_118_2025 Article 8 Clause 1 lost its quoted Clause 6 payload")
+    if (
+        not clause6_text.startswith("6. Sửa đổi, bổ sung")
+        or "Điều 39" not in clause6_text.splitlines()[0]
+        or clause6_text.startswith("6. Cơ quan quản lý đường bộ")
+    ):
+        errors.append(
+            "LAW_118_2025 Article 8 Clause 6 is not the genuine Điều 39 amendment"
+        )
+    for record in law118_article8:
+        provision_id = record.get("provision_id")
+        spans = record.get("source_spans", [])
+        if not spans or any(
+            span.get("file") != "raw/laws/118-2025-qh15.pdf"
+            or span.get("page_start", 0) < 22
+            or span.get("page_end", 0) > 24
+            for span in spans
+        ):
+            errors.append(f"{provision_id} has invalid Article 8 source provenance")
 
     for provision_id, effective_from, source in TEMPORAL_CHECKS:
         provision = provision_map.get(provision_id)

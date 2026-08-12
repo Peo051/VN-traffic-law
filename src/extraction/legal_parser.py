@@ -25,7 +25,7 @@ class LegalParser:
     canonical hierarchy.
     """
 
-    VERSION = "0.5"
+    VERSION = "0.6"
     QUOTE_AWARE_DOCUMENTS = frozenset({
         "LAW_112_2025",
         "LAW_118_2025",
@@ -52,7 +52,10 @@ class LegalParser:
         stripped = line.lstrip()
         if in_quote:
             closes_typographic = "”" in line
-            closes_ascii = '"' in line
+            # A stray ASCII quote at the beginning of an OCR continuation is
+            # not a reliable closing boundary. Canonical source closers occur
+            # at the end of the quoted payload, optionally before punctuation.
+            closes_ascii = bool(re.search(r'"\s*[\.;,:\)\]]*\s*$', stripped))
             return True, not (closes_typographic or closes_ascii)
 
         starts_typographic = stripped.startswith("“")
@@ -176,6 +179,36 @@ class LegalParser:
                 continue
             record["quoted"], in_quote = self._quote_state(record["line"], in_quote)
 
+    @staticmethod
+    def _has_unmatched_closing_quote(line: str) -> bool:
+        if line.count("”") > line.count("“"):
+            return True
+        return line.count('"') % 2 == 1 and line.rstrip(" .;,:").endswith('"')
+
+    def _missing_open_quote_end(
+        self,
+        records: List[Dict[str, Any]],
+        start_index: int,
+        canonical_article_lines: Set[int],
+    ) -> Optional[int]:
+        """Find a deterministic OCR-dropped opening quote boundary.
+
+        The candidate must close before another outer amendment-operation
+        heading or canonical Article. This keeps sequence gaps available for
+        review instead of treating every numeric jump as quoted payload.
+        """
+        for index in range(start_index, min(len(records), start_index + 100)):
+            if index != start_index and index in canonical_article_lines:
+                return None
+            line = records[index]["line"]
+            if index != start_index:
+                clause = StructuralParser.match_clause(line)
+                if clause and StructuralParser.looks_like_amendment_heading(clause[1]):
+                    return None
+            if self._has_unmatched_closing_quote(line):
+                return index
+        return None
+
     def _resolve_temporal(
         self,
         article_number: Optional[str],
@@ -258,6 +291,7 @@ class LegalParser:
         seen_clause_numbers: Set[int] = set()
         seen_point_ids: Set[str] = set()
         last_clause_number = 0
+        recovered_quote_end: Optional[int] = None
 
         def parse_meta(container: Dict[str, Any]) -> ParseMeta:
             return ParseMeta(
@@ -274,6 +308,45 @@ class LegalParser:
             self._extend_source(container, page)
             if quoted:
                 container["contains_amendment_payload"] = True
+
+        def record_quoted_heading(
+            line: str,
+            page: PageData,
+            *,
+            known_type: Optional[str] = None,
+        ) -> None:
+            issue_type = None
+            if known_type == "clause" or StructuralParser.match_quoted_clause(line):
+                issue_type = "quoted_clause_heading_ignored"
+            elif StructuralParser.match_quoted_article(line):
+                issue_type = "quoted_article_heading_ignored"
+            elif StructuralParser.match_quoted_point(line):
+                issue_type = "quoted_point_heading_ignored"
+            if issue_type is None:
+                return
+            parent_id = None
+            if current_point is not None and current_clause is not None:
+                parent_id = (
+                    f"{current_clause['provision_id']}_PT_"
+                    f"{StructuralParser.normalize_point_id(current_point['point_letter'])}"
+                )
+            elif current_clause is not None:
+                parent_id = current_clause["provision_id"]
+            elif current_article is not None:
+                parent_id = current_article["provision_id"]
+            review_items.append(ReviewItem(
+                document_id=self.doc_id,
+                source_file=page.source.file,
+                page=page.logical_page,
+                issue_type=issue_type,
+                severity="info",
+                context=line,
+                parser_decision=f"preserved_in_{parent_id or 'parent_text'}",
+                reason=(
+                    "The structural-looking line is inside deterministic quoted "
+                    "amendment payload and is not part of the outer hierarchy."
+                ),
+            ))
 
         def finalize_point() -> None:
             nonlocal current_point
@@ -387,13 +460,50 @@ class LegalParser:
                 seen_clause_numbers = set()
                 seen_point_ids = set()
                 last_clause_number = 0
+                recovered_quote_end = None
                 continue
 
-            if quoted:
+            if recovered_quote_end is not None:
+                record_quoted_heading(line, page)
                 append_to(current_point, line, page, True)
                 append_to(current_clause, line, page, True)
                 append_to(current_article, line, page, True)
+                if record_index >= recovered_quote_end:
+                    recovered_quote_end = None
                 continue
+
+            if quoted:
+                reset_clause = StructuralParser.match_clause(line)
+                if reset_clause is None and current_article is not None:
+                    reset_clause = StructuralParser.match_ocr_clause(
+                        line,
+                        expected_number=last_clause_number + 1,
+                    )
+                if not (
+                    reset_clause
+                    and reset_clause[0] == last_clause_number + 1
+                    and StructuralParser.looks_like_amendment_heading(reset_clause[1])
+                ):
+                    record_quoted_heading(line, page)
+                    append_to(current_point, line, page, True)
+                    append_to(current_clause, line, page, True)
+                    append_to(current_article, line, page, True)
+                    continue
+                quoted = False
+                record["quoted"] = False
+                review_items.append(ReviewItem(
+                    document_id=self.doc_id,
+                    source_file=page.source.file,
+                    page=page.logical_page,
+                    issue_type="ocr_quote_boundary_recovered",
+                    severity="info",
+                    context=line,
+                    parser_decision=f"resumed_outer_clause_{reset_clause[0]}",
+                    reason=(
+                        "The next expected outer amendment operation closes a stale "
+                        "OCR quote state whose source closing mark was omitted."
+                    ),
+                ))
 
             part_match = StructuralParser.match_part(line)
             if part_match:
@@ -418,6 +528,31 @@ class LegalParser:
                 recovered_ocr_clause = clause_match is not None
             if clause_match and current_article is not None:
                 clause_number = clause_match[0]
+                current_heading = current_clause["lines"][0] if current_clause else ""
+                current_intro = StructuralParser.match_clause(current_heading)
+                introduces_payload = bool(
+                    current_intro
+                    and StructuralParser.looks_like_amendment_heading(current_intro[1])
+                    and "nhu sau" in StructuralParser._ascii_fold(current_intro[1])
+                )
+                if (
+                    self.doc_id in self.QUOTE_AWARE_DOCUMENTS
+                    and introduces_payload
+                    and not StructuralParser.looks_like_amendment_heading(clause_match[1])
+                ):
+                    quote_end = self._missing_open_quote_end(
+                        records,
+                        record_index,
+                        canonical_article_lines,
+                    )
+                    if quote_end is not None:
+                        record_quoted_heading(line, page, known_type="clause")
+                        append_to(current_point, line, page, True)
+                        append_to(current_clause, line, page, True)
+                        append_to(current_article, line, page, True)
+                        if quote_end > record_index:
+                            recovered_quote_end = quote_end
+                        continue
                 if clause_number not in seen_clause_numbers and clause_number > last_clause_number:
                     canonical_line = line
                     if recovered_ocr_clause:
@@ -433,6 +568,20 @@ class LegalParser:
                             reason=(
                                 "The OCR glyph maps to the next expected outer clause "
                                 "number and is supported by the signed source layout."
+                            ),
+                        ))
+                    if clause_number > last_clause_number + 1:
+                        review_items.append(ReviewItem(
+                            document_id=self.doc_id,
+                            source_file=page.source.file,
+                            page=page.logical_page,
+                            issue_type="outer_clause_sequence_jump",
+                            severity="info",
+                            context=line,
+                            parser_decision="accepted_with_sequence_jump",
+                            reason=(
+                                f"Outer clause sequence advanced from {last_clause_number} "
+                                f"to {clause_number}; signed-source review is required."
                             ),
                         ))
                     finalize_clause()

@@ -3,7 +3,7 @@
   "schema_version": "0.2",
   "pipeline_version": "0.1.1",
   "parser_versions": {
-    "legal_parser": "0.5",
+    "legal_parser": "0.6",
     "qcvn_parser": "0.2",
     "pdf_extractor": "0.2",
     "text_normalizer": "0.2"
@@ -21,16 +21,16 @@
     "pages_native_text": 461,
     "pages_layout_text": 103,
     "pages_ocr": 424,
-    "legal_provision_records": 4737,
+    "legal_provision_records": 4746,
     "articles": 432,
-    "clauses": 1921,
-    "points": 2384,
+    "clauses": 1940,
+    "points": 2374,
     "other_legal_nodes": 0,
     "qcvn_nodes": 97,
     "appendix_nodes": 1,
-    "total_structured_records": 4835,
-    "review_items_total": 458,
-    "review_items_info": 456,
+    "total_structured_records": 4844,
+    "review_items_total": 1028,
+    "review_items_info": 1026,
     "review_items_warning": 2,
     "review_items_error": 0
   },
@@ -139,7 +139,7 @@
       "total_legal_provisions": 747,
       "qcvn_nodes": 0,
       "appendix_nodes": 1,
-      "review_info": 147,
+      "review_info": 158,
       "review_warning": 1,
       "review_error": 0
     },
@@ -157,7 +157,7 @@
       "total_legal_provisions": 1071,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 118,
+      "review_info": 140,
       "review_warning": 0,
       "review_error": 0
     },
@@ -175,7 +175,7 @@
       "total_legal_provisions": 613,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 55,
+      "review_info": 81,
       "review_warning": 0,
       "review_error": 0
     },
@@ -187,13 +187,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 28,
       "articles": 11,
-      "clauses": 100,
-      "points": 80,
+      "clauses": 122,
+      "points": 82,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 191,
+      "total_legal_provisions": 215,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 35,
+      "review_info": 210,
       "review_warning": 0,
       "review_error": 0
     },
@@ -205,13 +205,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 14,
       "articles": 21,
-      "clauses": 45,
+      "clauses": 47,
       "points": 9,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 75,
+      "total_legal_provisions": 77,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 14,
+      "review_info": 120,
       "review_warning": 0,
       "review_error": 0
     },
@@ -223,45 +223,50 @@
       "pages_layout_text": 0,
       "pages_ocr": 77,
       "articles": 28,
-      "clauses": 71,
-      "points": 53,
+      "clauses": 66,
+      "points": 41,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 152,
+      "total_legal_provisions": 135,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 87,
+      "review_info": 317,
       "review_warning": 0,
       "review_error": 0
     }
   },
   "review_summary": {
-    "review_items_total": 458,
-    "review_items_info": 456,
+    "review_items_total": 1028,
+    "review_items_info": 1026,
     "review_items_warning": 2,
     "review_items_error": 0,
     "by_issue_type": {
       "empty_page": 2,
       "noncanonical_article_heading": 18,
-      "ocr_clause_heading_recovered": 14,
-      "ocr_fallback": 424
+      "ocr_clause_heading_recovered": 20,
+      "ocr_fallback": 424,
+      "ocr_quote_boundary_recovered": 7,
+      "outer_clause_sequence_jump": 44,
+      "quoted_article_heading_ignored": 26,
+      "quoted_clause_heading_ignored": 204,
+      "quoted_point_heading_ignored": 283
     },
     "by_document": {
-      "LAW_112_2025": 55,
-      "LAW_118_2025": 35,
+      "LAW_112_2025": 81,
+      "LAW_118_2025": 210,
       "LAW_36_2024": 1,
-      "ND_165_2024": 148,
-      "ND_168_2024": 118,
-      "ND_238_2026": 14,
-      "ND_241_2026": 87
+      "ND_165_2024": 159,
+      "ND_168_2024": 140,
+      "ND_238_2026": 120,
+      "ND_241_2026": 317
     },
     "by_document_and_severity": {
       "LAW_112_2025": {
-        "info": 55,
+        "info": 81,
         "warning": 0,
         "error": 0
       },
       "LAW_118_2025": {
-        "info": 35,
+        "info": 210,
         "warning": 0,
         "error": 0
       },
@@ -271,22 +276,22 @@
         "error": 0
       },
       "ND_165_2024": {
-        "info": 147,
+        "info": 158,
         "warning": 1,
         "error": 0
       },
       "ND_168_2024": {
-        "info": 118,
+        "info": 140,
         "warning": 0,
         "error": 0
       },
       "ND_238_2026": {
-        "info": 14,
+        "info": 120,
         "warning": 0,
         "error": 0
       },
       "ND_241_2026": {
-        "info": 87,
+        "info": 317,
         "warning": 0,
         "error": 0
       }

@@ -125,6 +125,16 @@ def _article_numbers(snapshot: Dict[str, Any], document_id: str) -> List[str]:
     return numbers
 
 
+def _outer_clause_sequence(records: List[Dict[str, Any]], article: str) -> List[int]:
+    return [
+        record.get("hierarchy", {}).get("clause")
+        for record in records
+        if record.get("provision_type") == "clause"
+        and str(record.get("hierarchy", {}).get("article")) == article
+        and isinstance(record.get("hierarchy", {}).get("clause"), int)
+    ]
+
+
 def _additional_invariants(after: Dict[str, Any]) -> List[str]:
     failures: List[str] = []
     tt51_articles = _article_numbers(after, "TT_51_2024")
@@ -197,6 +207,20 @@ def _write_markdown(report: Dict[str, Any], path: str) -> None:
     lines.extend(f"- {finding}" for finding in report["mismatches_found"])
     lines.extend(["", "## Corrections", ""])
     lines.extend(f"- {correction}" for correction in report["corrections"])
+    structural = report.get("law118_article8_correction", {})
+    if structural:
+        lines.extend([
+            "",
+            "## LAW_118 Article 8 Structural Correction",
+            "",
+            f"- Before outer clauses: `{structural.get('before_outer_clauses', [])}`",
+            f"- Corrected outer clauses: `{structural.get('after_outer_clauses', [])}`",
+            f"- Missing after correction: `{structural.get('missing_after', [])}`",
+            f"- Duplicate after correction: `{structural.get('duplicates_after', [])}`",
+            f"- Root cause: {structural.get('root_cause', '')}",
+            f"- Parser fix: {structural.get('parser_fix', '')}",
+            f"- Quoted structures ignored: `{structural.get('quoted_heading_counts', {})}`",
+        ])
     lines.extend([
         "",
         "## Per-document Final Table",
@@ -252,13 +276,37 @@ def main() -> int:
     with open(extraction_report_path, "r", encoding="utf-8") as stream:
         extraction_report = json.load(stream)
 
+    before_law118 = _jsonl_text(
+        _git_text(initial_head, "normalized/documents/LAW_118_2025.jsonl")
+    )
+    with open(
+        os.path.join(ROOT_DIR, "normalized", "documents", "LAW_118_2025.jsonl"),
+        "r",
+        encoding="utf-8",
+    ) as stream:
+        after_law118 = _jsonl_text(stream.read())
+    before_sequence = _outer_clause_sequence(before_law118, "8")
+    after_sequence = _outer_clause_sequence(after_law118, "8")
+    after_counts = Counter(after_sequence)
+    review_summary = after.get("review", {}).get("by_issue_type", {})
+
     report = {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "initial_git_head": initial_head,
         "dataset_semantics": extraction_report.get("dataset_semantics", {}),
         "before": before,
         "after": after,
-        "mismatches_found": _findings(before),
+        "mismatches_found": sorted(set([
+            *_findings(before),
+            *(
+                [
+                    "LAW_118 Article 8 outer clause hierarchy was "
+                    f"{before_sequence} instead of source-verified {list(range(1, 11))}."
+                ]
+                if before_sequence != list(range(1, 11))
+                else []
+            ),
+        ])),
         "corrections": [
             "Separated canonical legal provisions from QCVN and document appendix nodes.",
             "Rebuilt report and manifest totals directly from canonical JSONL artifacts.",
@@ -266,7 +314,34 @@ def main() -> int:
             "Made Article selection sequential and quote-aware to exclude amendment payload headings.",
             "Added explicit review severity summaries and readiness policy enforcement.",
             "Added master/per-document, duplicate-ID, report, manifest, and legal-anchor validation.",
+            "Separated quoted target hierarchy from outer amendment hierarchy when OCR omitted quote boundaries.",
+            "Restored source-backed LAW_118 Article 8 outer Clauses 2 through 6 through generic parsing.",
+            "Added amendment-document structural audit and exact LAW_118 Article 8 regression invariants.",
         ],
+        "law118_article8_correction": {
+            "before_outer_clauses": before_sequence,
+            "after_outer_clauses": after_sequence,
+            "missing_after": [value for value in range(1, 11) if value not in after_counts],
+            "duplicates_after": [
+                value for value, count in sorted(after_counts.items()) if count > 1
+            ],
+            "root_cause": (
+                "OCR omitted an opening amendment-payload quote, so its inner Clause 6 "
+                "was promoted and later genuine outer clauses were rejected as out of order."
+            ),
+            "parser_fix": (
+                "Combined amendment payload-introduction context, quote-closure lookahead, "
+                "operation-heading detection, and expected sequence recovery."
+            ),
+            "quoted_heading_counts": {
+                issue_type: review_summary.get(issue_type, 0)
+                for issue_type in (
+                    "quoted_article_heading_ignored",
+                    "quoted_clause_heading_ignored",
+                    "quoted_point_heading_ignored",
+                )
+            },
+        },
         "invariant_failures": invariant_failures,
         "per_document_final_table": list(extraction_report.get("documents", {}).values()),
         "status": status,
