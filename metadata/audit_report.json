@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "dataset": "Vietnam Traffic Legal Dataset",
+  "document_count": 11,
+  "manual_review_items_count": 3,
+  "corrections": [
+    {
+      "document_id": "LAW_118_2025",
+      "field": "effective_exceptions.basis",
+      "old_value": { "article": 10 },
+      "new_value": { "article": 11, "clause": 2 },
+      "reason": "Điều chỉnh basis căn cứ hiệu lực cho điểm a khoản 20 Điều 7 (từ 2026-01-01) theo đúng Khoản 2 Điều 11 (Điều khoản thi hành) tại trang 28 chính văn Luật 118/2025/QH15.",
+      "official_source": "raw/laws/118-2025-qh15.pdf (trang 28)",
+      "verification_method": "pdf_text_audit"
+    },
+    {
+      "document_id": "LAW_35_2024",
+      "field": "effective_exceptions.targets",
+      "old_value": "Khoản 2 Điều 85 làm target single provision",
+      "new_value": [
+        { "article": 42, "clause": 2, "points": ["a", "b"] },
+        { "article": 43 },
+        { "article": 50 },
+        { "article": 84, "clause": 1 }
+      ],
+      "reason": "Chuyển Khoản 2 Điều 85 về đúng vai trò legal basis và khai báo mảng targets[] gồm các điều khoản áp dụng mốc hiệu lực 2024-10-01.",
+      "official_source": "raw/laws/35-2024-qh15.pdf (trang 69)",
+      "verification_method": "pdf_text_audit"
+    },
+    {
+      "document_id": "LAW_112_2025",
+      "field": "corpus_inclusion",
+      "old_value": "Chưa có record trong documents[]",
+      "new_value": "Bổ sung LAW_112_2025 (112/2025/QH15) vào corpus registry v1.1 với file đính kèm chính thức 112-2025-qh15.pdf",
+      "reason": "Hoàn chỉnh chuỗi sửa đổi của LAW_35_2024, tải file đính kèm chính thức từ vanban.chinhphu.vn (docid 216547) và đối soát SHA-256.",
+      "official_source": "https://vanban.chinhphu.vn/?pageid=27160&docid=216547",
+      "verification_method": "official_attachment_audit"
+    },
+    {
+      "document_id": "LAW_118_2025",
+      "field": "source.document_page_url",
+      "old_value": "docid 213500",
+      "new_value": "https://vanban.chinhphu.vn/?pageid=27160&docid=216534",
+      "reason": "Chỉnh sửa URL chính thức theo docid 216534 đã đối soát tiêu đề trang web chính xác 'Luật số 118/2025/QH15...'.",
+      "official_source": "https://vanban.chinhphu.vn/?pageid=27160&docid=216534",
+      "verification_method": "official_document_page_audit"
+    },
+    {
+      "document_id": "ND_238_2026",
+      "field": "source.document_page_url",
+      "old_value": "docid 214120",
+      "new_value": "https://vanban.chinhphu.vn/?pageid=27160&docid=218613",
+      "reason": "Chỉnh sửa URL chính thức theo docid 218613 đã đối soát tiêu đề trang web chính xác 'Nghị định số 238/2026/NĐ-CP...'.",
+      "official_source": "https://vanban.chinhphu.vn/?pageid=27160&docid=218613",
+      "verification_method": "official_document_page_audit"
+    },
+    {
+      "document_id": "ND_241_2026",
+      "field": "source.document_page_url",
+      "old_value": "docid 214125",
+      "new_value": "https://vanban.chinhphu.vn/?pageid=27160&docid=218631",
+      "reason": "Chỉnh sửa URL chính thức theo docid 218631 đã đối soát tiêu đề trang web chính xác 'Nghị định số 241/2026/NĐ-CP...'.",
+      "official_source": "https://vanban.chinhphu.vn/?pageid=27160&docid=218631",
+      "verification_method": "official_document_page_audit"
+    }
+  ]
+}

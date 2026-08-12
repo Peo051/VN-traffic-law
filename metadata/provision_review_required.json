@@ -1,0 +1,3502 @@
+[
+  {
+    "document_id": "LAW_35_2024",
+    "source_file": "raw/laws/35-2024-qh15.pdf",
+    "page": 67,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_35_2024_ART_84_CL_1 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_35_2024",
+    "source_file": "raw/laws/35-2024-qh15.pdf",
+    "page": 67,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_35_2024_ART_84_CL_1 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_36_2024",
+    "source_file": "raw/laws/36-2024-qh15.pdf",
+    "page": 21,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 21 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_36_2024",
+    "source_file": "raw/laws/36-2024-qh15_tiep.pdf",
+    "page": 80,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_36_2024_ART_89_CL_1 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_36_2024",
+    "source_file": "raw/laws/36-2024-qh15_tiep.pdf",
+    "page": 81,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_36_2024_ART_89_CL_3 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 2,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 2 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 3,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 3 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 4,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 4 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 5,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 5 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 6,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 6 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 7,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 7 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 8,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 8 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 9,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 9 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 10,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 10 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 11,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 11 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 12,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 12 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 13,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 13 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 14,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 14 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 15,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 15 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 16,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 16 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 17,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 17 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 18,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 18 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 19,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 19 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 20,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 20 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 21,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 21 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 22,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 22 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 23,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 23 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 24,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 24 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 25,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 25 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 26,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 26 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 27,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 27 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 28,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 28 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 29,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 29 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 30,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 30 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 31,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 31 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 32,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 32 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 33,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 33 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 34,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 34 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 35,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 35 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 36,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 36 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 37,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 37 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 38,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 38 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 39,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 39 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 40,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 40 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 41,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 41 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 42,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 42 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 43,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 43 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 44,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 44 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 45,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 45 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 46,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 46 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 47,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 47 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 48,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 48 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 49,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 49 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 50,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 50 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 51,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 51 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 52,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 52 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 53,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 53 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 54,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 54 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 55,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 55 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 56,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 56 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 57,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 57 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 58,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 58 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 59,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 59 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 60,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 60 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 61,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 61 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 62,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 62 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 63,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 63 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 64,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 64 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 65,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 65 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 66,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 66 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 67,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 67 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 68,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 68 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 69,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 69 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 70,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 70 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 71,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 71 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 72,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 72 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 73,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 73 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 74,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 74 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 75,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 75 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 76,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 76 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 2,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 2 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 3,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 3 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 4,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 4 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 5,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 5 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 6,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 6 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 7,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 7 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 8,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 8 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 9,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 9 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 10,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 10 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 11,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 11 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 12,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 12 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 13,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 13 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 14,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 14 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 15,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 15 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 16,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 16 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 17,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 17 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 18,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 18 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 19,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 19 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 20,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 20 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 21,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 21 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 22,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 22 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 23,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 23 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 24,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 24 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 25,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 25 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 26,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 26 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 27,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 27 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 28,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 28 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 29,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 29 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 30,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 30 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 31,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 31 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 32,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 32 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 33,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 33 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 34,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 34 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 35,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 35 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 36,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 36 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 37,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 37 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 38,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 38 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 39,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 39 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 40,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 40 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 41,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 41 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 42,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 42 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 43,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 43 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 44,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 44 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 45,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 45 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 46,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 46 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 47,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 47 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 48,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 48 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 49,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 49 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 50,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 50 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 51,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 51 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 52,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 52 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 53,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 53 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 54,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 54 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 55,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 55 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 56,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 56 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 57,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 57 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 58,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 58 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 59,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 59 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 60,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 60 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 61,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 61 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 62,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 62 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 63,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 63 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 64,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 64 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 65,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 65 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 66,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 66 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 67,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 67 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 68,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 68 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 69,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 69 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 70,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 70 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 71,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 71 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 72,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 72 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 73,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 73 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 74,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 74 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 75,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 75 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 76,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 76 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 77,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 77 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 78,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 78 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 79,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 79 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 80,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 80 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 81,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 81 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 82,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 82 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 83,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 83 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 84,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 84 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 85,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 85 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 86,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 86 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 87,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 87 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 88,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 88 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 89,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 89 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 90,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 90 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 91,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 91 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 92,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 92 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 93,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 93 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 94,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 94 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 95,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 95 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 96,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 96 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 97,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 97 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 98,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 98 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 99,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 99 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 100,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 100 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 101,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 101 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 102,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 102 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 103,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 103 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 104,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 104 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 105,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 105 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 106,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 106 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 107,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 107 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 108,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 108 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 109,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 109 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 110,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 110 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 111,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 111 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 2,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 2 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 3,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 3 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 4,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 4 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 5,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 5 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 6,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 6 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 7,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 7 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 8,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 8 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 9,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 9 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 10,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 10 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 11,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 11 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 12,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 12 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 13,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 13 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 14,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 14 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 15,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 15 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 16,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 16 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 17,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 17 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 18,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 18 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 19,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 19 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 20,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 20 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 21,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 21 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 22,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 22 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 23,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 23 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 24,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 24 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 25,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 25 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 26,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 26 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 27,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 27 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 28,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 28 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 29,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 29 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 30,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 30 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 31,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 31 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 32,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 32 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 33,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 33 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 34,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 34 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 35,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 35 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 36,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 36 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 37,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 37 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 38,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 38 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 39,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 39 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 40,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 40 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 41,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 41 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 42,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 42 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 43,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 43 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 44,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 44 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 45,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 45 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 46,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 46 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 47,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 47 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 48,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 48 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 49,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 49 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 50,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 50 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 51,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 51 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 52,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 52 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 5,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_1_CL_1 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 7,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_2_CL_2 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 9,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_3_CL_5 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 9,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_3_CL_6 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 9,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_3_CL_7 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 11,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_2 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 11,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_4_PT_A ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 11,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_4_PT_B ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 11,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_5_PT_A ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 12,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_5_PT_B ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 13,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_4_CL_3 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 15,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_5_CL_3 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 17,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_7_CL_3 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 18,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_7_CL_1 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 18,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_7_CL_9 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 19,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_7_CL_9 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 20,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_7_CL_3 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 24,
+    "issue_type": "duplicate_provision_id",
+    "severity": "warning",
+    "context": "Duplicate provision_id LAW_118_2025_ART_8_CL_6 ignored.",
+    "parser_decision": "deduplicated",
+    "reason": "Retained first occurrence, dropped sub-duplicate."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 13,
+    "issue_type": "article_order_jump",
+    "severity": "warning",
+    "context": "Article 36 follows Article 4.",
+    "parser_decision": "flagged_for_review",
+    "reason": "Discontinuity or jump in article numbering sequence."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 13,
+    "issue_type": "article_order_jump",
+    "severity": "warning",
+    "context": "Article 5 follows Article 36.",
+    "parser_decision": "flagged_for_review",
+    "reason": "Discontinuity or jump in article numbering sequence."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 2,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 2 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 3,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 3 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 4,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 4 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 5,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 5 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 6 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 7 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 8,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 8 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 9,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 9 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 10,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 10 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 11,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 11 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 12,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 12 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 13,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 13 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 14,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 14 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 2,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 2 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 3,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 3 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 4,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 4 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 5,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 5 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 6 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 7 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 8,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 8 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 9,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 9 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 10,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 10 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 11,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 11 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 12,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 12 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 13,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 13 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 14,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 14 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 15,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 15 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 16,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 16 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 17,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 17 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 18,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 18 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 19,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 19 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 20,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 20 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 21,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 21 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 22,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 22 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 23,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 23 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 24,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 24 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 25,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 25 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 26,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 26 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 27,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 27 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 28,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 28 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 29,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 29 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 30,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 30 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 31,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 31 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 32,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 32 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 33,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 33 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 34,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 34 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 35,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 35 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 36,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 36 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 37,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 37 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 38,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 38 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 39,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 39 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 40,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 40 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 41,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 41 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 42,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 42 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 43,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 43 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 44,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 44 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 45,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 45 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 46,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 46 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 47,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 47 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 48,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 48 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 49,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 49 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 50,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 50 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 51,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 51 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 52,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 52 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 53,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 53 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 54,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 54 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 55,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 55 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 56,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 56 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 57,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 57 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 58,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 58 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 59,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 59 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 60,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 60 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 61,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 61 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 62,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 62 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 63,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 63 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 64,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 64 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 65,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 65 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 66,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 66 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 67,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 67 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 68,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 68 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 69,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 69 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 70,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 70 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 71,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 71 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 72,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 72 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 73,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 73 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 74,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 74 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 75,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 75 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 76,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 76 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 77,
+    "issue_type": "empty_page",
+    "severity": "warning",
+    "context": "Page 77 extracted text is empty.",
+    "parser_decision": "skipped_empty_page",
+    "reason": "No readable text extracted for page."
+  }
+]

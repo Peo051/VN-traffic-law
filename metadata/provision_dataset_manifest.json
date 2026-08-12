@@ -1,0 +1,60 @@
+{
+  "pipeline_name": "Legal Provision Extraction Pipeline",
+  "pipeline_version": "0.1",
+  "status": "frozen",
+  "created_at": "2026-08-12T10:58:06.900234+00:00",
+  "dataset_totals": {
+    "documents_processed": 11,
+    "physical_files": 13,
+    "pages": 988,
+    "native_text_pages": 960,
+    "ocr_fallback_pages": 28,
+    "total_provisions": 2099,
+    "articles": 201,
+    "clauses": 979,
+    "points": 918,
+    "review_items": 350
+  },
+  "documents": {
+    "LAW_35_2024": {
+      "article": 86,
+      "clause": 388,
+      "point": 383,
+      "total": 857
+    },
+    "LAW_36_2024": {
+      "article": 89,
+      "clause": 440,
+      "point": 443,
+      "total": 972
+    },
+    "TT_38_2024": {
+      "article": 12,
+      "clause": 32,
+      "point": 11,
+      "total": 55
+    },
+    "TT_51_2024": {
+      "article": 2,
+      "clause": 2,
+      "point": 0,
+      "total": 4
+    },
+    "QCVN_41_2024_BGTVT": {
+      "article": 0,
+      "clause": 0,
+      "point": 0,
+      "total": 1,
+      "appendix": 1
+    },
+    "LAW_118_2025": {
+      "article": 12,
+      "clause": 117,
+      "point": 81,
+      "total": 210
+    }
+  },
+  "handshake": {
+    "READY_FOR_AMENDMENT_MAPPING": true
+  }
+}

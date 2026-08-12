@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.1",
+  "dataset": "Vietnam Traffic Legal Dataset",
+  "document_count": 11,
+  "documents": [
+    {
+      "document_id": "LAW_35_2024",
+      "number": "35/2024/QH15",
+      "title": "Luật Đường bộ",
+      "document_type": "law",
+      "issued_by": "Quốc hội",
+      "issued_date": "2024-06-27",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [
+        {
+          "effective_from": "2024-10-01",
+          "effective_to": null,
+          "targets": [
+            {
+              "article": 42,
+              "clause": 2,
+              "points": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "article": 43
+            },
+            {
+              "article": 50
+            },
+            {
+              "article": 84,
+              "clause": 1
+            }
+          ],
+          "basis": {
+            "article": 85,
+            "clause": 2
+          }
+        }
+      ],
+      "source": {
+        "type": "official",
+        "provider": "Quốc hội / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=35%2F2024%2FQH15",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/laws/35-2024-qh15.pdf",
+      "source_files": [
+        {
+          "path": "raw/laws/35-2024-qh15.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "35-2024-qh15.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [
+          "LAW_112_2025",
+          "LAW_118_2025"
+        ],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amended_by",
+          "target_document_id": "LAW_112_2025",
+          "target_document_number": "112/2025/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-03-01"
+        },
+        {
+          "type": "amended_by",
+          "target_document_id": "LAW_118_2025",
+          "target_document_number": "118/2025/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "debf33ad3b4781c04c143b3b684aaace3e4ecc24110d87ca551ab1cd0221c9fc"
+      },
+      "notes": "Điểm a, b khoản 2 Điều 42, Điều 43, Điều 50, khoản 1 Điều 84 có hiệu lực từ 2024-10-01 theo căn cứ Khoản 2 Điều 85."
+    },
+    {
+      "document_id": "LAW_36_2024",
+      "number": "36/2024/QH15",
+      "title": "Luật Trật tự, an toàn giao thông đường bộ",
+      "document_type": "law",
+      "issued_by": "Quốc hội",
+      "issued_date": "2024-06-27",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "targets": [
+            {
+              "article": 10,
+              "clause": 3
+            }
+          ],
+          "basis": {
+            "article": 88,
+            "clause": 2
+          }
+        }
+      ],
+      "source": {
+        "type": "official",
+        "provider": "Quốc hội / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=36%2F2024%2FQH15",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/laws/36-2024-qh15.pdf",
+      "source_files": [
+        {
+          "path": "raw/laws/36-2024-qh15.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "36-2024-qh15.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        },
+        {
+          "path": "raw/laws/36-2024-qh15_tiep.pdf",
+          "role": "continuation",
+          "sequence": 2,
+          "official_filename": "36-2024-qh15_tiep.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "55ba152f3abe925d9a75418c3e61bc0122824db41a0d2352053dbff2c6264f8c"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [
+          "LAW_118_2025"
+        ],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amended_by",
+          "target_document_id": "LAW_118_2025",
+          "target_document_number": "118/2025/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "e83b092fd1e93a63d3082424bd63e7ad99afcf39ba3729f6d82ce19fe8b33690"
+      },
+      "notes": "Khoản 3 Điều 10 có hiệu lực từ 2026-01-01 theo căn cứ Khoản 2 Điều 88."
+    },
+    {
+      "document_id": "TT_38_2024",
+      "number": "38/2024/TT-BGTVT",
+      "title": "Thông tư Quy định về tốc độ và khoảng cách an toàn của xe cơ giới, xe máy chuyên dùng tham gia giao thông trên đường bộ",
+      "document_type": "circular",
+      "issued_by": "Bộ Giao thông vận tải",
+      "issued_date": "2024-11-15",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Bộ Giao thông vận tải / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=38%2F2024%2FTT-BGTVT",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/circulars/38-bgtvt.pdf",
+      "source_files": [
+        {
+          "path": "raw/circulars/38-bgtvt.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "38-bgtvt.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "b0addaf053bd302cf17b9c07ebf5403e29a10f6164ab9112ef0e7c85190c37dc"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "replaces",
+          "target_document_id": null,
+          "target_document_number": "31/2019/TT-BGTVT",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2025-01-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b0addaf053bd302cf17b9c07ebf5403e29a10f6164ab9112ef0e7c85190c37dc"
+      },
+      "notes": "Thông tư số 38/2024/TT-BGTVT ban hành ngày 15/11/2024."
+    },
+    {
+      "document_id": "TT_51_2024",
+      "number": "51/2024/TT-BGTVT",
+      "title": "Thông tư Ban hành Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ",
+      "document_type": "circular",
+      "issued_by": "Bộ Giao thông vận tải",
+      "issued_date": "2024-11-15",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Bộ Giao thông vận tải / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=51%2F2024%2FTT-BGTVT",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/circulars/51-bgtvt.pdf",
+      "source_files": [
+        {
+          "path": "raw/circulars/51-bgtvt.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "51-bgtvt.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "dc822815eb51c6674a40ce91127b636f11a7479c76f24d9a00445dcf248b6689"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "issues",
+          "target_document_id": "QCVN_41_2024_BGTVT",
+          "target_document_number": "QCVN 41:2024/BGTVT",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2025-01-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "dc822815eb51c6674a40ce91127b636f11a7479c76f24d9a00445dcf248b6689"
+      },
+      "notes": "Ban hành kèm theo Quy chuẩn kỹ thuật quốc gia QCVN 41:2024/BGTVT."
+    },
+    {
+      "document_id": "QCVN_41_2024_BGTVT",
+      "number": "QCVN 41:2024/BGTVT",
+      "title": "Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ",
+      "document_type": "qcvn",
+      "issued_by": "Bộ Giao thông vận tải",
+      "issued_date": "2024-11-15",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Bộ Giao thông vận tải / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=51%2F2024%2FTT-BGTVT",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/circulars/51-bgtvt-kem.pdf",
+      "source_files": [
+        {
+          "path": "raw/circulars/51-bgtvt-kem.pdf",
+          "role": "qcvn",
+          "sequence": 1,
+          "official_filename": "51-bgtvt-kem.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "b6b99d0a0aeb13fe79072831857ece15bb254d8fb7817e80e4a2739a0d2145ce"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "issued_by_document",
+          "target_document_id": "TT_51_2024",
+          "target_document_number": "51/2024/TT-BGTVT",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2025-01-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b6b99d0a0aeb13fe79072831857ece15bb254d8fb7817e80e4a2739a0d2145ce"
+      },
+      "notes": "Được ban hành theo Thông tư 51/2024/TT-BGTVT."
+    },
+    {
+      "document_id": "ND_165_2024",
+      "number": "165/2024/NĐ-CP",
+      "title": "Nghị định Quy định chi tiết một số điều của Luật Đường bộ và Điều 77 Luật Trật tự, an toàn giao thông đường bộ",
+      "document_type": "decree",
+      "issued_by": "Chính phủ",
+      "issued_date": "2024-12-26",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Chính phủ / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=165%2F2024%2FN%C4%90-CP",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+      "source_files": [
+        {
+          "path": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "165_2024_nd-cp_26122024-signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        },
+        {
+          "path": "raw/decrees/165_2024_nd-cp_pl1-signed.pdf",
+          "role": "appendix",
+          "sequence": 2,
+          "official_filename": "165_2024_nd-cp_pl1-signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "d981eb8862e018eb7ea52997ff680625d5aca1deace0f3b72069954490b60e83"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [
+          "ND_241_2026"
+        ],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amended_by",
+          "target_document_id": "ND_241_2026",
+          "target_document_number": "241/2026/NĐ-CP",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "86bf780099ad05f4ef276a621fbf96cf7a02b2679cb6e14bd738a9fcdd006105"
+      },
+      "notes": "Bao gồm main file và Phụ lục I. Được sửa đổi bởi Nghị định 241/2026/NĐ-CP."
+    },
+    {
+      "document_id": "ND_168_2024",
+      "number": "168/2024/NĐ-CP",
+      "title": "Nghị định Quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
+      "document_type": "decree",
+      "issued_by": "Chính phủ",
+      "issued_date": "2024-12-26",
+      "effective_from": "2025-01-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Chính phủ / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=473&q=168%2F2024%2FN%C4%90-CP",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/decrees/168-nd-cp.signed.pdf",
+      "source_files": [
+        {
+          "path": "raw/decrees/168-nd-cp.signed.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "168-nd-cp.signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [],
+        "amended_by": [
+          "ND_238_2026"
+        ],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amended_by",
+          "target_document_id": "ND_238_2026",
+          "target_document_number": "238/2026/NĐ-CP",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-08-15"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd"
+      },
+      "notes": "Được sửa đổi bởi Nghị định 238/2026/NĐ-CP."
+    },
+    {
+      "document_id": "LAW_112_2025",
+      "number": "112/2025/QH15",
+      "title": "Luật Quy hoạch",
+      "document_type": "law",
+      "issued_by": "Quốc hội",
+      "issued_date": "2025-12-10",
+      "effective_from": "2026-03-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Quốc hội / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216547",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/laws/112-2025-qh15.pdf",
+      "source_files": [
+        {
+          "path": "raw/laws/112-2025-qh15.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "112-qh15-2025.signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "5661d421ef0314725df9e29eacb41d6e30c269176d4c1517c2213e9e8df836d7"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [
+          "LAW_35_2024"
+        ],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amends",
+          "target_document_id": "LAW_35_2024",
+          "target_document_number": "35/2024/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-03-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "5661d421ef0314725df9e29eacb41d6e30c269176d4c1517c2213e9e8df836d7"
+      },
+      "notes": "Luật Quy hoạch sửa đổi, bổ sung quy định liên quan đến quy hoạch hạ tầng đường bộ trong Luật Đường bộ 35/2024/QH15."
+    },
+    {
+      "document_id": "LAW_118_2025",
+      "number": "118/2025/QH15",
+      "title": "Luật Sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự",
+      "document_type": "law",
+      "issued_by": "Quốc hội",
+      "issued_date": "2025-12-10",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "effective_exceptions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "targets": [
+            {
+              "article": 7,
+              "clause": 20,
+              "points": [
+                "a"
+              ]
+            }
+          ],
+          "basis": {
+            "article": 11,
+            "clause": 2
+          }
+        }
+      ],
+      "source": {
+        "type": "official",
+        "provider": "Quốc hội / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216534",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/laws/118-2025-qh15.pdf",
+      "source_files": [
+        {
+          "path": "raw/laws/118-2025-qh15.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "118-2025-qh15.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [
+          "LAW_35_2024",
+          "LAW_36_2024"
+        ],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amends",
+          "target_document_id": "LAW_35_2024",
+          "target_document_number": "35/2024/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        },
+        {
+          "type": "amends",
+          "target_document_id": "LAW_36_2024",
+          "target_document_number": "36/2024/QH15",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "a9798bfab6120963834d26559ab8614003ca3012de1d1846305495e8bb4300b6"
+      },
+      "notes": "Đã xác thực canonical URL docid 216534. Basis hiệu lực exception là Khoản 2 Điều 11 (điểm a khoản 20 Điều 7 có hiệu lực từ 2026-01-01)."
+    },
+    {
+      "document_id": "ND_238_2026",
+      "number": "238/2026/NĐ-CP",
+      "title": "Nghị định Sửa đổi, bổ sung một số điều của Nghị định số 168/2024/NĐ-CP ngày 26 tháng 12 năm 2024 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
+      "document_type": "decree",
+      "issued_by": "Chính phủ",
+      "issued_date": "2026-06-26",
+      "effective_from": "2026-08-15",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Chính phủ / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218613",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/decrees/238-ndcp.signed.pdf",
+      "source_files": [
+        {
+          "path": "raw/decrees/238-ndcp.signed.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "238-ndcp.signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [
+          "ND_168_2024"
+        ],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amends",
+          "target_document_id": "ND_168_2024",
+          "target_document_number": "168/2024/NĐ-CP",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-08-15"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "f132e2e941d4b0d704b9790b65dc451c8642062624030cfc24f7c8186f5d7d21"
+      },
+      "notes": "Đã xác thực canonical URL docid 218613. Ban hành ngày 26/06/2026, hiệu lực từ 15/08/2026."
+    },
+    {
+      "document_id": "ND_241_2026",
+      "number": "241/2026/NĐ-CP",
+      "title": "Nghị định Sửa đổi, bổ sung một số điều của Nghị định số 165/2024/NĐ-CP ngày 26 tháng 12 năm 2024 của Chính phủ quy định chi tiết, hướng dẫn thi hành một số điều của Luật Đường bộ và Điều 77 Luật Trật tự, an toàn giao thông đường bộ",
+      "document_type": "decree",
+      "issued_by": "Chính phủ",
+      "issued_date": "2026-06-26",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "effective_exceptions": [],
+      "source": {
+        "type": "official",
+        "provider": "Chính phủ / Cổng Thông tin điện tử Chính phủ",
+        "document_page_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=218631",
+        "metadata_source": "official_document_page",
+        "attachment_verification": {
+          "verified": true,
+          "method": "sha256",
+          "official_attachment_match": true
+        }
+      },
+      "local_file": "raw/decrees/241-ndcp.signed.pdf",
+      "source_files": [
+        {
+          "path": "raw/decrees/241-ndcp.signed.pdf",
+          "role": "main",
+          "sequence": 1,
+          "official_filename": "241-ndcp.signed.pdf",
+          "checksum": {
+            "algorithm": "sha256",
+            "value": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d"
+          },
+          "verification": {
+            "official_attachment_match": true
+          }
+        }
+      ],
+      "relationships": {
+        "amends": [
+          "ND_165_2024"
+        ],
+        "amended_by": [],
+        "repeals": [],
+        "repealed_by": [],
+        "replaces": [],
+        "replaced_by": []
+      },
+      "legal_relations": [
+        {
+          "type": "amends",
+          "target_document_id": "ND_165_2024",
+          "target_document_number": "165/2024/NĐ-CP",
+          "scope": {
+            "type": "document"
+          },
+          "effective_from": "2026-07-01"
+        }
+      ],
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "acfe56b30d405416ceb000e219758e523a7c054a9f263e840a8fd6d024f4a87d"
+      },
+      "notes": "Đã xác thực canonical URL docid 218631. Ban hành ngày 26/06/2026, hiệu lực từ 01/07/2026."
+    }
+  ]
+}

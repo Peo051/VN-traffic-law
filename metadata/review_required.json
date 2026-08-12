@@ -1,0 +1,38 @@
+[
+  {
+    "document_id": "LAW_112_2025",
+    "field": "source.document_page_url",
+    "reason": "Đã xác thực trang chính thức của Luật Quy hoạch 112/2025/QH15 tại docid 216547, tải file đính kèm chính thức 112-qh15-2025.signed.pdf vào raw/laws/112-2025-qh15.pdf và bổ sung thành công vào Registry v1.1.",
+    "severity": "info",
+    "evidence": [
+      {
+        "type": "official_page",
+        "value": "https://vanban.chinhphu.vn/?pageid=27160&docid=216547"
+      }
+    ]
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "field": "effective_exceptions.basis",
+    "reason": "Đã xác thực từ chính văn PDF raw/laws/118-2025-qh15.pdf (trang 28): căn cứ hiệu lực của điểm a khoản 20 Điều 7 (từ 2026-01-01) là Khoản 2 Điều 11 (bổ sung chính xác basis.article=11, basis.clause=2).",
+    "severity": "info",
+    "evidence": [
+      {
+        "type": "pdf_text_audit",
+        "value": "raw/laws/118-2025-qh15.pdf page 28, Clause 2 Article 11"
+      }
+    ]
+  },
+  {
+    "document_id": "LAW_35_2024",
+    "field": "effective_exceptions.targets",
+    "reason": "Đã chuyển đổi mô hình effective_exceptions của LAW_35_2024 sang mảng targets[]: điểm a, b khoản 2 Điều 42, Điều 43, Điều 50, khoản 1 Điều 84 với căn cứ Khoản 2 Điều 85.",
+    "severity": "info",
+    "evidence": [
+      {
+        "type": "pdf_text_audit",
+        "value": "raw/laws/35-2024-qh15.pdf page 69, Clause 2 Article 85"
+      }
+    ]
+  }
+]
