@@ -613,34 +613,34 @@
   },
   "after": {
     "master": {
-      "total_records": 4716,
-      "legal_provision_records": 4716,
+      "total_records": 4737,
+      "legal_provision_records": 4737,
       "by_provision_type": {
         "article": 432,
-        "clause": 1907,
-        "point": 2377
+        "clause": 1921,
+        "point": 2384
       },
       "by_document": {
-        "LAW_112_2025": 609,
-        "LAW_118_2025": 188,
+        "LAW_112_2025": 613,
+        "LAW_118_2025": 191,
         "LAW_35_2024": 857,
         "LAW_36_2024": 972,
-        "ND_165_2024": 739,
-        "ND_168_2024": 1066,
+        "ND_165_2024": 747,
+        "ND_168_2024": 1071,
         "ND_238_2026": 75,
-        "ND_241_2026": 151,
+        "ND_241_2026": 152,
         "TT_38_2024": 55,
         "TT_51_2024": 4
       },
       "by_document_and_provision_type": {
         "LAW_112_2025": {
           "article": 58,
-          "clause": 264,
-          "point": 287
+          "clause": 266,
+          "point": 289
         },
         "LAW_118_2025": {
           "article": 11,
-          "clause": 97,
+          "clause": 100,
           "point": 80
         },
         "LAW_35_2024": {
@@ -655,13 +655,13 @@
         },
         "ND_165_2024": {
           "article": 70,
-          "clause": 264,
-          "point": 405
+          "clause": 269,
+          "point": 408
         },
         "ND_168_2024": {
           "article": 55,
-          "clause": 305,
-          "point": 706
+          "clause": 308,
+          "point": 708
         },
         "ND_238_2026": {
           "article": 21,
@@ -670,7 +670,7 @@
         },
         "ND_241_2026": {
           "article": 28,
-          "clause": 70,
+          "clause": 71,
           "point": 53
         },
         "TT_38_2024": {
@@ -683,50 +683,50 @@
           "clause": 2
         }
       },
-      "unique_ids": 4716,
+      "unique_ids": 4737,
       "duplicate_ids": []
     },
     "per_document": {
       "LAW_112_2025": {
-        "total_records": 609,
-        "legal_provision_records": 609,
+        "total_records": 613,
+        "legal_provision_records": 613,
         "by_provision_type": {
           "article": 58,
-          "clause": 264,
-          "point": 287
+          "clause": 266,
+          "point": 289
         },
         "by_document": {
-          "LAW_112_2025": 609
+          "LAW_112_2025": 613
         },
         "by_document_and_provision_type": {
           "LAW_112_2025": {
             "article": 58,
-            "clause": 264,
-            "point": 287
+            "clause": 266,
+            "point": 289
           }
         },
-        "unique_ids": 609,
+        "unique_ids": 613,
         "duplicate_ids": []
       },
       "LAW_118_2025": {
-        "total_records": 188,
-        "legal_provision_records": 188,
+        "total_records": 191,
+        "legal_provision_records": 191,
         "by_provision_type": {
           "article": 11,
-          "clause": 97,
+          "clause": 100,
           "point": 80
         },
         "by_document": {
-          "LAW_118_2025": 188
+          "LAW_118_2025": 191
         },
         "by_document_and_provision_type": {
           "LAW_118_2025": {
             "article": 11,
-            "clause": 97,
+            "clause": 100,
             "point": 80
           }
         },
-        "unique_ids": 188,
+        "unique_ids": 191,
         "duplicate_ids": []
       },
       "LAW_35_2024": {
@@ -772,45 +772,45 @@
         "duplicate_ids": []
       },
       "ND_165_2024": {
-        "total_records": 739,
-        "legal_provision_records": 739,
+        "total_records": 747,
+        "legal_provision_records": 747,
         "by_provision_type": {
           "article": 70,
-          "clause": 264,
-          "point": 405
+          "clause": 269,
+          "point": 408
         },
         "by_document": {
-          "ND_165_2024": 739
+          "ND_165_2024": 747
         },
         "by_document_and_provision_type": {
           "ND_165_2024": {
             "article": 70,
-            "clause": 264,
-            "point": 405
+            "clause": 269,
+            "point": 408
           }
         },
-        "unique_ids": 739,
+        "unique_ids": 747,
         "duplicate_ids": []
       },
       "ND_168_2024": {
-        "total_records": 1066,
-        "legal_provision_records": 1066,
+        "total_records": 1071,
+        "legal_provision_records": 1071,
         "by_provision_type": {
           "article": 55,
-          "clause": 305,
-          "point": 706
+          "clause": 308,
+          "point": 708
         },
         "by_document": {
-          "ND_168_2024": 1066
+          "ND_168_2024": 1071
         },
         "by_document_and_provision_type": {
           "ND_168_2024": {
             "article": 55,
-            "clause": 305,
-            "point": 706
+            "clause": 308,
+            "point": 708
           }
         },
-        "unique_ids": 1066,
+        "unique_ids": 1071,
         "duplicate_ids": []
       },
       "ND_238_2026": {
@@ -835,24 +835,24 @@
         "duplicate_ids": []
       },
       "ND_241_2026": {
-        "total_records": 151,
-        "legal_provision_records": 151,
+        "total_records": 152,
+        "legal_provision_records": 152,
         "by_provision_type": {
           "article": 28,
-          "clause": 70,
+          "clause": 71,
           "point": 53
         },
         "by_document": {
-          "ND_241_2026": 151
+          "ND_241_2026": 152
         },
         "by_document_and_provision_type": {
           "ND_241_2026": {
             "article": 28,
-            "clause": 70,
+            "clause": 71,
             "point": 53
           }
         },
-        "unique_ids": 151,
+        "unique_ids": 152,
         "duplicate_ids": []
       },
       "QCVN_41_2024_BGTVT": {
@@ -946,32 +946,33 @@
       }
     },
     "review": {
-      "review_items_total": 444,
-      "review_items_info": 442,
+      "review_items_total": 458,
+      "review_items_info": 456,
       "review_items_warning": 2,
       "review_items_error": 0,
       "by_issue_type": {
         "empty_page": 2,
         "noncanonical_article_heading": 18,
+        "ocr_clause_heading_recovered": 14,
         "ocr_fallback": 424
       },
       "by_document": {
-        "LAW_112_2025": 53,
-        "LAW_118_2025": 32,
+        "LAW_112_2025": 55,
+        "LAW_118_2025": 35,
         "LAW_36_2024": 1,
-        "ND_165_2024": 143,
-        "ND_168_2024": 115,
+        "ND_165_2024": 148,
+        "ND_168_2024": 118,
         "ND_238_2026": 14,
-        "ND_241_2026": 86
+        "ND_241_2026": 87
       },
       "by_document_and_severity": {
         "LAW_112_2025": {
-          "info": 53,
+          "info": 55,
           "warning": 0,
           "error": 0
         },
         "LAW_118_2025": {
-          "info": 32,
+          "info": 35,
           "warning": 0,
           "error": 0
         },
@@ -981,12 +982,12 @@
           "error": 0
         },
         "ND_165_2024": {
-          "info": 142,
+          "info": 147,
           "warning": 1,
           "error": 0
         },
         "ND_168_2024": {
-          "info": 115,
+          "info": 118,
           "warning": 0,
           "error": 0
         },
@@ -996,7 +997,7 @@
           "error": 0
         },
         "ND_241_2026": {
-          "info": 86,
+          "info": 87,
           "warning": 0,
           "error": 0
         }
@@ -1071,16 +1072,16 @@
       }
     },
     "expected_totals": {
-      "legal_provision_records": 4716,
+      "legal_provision_records": 4737,
       "articles": 432,
-      "clauses": 1907,
-      "points": 2377,
+      "clauses": 1921,
+      "points": 2384,
       "other_legal_nodes": 0,
       "qcvn_nodes": 97,
       "appendix_nodes": 1,
-      "total_structured_records": 4814,
-      "review_items_total": 444,
-      "review_items_info": 442,
+      "total_structured_records": 4835,
+      "review_items_total": 458,
+      "review_items_info": 456,
       "review_items_warning": 2,
       "review_items_error": 0
     },
@@ -1091,16 +1092,16 @@
       "pages_native_text": 461,
       "pages_layout_text": 103,
       "pages_ocr": 424,
-      "legal_provision_records": 4716,
+      "legal_provision_records": 4737,
       "articles": 432,
-      "clauses": 1907,
-      "points": 2377,
+      "clauses": 1921,
+      "points": 2384,
       "other_legal_nodes": 0,
       "qcvn_nodes": 97,
       "appendix_nodes": 1,
-      "total_structured_records": 4814,
-      "review_items_total": 444,
-      "review_items_info": 442,
+      "total_structured_records": 4835,
+      "review_items_total": 458,
+      "review_items_info": 456,
       "review_items_warning": 2,
       "review_items_error": 0
     },
@@ -1111,16 +1112,16 @@
       "pages_native_text": 461,
       "pages_layout_text": 103,
       "pages_ocr": 424,
-      "legal_provision_records": 4716,
+      "legal_provision_records": 4737,
       "articles": 432,
-      "clauses": 1907,
-      "points": 2377,
+      "clauses": 1921,
+      "points": 2384,
       "other_legal_nodes": 0,
       "qcvn_nodes": 97,
       "appendix_nodes": 1,
-      "total_structured_records": 4814,
-      "review_items_total": 444,
-      "review_items_info": 442,
+      "total_structured_records": 4835,
+      "review_items_total": 458,
+      "review_items_info": 456,
       "review_items_warning": 2,
       "review_items_error": 0
     },
@@ -1177,41 +1178,41 @@
       },
       {
         "document_id": "ND_165_2024",
-        "master_count": 739,
-        "per_document_count": 739,
+        "master_count": 747,
+        "per_document_count": 747,
         "qcvn_count": 0,
         "appendix_count": 1,
-        "report_count": 739,
+        "report_count": 747,
         "master_minus_per_document": 0,
         "actual_minus_report": 0
       },
       {
         "document_id": "ND_168_2024",
-        "master_count": 1066,
-        "per_document_count": 1066,
+        "master_count": 1071,
+        "per_document_count": 1071,
         "qcvn_count": 0,
         "appendix_count": 0,
-        "report_count": 1066,
+        "report_count": 1071,
         "master_minus_per_document": 0,
         "actual_minus_report": 0
       },
       {
         "document_id": "LAW_112_2025",
-        "master_count": 609,
-        "per_document_count": 609,
+        "master_count": 613,
+        "per_document_count": 613,
         "qcvn_count": 0,
         "appendix_count": 0,
-        "report_count": 609,
+        "report_count": 613,
         "master_minus_per_document": 0,
         "actual_minus_report": 0
       },
       {
         "document_id": "LAW_118_2025",
-        "master_count": 188,
-        "per_document_count": 188,
+        "master_count": 191,
+        "per_document_count": 191,
         "qcvn_count": 0,
         "appendix_count": 0,
-        "report_count": 188,
+        "report_count": 191,
         "master_minus_per_document": 0,
         "actual_minus_report": 0
       },
@@ -1227,11 +1228,11 @@
       },
       {
         "document_id": "ND_241_2026",
-        "master_count": 151,
-        "per_document_count": 151,
+        "master_count": 152,
+        "per_document_count": 152,
         "qcvn_count": 0,
         "appendix_count": 0,
-        "report_count": 151,
+        "report_count": 152,
         "master_minus_per_document": 0,
         "actual_minus_report": 0
       }
@@ -1372,13 +1373,13 @@
       "pages_layout_text": 2,
       "pages_ocr": 142,
       "articles": 70,
-      "clauses": 264,
-      "points": 405,
+      "clauses": 269,
+      "points": 408,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 739,
+      "total_legal_provisions": 747,
       "qcvn_nodes": 0,
       "appendix_nodes": 1,
-      "review_info": 142,
+      "review_info": 147,
       "review_warning": 1,
       "review_error": 0
     },
@@ -1390,13 +1391,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 111,
       "articles": 55,
-      "clauses": 305,
-      "points": 706,
+      "clauses": 308,
+      "points": 708,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 1066,
+      "total_legal_provisions": 1071,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 115,
+      "review_info": 118,
       "review_warning": 0,
       "review_error": 0
     },
@@ -1408,13 +1409,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 52,
       "articles": 58,
-      "clauses": 264,
-      "points": 287,
+      "clauses": 266,
+      "points": 289,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 609,
+      "total_legal_provisions": 613,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 53,
+      "review_info": 55,
       "review_warning": 0,
       "review_error": 0
     },
@@ -1426,13 +1427,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 28,
       "articles": 11,
-      "clauses": 97,
+      "clauses": 100,
       "points": 80,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 188,
+      "total_legal_provisions": 191,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 32,
+      "review_info": 35,
       "review_warning": 0,
       "review_error": 0
     },
@@ -1462,13 +1463,13 @@
       "pages_layout_text": 0,
       "pages_ocr": 77,
       "articles": 28,
-      "clauses": 70,
+      "clauses": 71,
       "points": 53,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 151,
+      "total_legal_provisions": 152,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 86,
+      "review_info": 87,
       "review_warning": 0,
       "review_error": 0
     }

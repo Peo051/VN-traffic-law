@@ -23,6 +23,16 @@
     "document_id": "ND_165_2024",
     "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
     "page": 2,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Hệ thống quản lý giao thông thông minh.",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 2,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 2 was read with targeted OCR.",
@@ -203,6 +213,16 @@
     "document_id": "ND_165_2024",
     "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
     "page": 20,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Người quản lý, sử dụng đường bộ trực tiếp tổ chức thực hiện bảo vệ kết",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 20,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 20 was read with targeted OCR.",
@@ -228,6 +248,16 @@
     "context": "Page 22 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 23,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Trách nhiệm của tổ chức, cá nhân trong việc sử dụng lòng đường, vỉa hè",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "ND_165_2024",
@@ -358,6 +388,16 @@
     "context": "Page 35 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 36,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Ủy ban nhân dân tỉnh quyết định, tổ chức đấu nói đường địa phương",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "ND_165_2024",
@@ -668,6 +708,16 @@
     "context": "Page 66 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_165_2024",
+    "source_file": "raw/decrees/165_2024_nd-cp_26122024-signed.pdf",
+    "page": 67,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Ủy ban nhân dân cấp tỉnh có trách nhiệm cập nhật, điều chỉnh các thông",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "ND_165_2024",
@@ -1753,6 +1803,16 @@
     "document_id": "ND_168_2024",
     "source_file": "raw/decrees/168-nd-cp.signed.pdf",
     "page": 32,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Phạt tiền từ 2. 000.000 đồng đến 4. 000.000 đồng đối với cá nhân, từ",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 32,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 32 was read with targeted OCR.",
@@ -1948,6 +2008,16 @@
     "context": "Page 51 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 52,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Phạt tiền từ 8.000.000 đồng đến 12.000.000 đồng đối với một trong các",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "ND_168_2024",
@@ -2463,6 +2533,16 @@
     "document_id": "ND_168_2024",
     "source_file": "raw/decrees/168-nd-cp.signed.pdf",
     "page": 99,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Đối với trường hợp hành vi vi phạm hành chính được phát hiện thông qua",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "ND_168_2024",
+    "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+    "page": 99,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 99 was read with targeted OCR.",
@@ -2598,6 +2678,16 @@
     "context": "Page 1 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 2,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Quy hoạch tính là quy hoạch cụ thể hóa quy hoạch tông thể quốc gia,",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "LAW_112_2025",
@@ -2963,6 +3053,16 @@
     "document_id": "LAW_112_2025",
     "source_file": "raw/laws/112-2025-qh15.pdf",
     "page": 37,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Sửa đổi, bổ sung một số điều của Luật Năng lượng nguyên tử số",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "source_file": "raw/laws/112-2025-qh15.pdf",
+    "page": 37,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 37 was read with targeted OCR.",
@@ -3223,6 +3323,16 @@
     "document_id": "LAW_118_2025",
     "source_file": "raw/laws/118-2025-qh15.pdf",
     "page": 9,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Sửa đổi, bổ sung khoản 2 Điều 21 như sau:",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 9,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 9 was read with targeted OCR.",
@@ -3323,6 +3433,16 @@
     "document_id": "LAW_118_2025",
     "source_file": "raw/laws/118-2025-qh15.pdf",
     "page": 17,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Sửa đãi, bổ sung một số điểm, khoản của Điều 42 như sau:",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 17,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 17 was read with targeted OCR.",
@@ -3388,6 +3508,16 @@
     "context": "Page 23 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 24,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Thay thế cụm từ “Bộ Giao thông vận tải” bằng cụm từ “Bộ Xây dụng”",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "LAW_118_2025",
@@ -3718,6 +3848,16 @@
     "context": "Page 14 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 15,
+    "issue_type": "ocr_clause_heading_recovered",
+    "severity": "info",
+    "context": "§. Bổ sung khoản 10 và khoản 11 như sau:",
+    "parser_decision": "normalized_to_clause_8",
+    "reason": "The OCR glyph maps to the next expected outer clause number and is supported by the signed source layout."
   },
   {
     "document_id": "ND_241_2026",

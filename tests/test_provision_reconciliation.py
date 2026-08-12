@@ -163,3 +163,41 @@ def test_review_error_count_blocks_readiness():
     })
     assert readiness["READY_FOR_AMENDMENT_MAPPING"] is False
     assert readiness["blockers"]
+
+
+def law112_article55_clauses():
+    return [
+        record
+        for record in document_records("LAW_112_2025")
+        if record["provision_type"] == "clause"
+        and str(record["hierarchy"]["article"]) == "55"
+    ]
+
+
+def test_law112_article55_clause8_exists():
+    clauses = {record["provision_id"]: record for record in law112_article55_clauses()}
+    clause_8 = clauses["LAW_112_2025_ART_55_CL_8"]
+    assert clause_8["text"].startswith("8. Sửa đổi, bổ sung")
+    assert "Luật Năng lượng nguyên tử" in clause_8["text"]
+
+
+def test_law112_article55_outer_clause_sequence():
+    assert [
+        record["hierarchy"]["clause"]
+        for record in law112_article55_clauses()
+    ] == list(range(1, 15))
+
+
+def test_law112_clause7_does_not_contain_clause8_heading():
+    clauses = {record["provision_id"]: record for record in law112_article55_clauses()}
+    clause_7_text = clauses["LAW_112_2025_ART_55_CL_7"]["text"]
+    assert "\n8. Sửa đổi, bổ sung" not in clause_7_text
+    assert "Luật Năng lượng nguyên tử" not in clause_7_text
+
+
+def test_law112_article55_no_duplicate_outer_clauses():
+    clause_numbers = [
+        record["hierarchy"]["clause"]
+        for record in law112_article55_clauses()
+    ]
+    assert len(clause_numbers) == len(set(clause_numbers))

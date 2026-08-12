@@ -134,3 +134,69 @@ def test_quoted_amendment_article_is_not_canonical():
         if provision.provision_type == "article"
     }
     assert article_ids == {"ND_238_2026_ART_1", "ND_238_2026_ART_2"}
+
+
+def test_ocr_clause_heading_recovery_across_pages():
+    doc_meta = {
+        "document_id": "LAW_112_2025",
+        "effective_from": "2026-03-01",
+        "effective_to": None,
+        "effective_exceptions": [],
+    }
+    page_36_text = """
+Điều 55. Sửa đổi, bổ sung, bãi bỏ một số điều, khoản của các luật có liên quan đến quy hoạch
+6. Sửa đổi, bổ sung một số điều của Luật Bưu chính số 49/2010/QH12 như sau:
+a) Thay thế cụm từ theo quy định;
+b) Bãi bỏ khoản 11 Điều 44.
+"""
+    page_37_text = """
+7. Sửa đổi, bổ sung một số điều của Luật Xuất bản số 19/2012/QH13 như sau:
+a) Bãi bỏ một cụm từ tại điểm a khoản 1 Điều 6;
+b) Bãi bỏ một cụm từ tại khoản 1 Điều 7;
+c) Bãi bỏ điểm d khoản 1 Điều 32.
+§. Sửa đổi, bổ sung một số điều của Luật Năng lượng nguyên tử số 94/2025/QH15 như sau:
+a) Sửa đổi, bổ sung tên Điều 10 như sau:
+“Điều 10. Chiến lược phát triển, ứng dụng năng lượng nguyên tử vì mục đích hòa bình”;
+b) Thay thế một cụm từ tại khoản 4 Điều 23;
+c) Sửa đổi, bổ sung khoản 5 Điều 23;
+d) Bãi bỏ khoản 2 Điều 10;
+đ) Thay thế một cụm từ tại điểm a khoản 3 Điều 43.
+9. Thay thế một cụm từ tại điểm c khoản 1 Điều 5 của Luật Khám bệnh, chữa bệnh.
+"""
+    pages = [
+        PageData(
+            document_id="LAW_112_2025",
+            logical_page=36,
+            source=PageSource(file="raw/laws/112-2025-qh15.pdf", source_page=36, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_36_text,
+            normalized_text=page_36_text.strip(),
+        ),
+        PageData(
+            document_id="LAW_112_2025",
+            logical_page=37,
+            source=PageSource(file="raw/laws/112-2025-qh15.pdf", source_page=37, sequence=1),
+            extraction=PageExtractionMeta(method="ocr_fallback"),
+            raw_text=page_37_text,
+            normalized_text=page_37_text.strip(),
+        ),
+    ]
+
+    provisions, reviews = LegalParser(doc_meta).parse_pages(pages)
+    provision_map = {provision.provision_id: provision for provision in provisions}
+
+    clause_7 = provision_map["LAW_112_2025_ART_55_CL_7"]
+    clause_8 = provision_map["LAW_112_2025_ART_55_CL_8"]
+    assert "Luật Năng lượng nguyên tử" not in clause_7.text
+    assert clause_8.text.startswith("8. Sửa đổi, bổ sung")
+    assert "Luật Năng lượng nguyên tử" in clause_8.text
+    assert {
+        provision.hierarchy.point
+        for provision in provisions
+        if provision.parent_provision_id == clause_8.provision_id
+    } == {"a", "b", "c", "d", "đ"}
+    assert any(
+        item.issue_type == "ocr_clause_heading_recovered"
+        and item.parser_decision == "normalized_to_clause_8"
+        for item in reviews
+    )

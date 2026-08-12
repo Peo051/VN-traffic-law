@@ -24,7 +24,12 @@ RE_ARTICLE_OCR_A4 = re.compile(
 )
 
 RE_CLAUSE = re.compile(r"^(\d+)\.\s*(.*)$")
+RE_CLAUSE_OCR_GLYPH = re.compile(r"^(?P<glyph>§)\.\s*(?P<body>.*)$")
 RE_POINT = re.compile(r"^([a-zđĐ])[\)\.]\s*(.*)$", re.IGNORECASE)
+
+OCR_CLAUSE_NUMBER_GLYPHS = {
+    "§": 8,
+}
 
 # Body citation filter
 RE_BODY_CITATION = re.compile(r"^(của|tại|theo|về|được|nêu)\s+(Luật|Nghị định|Thông tư|Quy định|Khoản|Điều)\b", re.IGNORECASE)
@@ -85,6 +90,26 @@ class StructuralParser:
             except ValueError:
                 return None
         return None
+
+    @staticmethod
+    def match_ocr_clause(
+        line: str,
+        expected_number: int,
+    ) -> Optional[Tuple[int, str]]:
+        """Recover a clause heading only when its OCR glyph fits the sequence.
+
+        The section sign is a recurring visual OCR substitution for the digit
+        eight in scanned legal documents. Requiring the recovered number to be
+        exactly the next expected outer clause prevents a real section symbol
+        in body text from being promoted into the canonical hierarchy.
+        """
+        match = RE_CLAUSE_OCR_GLYPH.match(line.strip())
+        if not match:
+            return None
+        recovered_number = OCR_CLAUSE_NUMBER_GLYPHS.get(match.group("glyph"))
+        if recovered_number != expected_number:
+            return None
+        return recovered_number, match.group("body").strip()
 
     @staticmethod
     def match_point(line: str) -> Optional[Tuple[str, str]]:

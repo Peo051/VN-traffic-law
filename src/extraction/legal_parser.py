@@ -25,7 +25,7 @@ class LegalParser:
     canonical hierarchy.
     """
 
-    VERSION = "0.4"
+    VERSION = "0.5"
     QUOTE_AWARE_DOCUMENTS = frozenset({
         "LAW_112_2025",
         "LAW_118_2025",
@@ -409,19 +409,42 @@ class LegalParser:
                 continue
 
             clause_match = StructuralParser.match_clause(line)
+            recovered_ocr_clause = False
+            if clause_match is None and current_article is not None:
+                clause_match = StructuralParser.match_ocr_clause(
+                    line,
+                    expected_number=last_clause_number + 1,
+                )
+                recovered_ocr_clause = clause_match is not None
             if clause_match and current_article is not None:
                 clause_number = clause_match[0]
                 if clause_number not in seen_clause_numbers and clause_number > last_clause_number:
+                    canonical_line = line
+                    if recovered_ocr_clause:
+                        canonical_line = f"{clause_number}. {clause_match[1]}".rstrip()
+                        review_items.append(ReviewItem(
+                            document_id=self.doc_id,
+                            source_file=page.source.file,
+                            page=page.logical_page,
+                            issue_type="ocr_clause_heading_recovered",
+                            severity="info",
+                            context=line,
+                            parser_decision=f"normalized_to_clause_{clause_number}",
+                            reason=(
+                                "The OCR glyph maps to the next expected outer clause "
+                                "number and is supported by the signed source layout."
+                            ),
+                        ))
                     finalize_clause()
                     current_clause = {
                         "clause_number": clause_number,
                         "provision_id": f"{current_article['provision_id']}_CL_{clause_number}",
-                        "lines": [line],
+                        "lines": [canonical_line],
                         "source_spans": [],
                         "contains_amendment_payload": False,
                     }
                     self._extend_source(current_clause, page)
-                    append_to(current_article, line, page, False)
+                    append_to(current_article, canonical_line, page, False)
                     seen_clause_numbers.add(clause_number)
                     seen_point_ids = set()
                     last_clause_number = clause_number
