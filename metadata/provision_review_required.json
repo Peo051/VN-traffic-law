@@ -4373,6 +4373,24 @@
     "document_id": "LAW_118_2025",
     "source_file": "raw/laws/118-2025-qh15.pdf",
     "page": 5,
+    "issue_type": "ocr_outer_clause_number_recovered",
+    "severity": "info",
+    "context": "1. Thay thế cụm từ “Trưởng Ban Đối ngoại Trung ương, Chủ nhiệm Ủy",
+    "parser_decision": "normalized_to_outer_clause_7",
+    "reason": "A repeated OCR 1 follows a continuous outer sequence, begins an amendment operation, and no replacement payload is pending.",
+    "recovery": {
+      "event": "ocr_outer_clause_number_recovered",
+      "raw_heading": "1. Thay thế cụm từ “Trưởng Ban Đối ngoại Trung ương, Chủ nhiệm Ủy",
+      "canonical_heading": "7. Thay thế cụm từ “Trưởng Ban Đối ngoại Trung ương, Chủ nhiệm Ủy",
+      "reason": "sequence_operation_and_nonpayload_context",
+      "confidence": 1.0,
+      "source_page": 5
+    }
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 5,
     "issue_type": "quoted_article_heading_ignored",
     "severity": "info",
     "context": "“Điều 6a. Khai thác và sử dụng thông tin trong cơ sở dữ liệu quốc gia,",
@@ -4538,6 +4556,24 @@
     "context": "9. Sửa đổi, bổ sung điểm b khoản 1 Điều 36 như sau:",
     "parser_decision": "resumed_outer_clause_9",
     "reason": "The next expected outer amendment operation closes a stale OCR quote state whose source closing mark was omitted."
+  },
+  {
+    "document_id": "LAW_118_2025",
+    "source_file": "raw/laws/118-2025-qh15.pdf",
+    "page": 7,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "9. Sửa đổi, bổ sung điểm b khoản 1 Điều 36 như sau:",
+    "parser_decision": "resumed_outer_clause_9",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "9. Sửa đổi, bổ sung điểm b khoản 1 Điều 36 như sau:",
+      "canonical_heading": "9. Sửa đổi, bổ sung điểm b khoản 1 Điều 36 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 7
+    }
   },
   {
     "document_id": "LAW_118_2025",
@@ -6053,6 +6089,24 @@
     "document_id": "ND_238_2026",
     "source_file": "raw/decrees/238-ndcp.signed.pdf",
     "page": 4,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "2. Sửa đổi, bổ sung điểm đ khoản 6 như sau:",
+    "parser_decision": "resumed_outer_clause_2",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "2. Sửa đổi, bổ sung điểm đ khoản 6 như sau:",
+      "canonical_heading": "2. Sửa đổi, bổ sung điểm đ khoản 6 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 4
+    }
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 4,
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "\"đ) Điều khiến xe kinh doanh vận tải hành khách, xe vận tải nội bộ không",
@@ -6163,6 +6217,24 @@
     "document_id": "ND_238_2026",
     "source_file": "raw/decrees/238-ndcp.signed.pdf",
     "page": 6,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "2. Sửa đổi, bổ sung khoản 4 như sau:",
+    "parser_decision": "resumed_outer_clause_2",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "2. Sửa đổi, bổ sung khoản 4 như sau:",
+      "canonical_heading": "2. Sửa đổi, bổ sung khoản 4 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 6
+    }
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 6,
     "issue_type": "quoted_clause_heading_ignored",
     "severity": "info",
     "context": "\"4. Ngoài việc bị áp dụng hình thức xử phạt, người điều khiển phương tiện",
@@ -6263,6 +6335,24 @@
     "document_id": "ND_238_2026",
     "source_file": "raw/decrees/238-ndcp.signed.pdf",
     "page": 7,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "2. Bỗ sung điểm e vào sau điểm đ khoản 11 như sau:",
+    "parser_decision": "resumed_outer_clause_2",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "2. Bỗ sung điểm e vào sau điểm đ khoản 11 như sau:",
+      "canonical_heading": "2. Bỗ sung điểm e vào sau điểm đ khoản 11 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 7
+    }
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 7,
     "issue_type": "quoted_clause_heading_ignored",
     "severity": "info",
     "context": "\"5. Cục trưởng Cục Đường bộ Việt Nam, Trưởng đoàn kiểm tra do Bộ",
@@ -6318,6 +6408,42 @@
     "context": "Page 8 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 8,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 42. Thẩm quyền xứ phạt của Chủ tịch Ủy ban nhân dân các cấp",
+    "parser_decision": "entered_article_payload_ND_238_2026_ART_13",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 42. Thẩm quyền xứ phạt của Chủ tịch Ủy ban nhân dân các cấp",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 8
+    }
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 8,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 43. Thẩm quyền xử phạt của Công an nhân dân",
+    "parser_decision": "entered_article_payload_ND_238_2026_ART_14",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 43. Thẩm quyền xử phạt của Công an nhân dân",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 8
+    }
   },
   {
     "document_id": "ND_238_2026",
@@ -6853,6 +6979,24 @@
     "document_id": "ND_238_2026",
     "source_file": "raw/decrees/238-ndcp.signed.pdf",
     "page": 11,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 44. Thâm quyền xử phạt của Cục trưởng Cục Đường bộ Việt",
+    "parser_decision": "entered_article_payload_ND_238_2026_ART_15",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 44. Thâm quyền xử phạt của Cục trưởng Cục Đường bộ Việt",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 11
+    }
+  },
+  {
+    "document_id": "ND_238_2026",
+    "source_file": "raw/decrees/238-ndcp.signed.pdf",
+    "page": 11,
     "issue_type": "quoted_article_heading_ignored",
     "severity": "info",
     "context": "\"Điều 44. Thâm quyền xử phạt của Cục trưởng Cục Đường bộ Việt",
@@ -7128,6 +7272,24 @@
     "context": "Page 2 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 2,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 4. Phân cấp để Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+    "parser_decision": "entered_article_payload_ND_241_2026_ART_1",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 4. Phân cấp để Ủy ban nhân dân cấp tỉnh quản lý quốc lộ",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 2
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -7483,6 +7645,34 @@
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 6,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "''Điều 7. Điều chỉnh loại đường theo cấp quản lý",
+    "parser_decision": "entered_article_payload_ND_241_2026_ART_3",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "''Điều 7. Điều chỉnh loại đường theo cấp quản lý",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 6
+    }
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "quoted_article_heading_ignored",
+    "severity": "info",
+    "context": "''Điều 7. Điều chỉnh loại đường theo cấp quản lý",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
     "issue_type": "quoted_clause_heading_ignored",
     "severity": "info",
     "context": "5. Nguồn vốn để đầu tư, xây dựng, quản lý quốc lộ giao Ủy ban nhân dân",
@@ -7503,10 +7693,60 @@
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 6,
+    "issue_type": "quoted_clause_heading_ignored",
+    "severity": "info",
+    "context": "1. Bộ Xây dựng quyết định điều chỉnh quốc lộ thành đường địa phương;",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "quoted_clause_heading_ignored",
+    "severity": "info",
+    "context": "2. Ủy ban nhân dân cấp tỉnh quyết định điều chỉnh các loại đường địa",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "quoted_clause_heading_ignored",
+    "severity": "info",
+    "context": "3. Cục Đường bộ Việt Nam có trách nhiệm rà soát, lập 01 bộ hồ sơ đề nghị",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "b) Thực hiện các quy định tại các điểm b khoản 4 Điều 4 Nghị định này",
     "parser_decision": "preserved_in_ND_241_2026_ART_2",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "a) Tuyến, đoạn tuyến quốc lộ điều chỉnh thành đường địa phương đối với",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 6,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "b) Tuyến, đoạn tuyến đường địa phương và đường bộ khác có trong quy",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7518,6 +7758,66 @@
     "context": "Page 7 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_clause_heading_ignored",
+    "severity": "info",
+    "context": "4. Cơ quan có thâm quyền giải quyết thủ tục hành chính quy định tại khoản 1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_clause_heading_ignored",
+    "severity": "info",
+    "context": "5. Việc điều chuyên tài sản kết cấu hạ tầng đường bộ sau khi có quyết định",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "a) Bản chính hoặc biểu mẫu điện tử Tờ trình đề nghị điều chỉnh đường bộ",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "b) Đối với trường hợp hoàn thành đầu tư xây dựng đường tránh thay thế",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "a) Trong vòng 02 ngày làm việc kể từ ngày, nhận được hồ sơ, kiểm tra",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 7,
+    "issue_type": "quoted_point_heading_ignored",
+    "severity": "info",
+    "context": "b) Trong t thời hạn 07 ngày làm việc kể từ khi nhận đủ hỗ sơ theo quy định,",
+    "parser_decision": "preserved_in_ND_241_2026_ART_3",
+    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
     "document_id": "ND_241_2026",
@@ -7635,18 +7935,8 @@
     "page": 9,
     "issue_type": "quoted_clause_heading_ignored",
     "severity": "info",
-    "context": "2. Bỗổ sung khoản 7 vào sau khoản 6",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 9,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
     "context": "\"7. Xác định cấp kỹ thuật của đường bộ để xác định chiều rộng hành lang",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_2",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7666,7 +7956,7 @@
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "a) Đối với đường bộ đang khai thác, chiều rộng hành lang an toàn đường",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_2",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7686,7 +7976,7 @@
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "b) Đối với dự án đầu tư xây dựng đường bộ, chiều rộng hành lang an toàn",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_2",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7696,7 +7986,7 @@
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "c) Đối với công tác lập quy hoạch mạng lưới đường bộ, quy hoạch kết cấu",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_2",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7706,7 +7996,7 @@
     "issue_type": "quoted_point_heading_ignored",
     "severity": "info",
     "context": "đ) Đối với đường bộ trong khu vực quy hoạch thành đô thị đã được phê",
-    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_1",
+    "parser_decision": "preserved_in_ND_241_2026_ART_6_CL_2",
     "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
@@ -7758,6 +8048,24 @@
     "context": "2. Sửa đổi, bỗ sung điểm c và bỗ sung điểm d khoản 3 như sau:",
     "parser_decision": "resumed_outer_clause_2",
     "reason": "The next expected outer amendment operation closes a stale OCR quote state whose source closing mark was omitted."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 11,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "2. Sửa đổi, bỗ sung điểm c và bỗ sung điểm d khoản 3 như sau:",
+    "parser_decision": "resumed_outer_clause_2",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "2. Sửa đổi, bỗ sung điểm c và bỗ sung điểm d khoản 3 như sau:",
+      "canonical_heading": "2. Sửa đổi, bỗ sung điểm c và bỗ sung điểm d khoản 3 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 11
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -7898,6 +8206,24 @@
     "context": "3. Sửa đổi, bổ sung khoản 2 như sau: .",
     "parser_decision": "resumed_outer_clause_3",
     "reason": "The next expected outer amendment operation closes a stale OCR quote state whose source closing mark was omitted."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 13,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "3. Sửa đổi, bổ sung khoản 2 như sau: .",
+    "parser_decision": "resumed_outer_clause_3",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "3. Sửa đổi, bổ sung khoản 2 như sau: .",
+      "canonical_heading": "3. Sửa đổi, bổ sung khoản 2 như sau: .",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 13
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -8633,6 +8959,24 @@
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 23,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 46. Lập dự án đầu tư mở rộng, nâng cấp đường cao tốc hoặc",
+    "parser_decision": "entered_article_payload_ND_241_2026_ART_19",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 46. Lập dự án đầu tư mở rộng, nâng cấp đường cao tốc hoặc",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 23
+    }
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 23,
     "issue_type": "quoted_article_heading_ignored",
     "severity": "info",
     "context": "\"Điều 46. Lập dự án đầu tư mở rộng, nâng cấp đường cao tốc hoặc",
@@ -8688,6 +9032,24 @@
     "context": "Page 24 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 24,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 47. Điều chỉnh dự án để mở rộng, nâng cấp đường cao tốc",
+    "parser_decision": "entered_article_payload_ND_241_2026_ART_20",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 47. Điều chỉnh dự án để mở rộng, nâng cấp đường cao tốc",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 24
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -8798,6 +9160,24 @@
     "context": "Page 25 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 25,
+    "issue_type": "payload_boundary_inferred",
+    "severity": "info",
+    "context": "\"Điều 52a. Đầu tư mở rộng trạm dừng nghỉ đã ký hợp đồng kinh",
+    "parser_decision": "entered_article_payload_ND_241_2026_ART_21",
+    "reason": "A whole-Article amendment operation is followed by an embedded target Article heading; its nested hierarchy is payload.",
+    "recovery": {
+      "event": "payload_boundary_inferred",
+      "raw_heading": "\"Điều 52a. Đầu tư mở rộng trạm dừng nghỉ đã ký hợp đồng kinh",
+      "canonical_heading": null,
+      "reason": "whole_article_restatement_context",
+      "confidence": 1.0,
+      "source_page": 25
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -9048,6 +9428,24 @@
     "context": "3. Sửa đổi, bổ sung khoản 3 như sau:",
     "parser_decision": "resumed_outer_clause_3",
     "reason": "The next expected outer amendment operation closes a stale OCR quote state whose source closing mark was omitted."
+  },
+  {
+    "document_id": "ND_241_2026",
+    "source_file": "raw/decrees/241-ndcp.signed.pdf",
+    "page": 28,
+    "issue_type": "payload_to_outer_transition_recovered",
+    "severity": "info",
+    "context": "3. Sửa đổi, bổ sung khoản 3 như sau:",
+    "parser_decision": "resumed_outer_clause_3",
+    "reason": "Expected numbering and amendment-operation wording identify a genuine outer clause after payload.",
+    "recovery": {
+      "event": "payload_to_outer_transition_recovered",
+      "raw_heading": "3. Sửa đổi, bổ sung khoản 3 như sau:",
+      "canonical_heading": "3. Sửa đổi, bổ sung khoản 3 như sau:",
+      "reason": "expected_number_and_operation_semantics",
+      "confidence": 1.0,
+      "source_page": 28
+    }
   },
   {
     "document_id": "ND_241_2026",
@@ -9392,26 +9790,6 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 49,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Chấp thuận đề nghị của....(4) về việc xây dựng, lắp đặt....(8) với các nội dung",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 49,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Thời gian có hiệu lực của Văn bản chấp thuận kể từ ngày ký đến ngày...",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 50,
     "issue_type": "ocr_fallback",
     "severity": "info",
@@ -9432,62 +9810,12 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 51,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "I. Chấp thuận xây dựng công trình (hoặc chấp thuận gia cường công",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 51,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "I. Giấy phép thi công công trình trên đường bộ đang khai thác",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 52,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 52 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 52,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Được phép thi công công trình:...(11) trong phạm vi bảo vệ kết cấu hạ",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 52,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Các yêu cầu đối với tổ chức, cá nhân thi công công trình:",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 52,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "4. Thời hạn thi công:",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
     "document_id": "ND_241_2026",
@@ -9542,72 +9870,12 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 57,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Thời gian sử dụng từ ... (ghi ngày, giờ, tháng, năm) đến ... (ngày, BIỜ,",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 57,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. ...(4) có trách nhiệm thực hiện đúng các quy định sau:",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 57,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "a) Chỉ sử dụng tạm thời .... (5) vào mục đích .... (6); không sử dụng vào",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 57,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "b) Thực hiện đúng phương án sử dụng tạm thời lòng đường vỉa hè (đã được",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 58,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 58 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 58,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "d) Thực hiện các biện pháp, công việc để bảo đảm an toàn cháy, nổ, an toàn",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 58,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "e) Thời gian tổ chức sự kiện phù hợp với thời gian được cấp phép sử dụng",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
     "document_id": "ND_241_2026",
@@ -9632,72 +9900,12 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 60,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Tên dự án/công trình: ... (gi tên dự án xây dựng đối với đường cao tốc",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 60,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Địa điểm xây dựng: ....",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 60,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Quy mô tuyến đường: .... thêu tóm tắt về các thông số kỹ thuật chủ yếu",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 60,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "4. Tên nhà đầu tư/chủ đầu tư... (đối với việc điều chỉnh phương án tổ chức",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 60,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "5...... (gỉ tóm tắt tình hình đầu tư đường cao tốc (đối với dự án xây dựng",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 61,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 61 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 61,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "6. Các thông tin khác có liên quan (nếu cần): ........",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
     "document_id": "ND_241_2026",
@@ -9732,46 +9940,6 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 63,
-    "issue_type": "quoted_article_heading_ignored",
-    "severity": "info",
-    "context": "Điều 1. -",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 63,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Phê duyệt kèm theo Quyết định này phương án tổ chức glao thông",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 63,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Yêu cầu đối với việc chỉnh sửa, hoàn chỉnh, nộp, lưu trữ, bảo quản phương",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 63,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Căn cứ phương án tổ chức giao thông được duyệt và các yêu cầu chỉnh",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 64,
     "issue_type": "noncanonical_article_heading",
     "severity": "info",
@@ -9798,66 +9966,6 @@
     "context": "Page 64 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_article_heading_ignored",
-    "severity": "info",
-    "context": "Điều 2. Tổ chức thực hiện",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_article_heading_ignored",
-    "severity": "info",
-    "context": "Điều 3. Trách nhiệm thực hiện",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Đối với....(8):",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Đối với người quản lý, sử dụng đường bộ...:",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Đối với tư vấn lập phương án tổ chức giao thông ...",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 64,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "4. Đối với cơ quan, tổ chức và cá nhân khác.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_B",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   },
   {
     "document_id": "ND_241_2026",
@@ -9982,301 +10090,11 @@
   {
     "document_id": "ND_241_2026",
     "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Thông tin về đoạn tuyến đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Thông tin về công trình cầu, tải trọng và tình trạng tải trọng khai thác.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Thông tin về bến phà đường bộ công suất, tải trọng và tình trạng tải",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "4. Thông tin về nút giao đường bộ có sử dụng đèn tín hiệu giao thông; hệ",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "5. Thông tin về hằm đường bộ, kèm theo số làn xe, khổ giới hạn, các",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "6. Thông tin về cống đường bộ bao gồm các loại cống, hằm chui dân sinh,",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "7. Thông tin về tình hình, kết quả khắc phục điểm mắt an toàn giao thông,",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "8. Các thông tin về trạm thu phí đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "9. Thông tin về công trình kiểm soát tải trọng xe.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "10. Thông tin về trung tâm, quản lý điều hành giao thông tuyến.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "11. Thông tin về các loại bến, bãi đỗ xe khách, xe con, xe hàng và bến, bãi",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "12. Thông tin về trạm dừng nghỉ và các dịch vụ chủ yếu.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "13. Thông tin về nhà sử dụng để phục vụ quản lý đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "14. Thông tin về hệ thống thiết bị, công nghệ phục vụ quan trắc công",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "15. Thông tin về tốc độ khai thác của các đoạn đường, làn đường, chiều đường.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "16. Thông tin về tải trọng của đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "17. Thông tin về khổ giới hạn của đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "18. Thông tin về kho bảo quản vật tư, vật liệu, thiết bị, công cụ (gọi",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "19. Thông tin về cơ sở cứu nạn, cứu hộ giao thông đường bộ.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 76,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "A. THÔNG TIN VỀ KÉT CÁU HẠ TẰNG ĐƯỜNG BỘ",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
     "page": 77,
     "issue_type": "ocr_fallback",
     "severity": "info",
     "context": "Page 77 was read with targeted OCR.",
     "parser_decision": "preserved_ocr_text_with_provenance",
     "reason": "The PDF page did not contain a sufficient native text layer."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "20. Thông tin về các đoạn đường trong thời giản: lò tạo, hâng cấp, mởi",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "1. Thông tin về chấp thuận, cấp giấy phép t thị công,",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "2. Thông tin về cấp phép sử dụng lòng đường, vỉa hè Vào | mục đích khác.",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "3. Thông tin về chấp thuận thiết kế nút giao đấu nối vào đường bộ đang!",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "4. Thông tin về cấp phép thi công đấu nối vào đường bộ đang khai thác.|",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "5. Thông tin về chấp ( thuận vị trí nút giao đấu nối vào đường cao tốc;",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "6. Thông tin về chấp thuận đấu nối tạm vào đường bộ đang khai thác. |",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_clause_heading_ignored",
-    "severity": "info",
-    "context": "7. Thông tin về tình hình cấp giấy phép lưu hành xe quá tải, xe quá khổ giới",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
-  },
-  {
-    "document_id": "ND_241_2026",
-    "source_file": "raw/decrees/241-ndcp.signed.pdf",
-    "page": 77,
-    "issue_type": "quoted_point_heading_ignored",
-    "severity": "info",
-    "context": "B. THÔNG TIN KHÁC k",
-    "parser_decision": "preserved_in_ND_241_2026_ART_28_CL_4_PT_H",
-    "reason": "The structural-looking line is inside deterministic quoted amendment payload and is not part of the outer hierarchy."
   }
 ]

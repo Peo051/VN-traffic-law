@@ -61,14 +61,38 @@ class StructuralParser:
         if stripped.startswith("bỏ "):
             return True
         folded = StructuralParser._ascii_fold(stripped)
+        if re.match(r"^bo+\s+sung\b", folded):
+            return True
         return folded.startswith((
             "sua ",
-            "bo sung ",
             "bai bo ",
             "thay ",
             "doi ten ",
             "danh so ",
         ))
+
+    @staticmethod
+    def looks_like_payload_introducer(text: str) -> bool:
+        folded = StructuralParser._ascii_fold(text)
+        return (
+            StructuralParser.looks_like_amendment_heading(text)
+            and "nhu sau" in folded
+        )
+
+    @staticmethod
+    def looks_like_full_article_operation(text: str) -> bool:
+        """Return whether an operation restates one complete target Article."""
+        folded = StructuralParser._ascii_fold(text)
+        if not StructuralParser.looks_like_amendment_heading(text):
+            return False
+        if any(token in folded for token in ("khoan", "diem", "ten cua", "mot so dieu")):
+            return False
+        return bool(re.search(r"\bdieu\s+\d+[a-z]?\b", folded))
+
+    @staticmethod
+    def looks_like_signature_footer(text: str) -> bool:
+        """Detect the promulgation footer that terminates operative legal text."""
+        return StructuralParser._ascii_fold(text).strip().startswith("noi nhan")
 
     @staticmethod
     def strip_opening_quote(line: str) -> str:
@@ -164,7 +188,9 @@ class StructuralParser:
 
     @staticmethod
     def match_quoted_article(line: str) -> Optional[Tuple[str, str]]:
-        return StructuralParser.match_article(StructuralParser.strip_opening_quote(line))
+        stripped = StructuralParser.strip_opening_quote(line)
+        stripped = stripped.lstrip("'`.,;:_-*# ")
+        return StructuralParser.match_article(stripped)
 
     @staticmethod
     def match_quoted_clause(line: str) -> Optional[Tuple[int, str]]:

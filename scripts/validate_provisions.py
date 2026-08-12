@@ -22,6 +22,7 @@ from src.extraction.reconciliation import (  # noqa: E402
 )
 from src.extraction.amendment_structure import (  # noqa: E402
     audit_amendment_corpus,
+    load_amendment_structure_gold,
 )
 
 
@@ -151,7 +152,10 @@ def validate_provisions() -> bool:
         elif articles[0] != 1:
             errors.append(f"{document_id} canonical outer structure does not begin at Article 1")
 
-    amendment_audit = audit_amendment_corpus(per_document, review_items)
+    amendment_gold = load_amendment_structure_gold(ROOT_DIR)
+    amendment_audit = audit_amendment_corpus(
+        per_document, review_items, amendment_gold
+    )
     errors.extend(
         f"amendment structure: {message}"
         for message in amendment_audit["blocking_errors"]
@@ -261,6 +265,9 @@ def validate_provisions() -> bool:
     print(f"Amendment WARNING items:          {amendment_warnings}")
     print(f"Validation errors:                {len(errors)}")
     print(f"Validation warnings:              {len(warnings)}")
+    print(f"Structural gold regions:          {amendment_audit['structural_gold_regions']}")
+    print(f"Structural gold passed:           {amendment_audit['structural_gold_passed']}")
+    print(f"Structural gold failed:           {amendment_audit['structural_gold_failed']}")
     print(f"Artifact reconciliation:          {'PASS' if snapshot['consistent'] else 'FAIL'}")
     print(f"Readiness policy:                 {'PASS' if expected_ready else 'FAIL'}")
     print("-" * 56)

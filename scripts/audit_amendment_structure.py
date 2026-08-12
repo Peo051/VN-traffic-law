@@ -13,6 +13,7 @@ if ROOT_DIR not in sys.path:
 from src.extraction.amendment_structure import (  # noqa: E402
     AMENDMENT_DOCUMENT_IDS,
     audit_amendment_corpus,
+    load_amendment_structure_gold,
 )
 from src.extraction.reconciliation import read_json, read_jsonl  # noqa: E402
 
@@ -27,36 +28,49 @@ def main() -> int:
     reviews = read_json(
         os.path.join(ROOT_DIR, "metadata", "provision_review_required.json"), []
     )
-    audit = audit_amendment_corpus(per_document, reviews)
+    gold = load_amendment_structure_gold(ROOT_DIR)
+    audit = audit_amendment_corpus(per_document, reviews, gold)
 
-    print("Amendment Document Structural Audit")
-    print("=" * 38)
-    law118 = audit["documents"]["LAW_118_2025"]
-    print("LAW_118_2025")
-    for article in law118["articles"]:
-        sequence = ",".join(str(value) for value in article["outer_clauses"]) or "-"
-        jumps = ",".join(f"{left}->{right}" for left, right in article["jumps"]) or "-"
-        duplicates = ",".join(str(value) for value in article["duplicates"]) or "-"
+    print("Amendment Source Structural Gold Audit")
+    print("=" * 40)
+    print("document | article | expected | actual | missing | unexpected | duplicates | point_mismatch | source_page_mismatch | status")
+    for row in audit["matrix"]:
+        expected = ",".join(str(value) for value in row["expected_outer_clauses"]) or "-"
+        actual = ",".join(str(value) for value in row["actual_outer_clauses"]) or "-"
+        missing = ",".join(str(value) for value in row["missing"]) or "-"
+        unexpected = ",".join(str(value) for value in row["unexpected"]) or "-"
+        duplicates = ",".join(str(value) for value in row["duplicates"]) or "-"
+        point_mismatch = ",".join(row["point_mismatches"]) or "-"
+        source_page_mismatch = "yes" if row["source_page_mismatch"] else "-"
         print(
-            f"Article {article['article']}: clauses={sequence}; jumps={jumps}; "
-            f"duplicates={duplicates}; review={article['review_items']}; "
-            f"status={article['status']}"
+            f"{row['document']} | ART_{row['article']} | {expected} | {actual} | "
+            f"{missing} | {unexpected} | {duplicates} | {point_mismatch} | "
+            f"{source_page_mismatch} | {row['status']}"
         )
 
+    print()
+    print("Full amendment-document audit summary")
     print()
     for document_id in AMENDMENT_DOCUMENT_IDS:
         document = audit["documents"][document_id]
         quoted = document["quoted_heading_counts"]
+        recovery = document["recovery_counts"]
         print(
-            f"{document_id}: articles={document['article_count']}; "
-            f"sequence_jumps={document['sequence_jump_count']}; "
+            f"{document_id}: inspected={document['gold_article_count']}; "
+            f"canonical_articles={document['article_count']}; "
+            f"missing={document['missing_outer_clause_count']}; "
+            f"unexpected={document['unexpected_outer_clause_count']}; "
             f"duplicates={document['duplicate_clause_count']}; "
-            f"quoted_article={quoted['quoted_article_heading_ignored']}; "
-            f"quoted_clause={quoted['quoted_clause_heading_ignored']}; "
-            f"quoted_point={quoted['quoted_point_heading_ignored']}; "
-            f"status={document['status']}"
+            f"point_mismatches={document['point_mismatch_count']}; "
+            f"source_page_mismatches={document['source_page_mismatch_count']}; "
+            f"recovered_ocr={recovery['ocr_outer_clause_number_recovered']}; "
+            f"payload_headings_ignored={sum(quoted.values())}; "
+            f"blocking={len(document['blocking_errors'])}; status={document['status']}"
         )
     print()
+    print(f"Structural gold regions: {audit['structural_gold_regions']}")
+    print(f"Structural gold passed:  {audit['structural_gold_passed']}")
+    print(f"Structural gold failed:  {audit['structural_gold_failed']}")
     print(f"Blocking errors: {len(audit['blocking_errors'])}")
     print(f"Structural audit: {audit['status']}")
     for error in audit["blocking_errors"]:

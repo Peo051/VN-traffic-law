@@ -21,7 +21,7 @@ from src.extraction.source_resolver import SourceResolver
 
 
 class ExtractionPipeline:
-    VERSION = "0.1.1"
+    VERSION = "0.1.2"
 
     def __init__(self, root_dir: str):
         self.root_dir = root_dir

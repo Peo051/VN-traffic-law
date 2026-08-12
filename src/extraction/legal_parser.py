@@ -25,7 +25,7 @@ class LegalParser:
     canonical hierarchy.
     """
 
-    VERSION = "0.6"
+    VERSION = "0.7"
     QUOTE_AWARE_DOCUMENTS = frozenset({
         "LAW_112_2025",
         "LAW_118_2025",
@@ -292,6 +292,8 @@ class LegalParser:
         seen_point_ids: Set[str] = set()
         last_clause_number = 0
         recovered_quote_end: Optional[int] = None
+        payload_mode: Optional[str] = None
+        document_body_ended = False
 
         def parse_meta(container: Dict[str, Any]) -> ParseMeta:
             return ParseMeta(
@@ -445,6 +447,16 @@ class LegalParser:
             line = record["line"]
             quoted = record["quoted"]
 
+            if document_body_ended:
+                continue
+            if (
+                self.doc_id in self.QUOTE_AWARE_DOCUMENTS
+                and StructuralParser.looks_like_signature_footer(line)
+            ):
+                finalize_article()
+                document_body_ended = True
+                continue
+
             if record_index in canonical_article_lines:
                 finalize_article()
                 article_number, title = StructuralParser.match_article(line)  # type: ignore[misc]
@@ -461,6 +473,47 @@ class LegalParser:
                 seen_point_ids = set()
                 last_clause_number = 0
                 recovered_quote_end = None
+                payload_mode = None
+                continue
+
+            embedded_article = StructuralParser.match_quoted_article(line)
+            if (
+                current_article is not None
+                and current_clause is None
+                and embedded_article is not None
+                and StructuralParser.looks_like_full_article_operation(
+                    current_article.get("title") or ""
+                )
+            ):
+                payload_mode = "article"
+                record_quoted_heading(line, page)
+                append_to(current_article, line, page, True)
+                review_items.append(ReviewItem(
+                    document_id=self.doc_id,
+                    source_file=page.source.file,
+                    page=page.logical_page,
+                    issue_type="payload_boundary_inferred",
+                    severity="info",
+                    context=line,
+                    parser_decision=f"entered_article_payload_{current_article['provision_id']}",
+                    reason=(
+                        "A whole-Article amendment operation is followed by an "
+                        "embedded target Article heading; its nested hierarchy is payload."
+                    ),
+                    recovery={
+                        "event": "payload_boundary_inferred",
+                        "raw_heading": line,
+                        "canonical_heading": None,
+                        "reason": "whole_article_restatement_context",
+                        "confidence": 1.0,
+                        "source_page": page.logical_page,
+                    },
+                ))
+                continue
+
+            if payload_mode == "article":
+                record_quoted_heading(line, page)
+                append_to(current_article, line, page, True)
                 continue
 
             if recovered_quote_end is not None:
@@ -504,6 +557,67 @@ class LegalParser:
                         "OCR quote state whose source closing mark was omitted."
                     ),
                 ))
+                review_items.append(ReviewItem(
+                    document_id=self.doc_id,
+                    source_file=page.source.file,
+                    page=page.logical_page,
+                    issue_type="payload_to_outer_transition_recovered",
+                    severity="info",
+                    context=line,
+                    parser_decision=f"resumed_outer_clause_{reset_clause[0]}",
+                    reason=(
+                        "Expected numbering and amendment-operation wording identify "
+                        "a genuine outer clause after payload."
+                    ),
+                    recovery={
+                        "event": "payload_to_outer_transition_recovered",
+                        "raw_heading": line,
+                        "canonical_heading": line,
+                        "reason": "expected_number_and_operation_semantics",
+                        "confidence": 1.0,
+                        "source_page": page.logical_page,
+                    },
+                ))
+
+            if payload_mode == "clause":
+                payload_clause = StructuralParser.match_clause(line)
+                if payload_clause is None and current_article is not None:
+                    payload_clause = StructuralParser.match_ocr_clause(
+                        line,
+                        expected_number=last_clause_number + 1,
+                    )
+                if not (
+                    payload_clause
+                    and payload_clause[0] == last_clause_number + 1
+                    and StructuralParser.looks_like_amendment_heading(payload_clause[1])
+                ):
+                    record_quoted_heading(line, page)
+                    append_to(current_point, line, page, True)
+                    append_to(current_clause, line, page, True)
+                    append_to(current_article, line, page, True)
+                    continue
+                payload_mode = None
+                review_items.append(ReviewItem(
+                    document_id=self.doc_id,
+                    source_file=page.source.file,
+                    page=page.logical_page,
+                    issue_type="payload_to_outer_transition_recovered",
+                    severity="info",
+                    context=line,
+                    parser_decision=f"resumed_outer_clause_{payload_clause[0]}",
+                    reason=(
+                        "Expected numbering and amendment-operation wording close "
+                        "the inferred unquoted payload state."
+                    ),
+                    recovery={
+                        "event": "payload_to_outer_transition_recovered",
+                        "raw_heading": line,
+                        "canonical_heading": line,
+                        "reason": "expected_number_and_operation_semantics",
+                        "confidence": 1.0,
+                        "source_page": page.logical_page,
+                    },
+                ))
 
             part_match = StructuralParser.match_part(line)
             if part_match:
@@ -532,8 +646,7 @@ class LegalParser:
                 current_intro = StructuralParser.match_clause(current_heading)
                 introduces_payload = bool(
                     current_intro
-                    and StructuralParser.looks_like_amendment_heading(current_intro[1])
-                    and "nhu sau" in StructuralParser._ascii_fold(current_intro[1])
+                    and StructuralParser.looks_like_payload_introducer(current_intro[1])
                 )
                 if (
                     self.doc_id in self.QUOTE_AWARE_DOCUMENTS
@@ -553,10 +666,74 @@ class LegalParser:
                         if quote_end > record_index:
                             recovered_quote_end = quote_end
                         continue
+                    payload_mode = "clause"
+                    record_quoted_heading(line, page, known_type="clause")
+                    append_to(current_point, line, page, True)
+                    append_to(current_clause, line, page, True)
+                    append_to(current_article, line, page, True)
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="payload_boundary_inferred",
+                        severity="info",
+                        context=line,
+                        parser_decision=f"preserved_in_{current_clause['provision_id']}",
+                        reason=(
+                            "A replacement payload was announced, while this numbered "
+                            "substantive heading is not the next outer amendment operation."
+                        ),
+                        recovery={
+                            "event": "payload_boundary_inferred",
+                            "raw_heading": line,
+                            "canonical_heading": None,
+                            "reason": "payload_introducer_and_nonoperation_heading",
+                            "confidence": 1.0,
+                            "source_page": page.logical_page,
+                        },
+                    ))
+                    continue
+
+                recovered_outer_number = False
+                if (
+                    self.doc_id in self.QUOTE_AWARE_DOCUMENTS
+                    and current_clause is not None
+                    and clause_number == 1
+                    and last_clause_number >= 2
+                    and StructuralParser.looks_like_amendment_heading(clause_match[1])
+                    and not introduces_payload
+                ):
+                    expected_number = last_clause_number + 1
+                    raw_heading = line
+                    clause_match = (expected_number, clause_match[1])
+                    clause_number = expected_number
+                    recovered_outer_number = True
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="ocr_outer_clause_number_recovered",
+                        severity="info",
+                        context=raw_heading,
+                        parser_decision=f"normalized_to_outer_clause_{expected_number}",
+                        reason=(
+                            "A repeated OCR 1 follows a continuous outer sequence, begins "
+                            "an amendment operation, and no replacement payload is pending."
+                        ),
+                        recovery={
+                            "event": "ocr_outer_clause_number_recovered",
+                            "raw_heading": raw_heading,
+                            "canonical_heading": f"{expected_number}. {clause_match[1]}",
+                            "reason": "sequence_operation_and_nonpayload_context",
+                            "confidence": 1.0,
+                            "source_page": page.logical_page,
+                        },
+                    ))
                 if clause_number not in seen_clause_numbers and clause_number > last_clause_number:
                     canonical_line = line
-                    if recovered_ocr_clause:
+                    if recovered_ocr_clause or recovered_outer_number:
                         canonical_line = f"{clause_number}. {clause_match[1]}".rstrip()
+                    if recovered_ocr_clause:
                         review_items.append(ReviewItem(
                             document_id=self.doc_id,
                             source_file=page.source.file,

@@ -109,6 +109,91 @@ def test_law118_temporal_target_exists():
     assert_temporal_target("LAW_118_2025_ART_7_CL_20_PT_A", "2026-01-01")
 
 
+def article_clauses(document_id: str, article: str):
+    return [
+        record
+        for record in document_records(document_id)
+        if record["provision_type"] == "clause"
+        and str(record["hierarchy"]["article"]) == article
+    ]
+
+
+def test_law118_article1_exact_outer_clause_sequence():
+    assert [
+        record["hierarchy"]["clause"]
+        for record in article_clauses("LAW_118_2025", "1")
+    ] == list(range(1, 8))
+
+
+def test_law118_article1_clause7_exists():
+    clause_7 = provision_map()["LAW_118_2025_ART_1_CL_7"]
+    assert clause_7["text"].startswith("7. Thay thế cụm từ")
+    assert clause_7["source_spans"] == [{
+        "file": "raw/laws/118-2025-qh15.pdf",
+        "page_start": 5,
+        "page_end": 5,
+    }]
+
+
+def test_law118_article1_ocr_repeated1_not_folded_into_clause6():
+    clauses = {
+        record["provision_id"]: record
+        for record in article_clauses("LAW_118_2025", "1")
+    }
+    assert "Thay thế cụm từ" not in clauses["LAW_118_2025_ART_1_CL_6"]["text"]
+    assert clauses["LAW_118_2025_ART_1_CL_7"]["text"].startswith("7. Thay thế")
+
+
+def test_nd241_article3_quoted_target_clauses_not_outer():
+    assert article_clauses("ND_241_2026", "3") == []
+
+
+def test_nd241_article3_payload_preserved():
+    article = provision_map()["ND_241_2026_ART_3"]
+    assert "Điều 7. Điều chỉnh loại đường theo cấp quản lý" in article["text"]
+    assert "5. Việc điều chuyên tài sản kết cấu hạ tầng đường bộ" in article["text"]
+
+
+def test_nd241_article6_exact_outer_clause_sequence():
+    assert [
+        record["hierarchy"]["clause"]
+        for record in article_clauses("ND_241_2026", "6")
+    ] == [1, 2]
+
+
+def test_nd241_article6_clause2_exists():
+    clause_2 = provision_map()["ND_241_2026_ART_6_CL_2"]
+    assert clause_2["text"].startswith("2. Bỗổ sung khoản 7")
+    assert clause_2["source_spans"] == [{
+        "file": "raw/decrees/241-ndcp.signed.pdf",
+        "page_start": 9,
+        "page_end": 10,
+    }]
+
+
+def test_nd241_article28_appendix_points_not_promoted():
+    records = document_records("ND_241_2026")
+    points = [
+        record for record in records
+        if record["provision_type"] == "point"
+        and str(record["hierarchy"]["article"]) == "28"
+        and record["hierarchy"]["clause"] == 4
+    ]
+    assert [record["hierarchy"]["point"] for record in points] == ["a", "b"]
+    article = provision_map()["ND_241_2026_ART_28"]
+    assert article["source_spans"] == [{
+        "file": "raw/decrees/241-ndcp.signed.pdf",
+        "page_start": 30,
+        "page_end": 31,
+    }]
+
+
+def test_nd238_representative_full_replacements_have_no_outer_clauses():
+    assert article_clauses("ND_238_2026", "13") == []
+    assert article_clauses("ND_238_2026", "14") == []
+    assert article_clauses("ND_238_2026", "15") == []
+
+
 def test_law35_temporal_targets_exist():
     for provision_id in [
         "LAW_35_2024_ART_42_CL_2_PT_A",
@@ -228,6 +313,15 @@ def test_law118_article8_quoted_clause6_not_outer_clause():
     assert not clause_6["text"].startswith("6. Cơ quan quản lý đường bộ")
 
 
+def test_law118_article8_genuine_clause6():
+    clauses = {
+        record["provision_id"]: record for record in law118_article8_clauses()
+    }
+    clause_6 = clauses["LAW_118_2025_ART_8_CL_6"]
+    assert clause_6["text"].startswith("6. Sửa đổi, bổ sung")
+    assert "Điều 39" in clause_6["text"].splitlines()[0]
+
+
 def test_law118_article8_clauses_2_to_5_exist():
     ids = [record["provision_id"] for record in law118_article8_clauses()]
     for clause_number in range(2, 6):
@@ -243,6 +337,17 @@ def test_law118_article8_outer_clause_provenance():
         for span in record["source_spans"]:
             assert span["file"] == "raw/laws/118-2025-qh15.pdf"
             assert 22 <= span["page_start"] <= span["page_end"] <= 24
+
+
+def test_law118_quoted_target_numbers_not_promoted():
+    clause_numbers = [
+        record["hierarchy"]["clause"] for record in law118_article8_clauses()
+    ]
+    assert clause_numbers == list(range(1, 11))
+    clause_1 = provision_map()["LAW_118_2025_ART_8_CL_1"]
+    clause_6 = provision_map()["LAW_118_2025_ART_8_CL_6"]
+    assert "6. " in clause_1["text"]
+    assert clause_6["text"].startswith("6. Sửa đổi, bổ sung")
 
 
 def test_law118_article8_quoted_points_remain_payload():

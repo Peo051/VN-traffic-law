@@ -1,7 +1,10 @@
 import json
 from pathlib import Path
 
-from src.extraction.amendment_structure import audit_amendment_corpus
+from src.extraction.amendment_structure import (
+    audit_amendment_corpus,
+    load_amendment_structure_gold,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,8 +33,11 @@ def test_amendment_structure_source_backed_invariants():
             for document_id in document_ids
         },
         _read_json(ROOT / "metadata" / "provision_review_required.json"),
+        load_amendment_structure_gold(str(ROOT)),
     )
     assert audit["status"] == "PASS"
+    assert audit["structural_gold_regions"] == 61
+    assert audit["structural_gold_failed"] == 0
     law118_article8 = next(
         article
         for article in audit["documents"]["LAW_118_2025"]["articles"]

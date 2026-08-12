@@ -125,6 +125,10 @@ class ReviewItem:
     context: str
     parser_decision: str
     reason: str
+    recovery: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
-        return asdict(self)
+        result = asdict(self)
+        if self.recovery is None:
+            result.pop("recovery")
+        return result
