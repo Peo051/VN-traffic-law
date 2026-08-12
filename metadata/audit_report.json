@@ -2,7 +2,7 @@
   "schema_version": "1.1",
   "dataset": "Vietnam Traffic Legal Dataset",
   "document_count": 11,
-  "manual_review_items_count": 3,
+  "manual_review_items_count": 4,
   "corrections": [
     {
       "document_id": "LAW_118_2025",
@@ -32,9 +32,52 @@
       "field": "corpus_inclusion",
       "old_value": "Chưa có record trong documents[]",
       "new_value": "Bổ sung LAW_112_2025 (112/2025/QH15) vào corpus registry v1.1 với file đính kèm chính thức 112-2025-qh15.pdf",
-      "reason": "Hoàn chỉnh chuỗi sửa đổi của LAW_35_2024, tải file đính kèm chính thức từ vanban.chinhphu.vn (docid 216547) và đối soát SHA-256.",
+      "reason": "Bổ sung nguồn Luật Quy hoạch xác thực vào corpus, tải file đính kèm chính thức từ vanban.chinhphu.vn (docid 216547) và đối soát SHA-256. Việc đưa văn bản vào corpus không tự tạo quan hệ sửa đổi trực tiếp với LAW_35_2024.",
       "official_source": "https://vanban.chinhphu.vn/?pageid=27160&docid=216547",
       "verification_method": "official_attachment_audit"
+    },
+    {
+      "document_id": "LAW_112_2025",
+      "field": "relationships.amends / legal_relations",
+      "old_value": {
+        "relationships.amends": ["LAW_35_2024"],
+        "legal_relations": [
+          {
+            "type": "amends",
+            "target_document_id": "LAW_35_2024",
+            "effective_from": "2026-03-01"
+          }
+        ]
+      },
+      "new_value": {
+        "relationships.amends": [],
+        "legal_relations": []
+      },
+      "reason": "Không tìm thấy điều khoản sửa đổi trực tiếp Luật Đường bộ số 35/2024/QH15 trong chính văn ký số Luật số 112/2025/QH15. Điều 55 sửa đổi 14 luật khác; Văn bản hợp nhất số 49/VBHN-VPQH chỉ liệt kê Luật số 118/2025/QH15 là luật sửa đổi trực tiếp Luật Đường bộ. Phần dẫn nhập Luật số 118/2025/QH15 có phát biểu không nhất quán và được bảo tồn dưới dạng source conflict thay vì canonical edge.",
+      "official_source": [
+        "raw/laws/112-2025-qh15.pdf (Điều 55, trang 34-39)",
+        "raw/laws/118-2025-qh15.pdf (phần dẫn nhập, trang 1)",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/49-vbhn-vpqh.pdf (trang 1)"
+      ],
+      "verification_method": "signed_source_cross_audit"
+    },
+    {
+      "document_id": "LAW_35_2024",
+      "field": "relationships.amended_by / legal_relations",
+      "old_value": {
+        "relationships.amended_by": ["LAW_112_2025", "LAW_118_2025"],
+        "legal_relations_target_document_id": ["LAW_112_2025", "LAW_118_2025"]
+      },
+      "new_value": {
+        "relationships.amended_by": ["LAW_118_2025"],
+        "legal_relations_target_document_id": ["LAW_118_2025"]
+      },
+      "reason": "Loại bỏ quan hệ đối ứng không được chính văn Luật số 112/2025/QH15 và Văn bản hợp nhất số 49/VBHN-VPQH hỗ trợ; giữ nguyên quan hệ được xác thực với Luật số 118/2025/QH15.",
+      "official_source": [
+        "raw/laws/112-2025-qh15.pdf (Điều 55, trang 34-39)",
+        "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/49-vbhn-vpqh.pdf (trang 1)"
+      ],
+      "verification_method": "signed_source_cross_audit"
     },
     {
       "document_id": "LAW_118_2025",

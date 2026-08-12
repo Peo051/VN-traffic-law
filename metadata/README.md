@@ -26,7 +26,9 @@ Cấu trúc `effective_exceptions` phân biệt rõ ràng giữa **TARGET PROVIS
 
 ## 3. Tích hợp Luật Quy hoạch (`LAW_112_2025`)
 
-Luật Quy hoạch số 112/2025/QH15 (ban hành ngày 10/12/2025, hiệu lực từ ngày 01/03/2026) được đưa chính thức vào corpus dưới dạng `LAW_112_2025` để đảm bảo tính toàn vẹn của chuỗi sửa đổi cho `LAW_35_2024`. File PDF chính thức được tải trực tiếp từ Cổng TTĐT Chính phủ vào `raw/laws/112-2025-qh15.pdf`.
+Luật Quy hoạch số 112/2025/QH15 (ban hành ngày 10/12/2025, hiệu lực từ ngày 01/03/2026) được giữ trong corpus dưới dạng `LAW_112_2025` như một nguồn pháp lý xác thực. File PDF chính thức được tải trực tiếp từ Cổng TTĐT Chính phủ vào `raw/laws/112-2025-qh15.pdf`.
+
+Corrective data revision của Registry v1.1 đã loại bỏ direct relationship `LAW_112_2025 -> LAW_35_2024`: Điều 55 của chính văn Luật 112 không có điều khoản sửa đổi trực tiếp Luật Đường bộ số 35/2024/QH15 và Văn bản hợp nhất số 49/VBHN-VPQH chỉ liệt kê Luật số 118/2025/QH15 là luật sửa đổi trực tiếp. Phát biểu không nhất quán trong phần dẫn nhập Luật 118 được bảo tồn như một `legal_source_relationship_conflict` trong `review_required.json`, không được chuyển thành canonical edge.
 
 ---
 

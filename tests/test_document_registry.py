@@ -79,10 +79,20 @@ def test_law_112_integrity_and_relationships():
     assert law_112.get("issued_date") == "2025-12-10"
     assert law_112.get("effective_from") == "2026-03-01"
 
-    # Verify relationships reciprocity with LAW_35_2024
-    assert "LAW_35_2024" in law_112.get("relationships", {}).get("amends", [])
+    # LAW_112 remains an authentic corpus document, but its signed text does not
+    # support a direct canonical amendment relationship to LAW_35.
+    assert "LAW_35_2024" not in law_112.get("relationships", {}).get("amends", [])
+    assert not any(
+        relation.get("target_document_id") == "LAW_35_2024"
+        for relation in law_112.get("legal_relations", [])
+    )
     law_35 = doc_map.get("LAW_35_2024")
-    assert "LAW_112_2025" in law_35.get("relationships", {}).get("amended_by", [])
+    assert "LAW_112_2025" not in law_35.get("relationships", {}).get("amended_by", [])
+    assert "LAW_118_2025" in law_35.get("relationships", {}).get("amended_by", [])
+    assert not any(
+        relation.get("target_document_id") == "LAW_112_2025"
+        for relation in law_35.get("legal_relations", [])
+    )
 
     # Verify physical file existence and checksum
     local_f = os.path.join(root_dir, law_112["local_file"].replace("/", os.sep))
@@ -100,6 +110,28 @@ def test_review_items_consistency():
         audit = json.load(af)
 
     assert len(reviews) == audit.get("manual_review_items_count")
+
+
+def test_law112_relationship_source_conflict_is_preserved():
+    review_path = os.path.join(root_dir, "metadata", "review_required.json")
+    with open(review_path, "r", encoding="utf-8") as review_file:
+        reviews = json.load(review_file)
+
+    conflicts = [
+        item
+        for item in reviews
+        if item.get("issue_type") == "legal_source_relationship_conflict"
+    ]
+    assert len(conflicts) == 1
+    conflict = conflicts[0]
+    assert conflict.get("severity") == "warning"
+    assert conflict.get("canonical_decision") == "no_direct_amendment_edge"
+    assert set(conflict.get("documents", [])) == {
+        "LAW_112_2025",
+        "LAW_118_2025",
+        "LAW_35_2024",
+    }
+    assert len(conflict.get("evidence", [])) == 3
 
 def test_source_files_checksums():
     data = get_registry()

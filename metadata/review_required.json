@@ -34,5 +34,32 @@
         "value": "raw/laws/35-2024-qh15.pdf page 69, Clause 2 Article 85"
       }
     ]
+  },
+  {
+    "document_id": "LAW_112_2025",
+    "field": "relationships.amends",
+    "issue_type": "legal_source_relationship_conflict",
+    "severity": "warning",
+    "documents": [
+      "LAW_112_2025",
+      "LAW_118_2025",
+      "LAW_35_2024"
+    ],
+    "canonical_decision": "no_direct_amendment_edge",
+    "reason": "Chính văn ký số Luật số 112/2025/QH15 không có điều khoản sửa đổi trực tiếp Luật Đường bộ số 35/2024/QH15. Phần dẫn nhập của Luật số 118/2025/QH15 lại mô tả Luật Đường bộ là đã được sửa đổi theo Luật số 112/2025/QH15, trong khi Văn bản hợp nhất số 49/VBHN-VPQH chỉ liệt kê Luật số 118/2025/QH15 trong danh sách luật sửa đổi trực tiếp. Ghi nhận trung lập đây là xung đột nguồn và không tạo canonical relationship.",
+    "evidence": [
+      {
+        "type": "signed_source",
+        "value": "raw/laws/112-2025-qh15.pdf, Điều 55, trang 34-39: 14 mục sửa đổi các luật khác, không có Luật Đường bộ số 35/2024/QH15"
+      },
+      {
+        "type": "conflicting_signed_source_statement",
+        "value": "raw/laws/118-2025-qh15.pdf, phần dẫn nhập, trang 1: mô tả Luật Đường bộ số 35/2024/QH15 đã được sửa đổi, bổ sung theo Luật số 112/2025/QH15"
+      },
+      {
+        "type": "official_consolidated_text",
+        "value": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/49-vbhn-vpqh.pdf, trang 1: danh sách sửa đổi trực tiếp chỉ nêu Luật số 118/2025/QH15; chú thích bảo tồn nguyên văn phần dẫn nhập mâu thuẫn của Luật số 118/2025/QH15"
+      }
+    ]
   }
 ]

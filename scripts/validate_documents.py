@@ -202,6 +202,30 @@ def validate_documents():
                         print(f"[ERROR] Asymmetric relationship: '{doc_id}.{forward_rel}' includes '{target_id}', but '{target_id}.{reverse_rel}' does not include '{doc_id}'")
                         broken_relationships += 1
 
+    # Corrective Registry v1.1 regression: the signed LAW_112 source contains
+    # no provision directly amending LAW_35. The contradictory LAW_118
+    # preamble statement is retained in review_required.json, not as an edge.
+    law_112 = doc_map.get("LAW_112_2025", {})
+    law_35 = doc_map.get("LAW_35_2024", {})
+    if "LAW_35_2024" in law_112.get("relationships", {}).get("amends", []):
+        print("[ERROR] Unsupported relationship: LAW_112_2025 amends LAW_35_2024")
+        broken_relationships += 1
+    if any(
+        relation.get("target_document_id") == "LAW_35_2024"
+        for relation in law_112.get("legal_relations", [])
+    ):
+        print("[ERROR] Unsupported legal_relation: LAW_112_2025 targets LAW_35_2024")
+        broken_relationships += 1
+    if "LAW_112_2025" in law_35.get("relationships", {}).get("amended_by", []):
+        print("[ERROR] Unsupported reciprocal relationship: LAW_35_2024 amended_by LAW_112_2025")
+        broken_relationships += 1
+    if any(
+        relation.get("target_document_id") == "LAW_112_2025"
+        for relation in law_35.get("legal_relations", [])
+    ):
+        print("[ERROR] Unsupported reciprocal legal_relation: LAW_35_2024 references LAW_112_2025")
+        broken_relationships += 1
+
     # E. Manual Review Consistency Check
     if os.path.exists(review_json_path) and os.path.exists(audit_json_path):
         with open(review_json_path, "r", encoding="utf-8") as rf:

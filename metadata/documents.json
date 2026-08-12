@@ -72,7 +72,6 @@
       "relationships": {
         "amends": [],
         "amended_by": [
-          "LAW_112_2025",
           "LAW_118_2025"
         ],
         "repeals": [],
@@ -81,15 +80,6 @@
         "replaced_by": []
       },
       "legal_relations": [
-        {
-          "type": "amended_by",
-          "target_document_id": "LAW_112_2025",
-          "target_document_number": "112/2025/QH15",
-          "scope": {
-            "type": "document"
-          },
-          "effective_from": "2026-03-01"
-        },
         {
           "type": "amended_by",
           "target_document_id": "LAW_118_2025",
@@ -563,31 +553,19 @@
         }
       ],
       "relationships": {
-        "amends": [
-          "LAW_35_2024"
-        ],
+        "amends": [],
         "amended_by": [],
         "repeals": [],
         "repealed_by": [],
         "replaces": [],
         "replaced_by": []
       },
-      "legal_relations": [
-        {
-          "type": "amends",
-          "target_document_id": "LAW_35_2024",
-          "target_document_number": "35/2024/QH15",
-          "scope": {
-            "type": "document"
-          },
-          "effective_from": "2026-03-01"
-        }
-      ],
+      "legal_relations": [],
       "checksum": {
         "algorithm": "sha256",
         "value": "5661d421ef0314725df9e29eacb41d6e30c269176d4c1517c2213e9e8df836d7"
       },
-      "notes": "Luật Quy hoạch sửa đổi, bổ sung quy định liên quan đến quy hoạch hạ tầng đường bộ trong Luật Đường bộ 35/2024/QH15."
+      "notes": "Luật Quy hoạch được giữ trong corpus như một nguồn pháp lý xác thực. Chính văn ký số không cung cấp điều khoản sửa đổi trực tiếp Luật Đường bộ số 35/2024/QH15; xung đột với phần dẫn nhập của Luật số 118/2025/QH15 được lưu trong review_required.json."
     },
     {
       "document_id": "LAW_118_2025",
