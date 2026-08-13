@@ -25,7 +25,7 @@ class LegalParser:
     canonical hierarchy.
     """
 
-    VERSION = "0.8"
+    VERSION = "0.9"
     QUOTE_AWARE_DOCUMENTS = frozenset({
         "LAW_112_2025",
         "LAW_118_2025",
@@ -36,6 +36,14 @@ class LegalParser:
         "LAW_118_2025",
         "ND_238_2026",
         "ND_241_2026",
+    })
+    OCR_POINT_AWARE_DOCUMENTS = NESTED_POINT_AWARE_DOCUMENTS | frozenset({
+        "ND_165_2024",
+        "ND_168_2024",
+    })
+    BASE_OCR_POINT_AWARE_DOCUMENTS = frozenset({
+        "ND_165_2024",
+        "ND_168_2024",
     })
 
     def __init__(self, doc_metadata: Dict[str, Any]):
@@ -77,9 +85,23 @@ class LegalParser:
         in_quote = False
         quote_aware = self.doc_id in self.QUOTE_AWARE_DOCUMENTS
         for page in pages:
-            for raw_line in page.normalized_text.split("\n"):
+            page_lines = page.normalized_text.split("\n")
+            first_content_index = next(
+                (index for index, value in enumerate(page_lines) if value.strip()),
+                None,
+            )
+            for line_index, raw_line in enumerate(page_lines):
                 line = raw_line.strip()
                 if not line:
+                    continue
+                if (
+                    self.doc_id in self.BASE_OCR_POINT_AWARE_DOCUMENTS
+                    and line_index == first_content_index
+                    and line in {
+                        str(page.logical_page),
+                        str(page.source.source_page),
+                    }
+                ):
                     continue
                 if quote_aware:
                     quoted, in_quote = self._quote_state(line, in_quote)
@@ -711,6 +733,9 @@ class LegalParser:
                 clause_match = StructuralParser.match_ocr_clause(
                     line,
                     expected_number=last_clause_number + 1,
+                    allow_substantive=(
+                        self.doc_id in self.BASE_OCR_POINT_AWARE_DOCUMENTS
+                    ),
                 )
                 recovered_ocr_clause = clause_match is not None
             if clause_match and current_article is not None:
@@ -851,14 +876,16 @@ class LegalParser:
                     continue
 
             point_match = StructuralParser.match_point(line)
+            recovered_ocr_point = False
             expected_point = StructuralParser.next_point(last_point_letter)
             if (
                 point_match is None
                 and current_clause is not None
-                and self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                and self.doc_id in self.OCR_POINT_AWARE_DOCUMENTS
             ):
                 point_match = StructuralParser.match_ocr_point(line, expected_point)
                 if point_match is not None:
+                    recovered_ocr_point = True
                     review_items.append(ReviewItem(
                         document_id=self.doc_id,
                         source_file=page.source.file,
@@ -898,8 +925,75 @@ class LegalParser:
                     point_body
                 )
 
+                point_suffix = StructuralParser.normalize_point_id(point_letter)
+                expected_suffix = (
+                    StructuralParser.normalize_point_id(expected_point)
+                    if expected_point is not None else None
+                )
                 if (
-                    self.doc_id in self.NESTED_POINT_AWARE_DOCUMENTS
+                    self.doc_id in self.BASE_OCR_POINT_AWARE_DOCUMENTS
+                    and expected_point is not None
+                    and point_letter.lower() != expected_point
+                    and point_suffix in seen_point_ids
+                    and expected_suffix not in seen_point_ids
+                ):
+                    raw_heading = line
+                    point_letter = expected_point
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="ocr_outer_point_letter_recovered",
+                        severity="info",
+                        context=raw_heading,
+                        parser_decision=f"normalized_to_outer_point_{point_letter}",
+                        reason=(
+                            "A repeated OCR point glyph was normalized to the next "
+                            "unused Vietnamese sequence slot."
+                        ),
+                    ))
+
+                if (
+                    self.doc_id in self.OCR_POINT_AWARE_DOCUMENTS
+                    and last_point_letter is not None
+                    and expected_point is not None
+                    and (
+                        (point_letter.lower() == "đ" and expected_point == "d")
+                        or (point_letter.lower() == "d" and expected_point == "đ")
+                    )
+                ):
+                    raw_heading = line
+                    point_letter = expected_point
+                    review_items.append(ReviewItem(
+                        document_id=self.doc_id,
+                        source_file=page.source.file,
+                        page=page.logical_page,
+                        issue_type="ocr_outer_point_letter_recovered",
+                        severity="info",
+                        context=raw_heading,
+                        parser_decision=f"normalized_to_outer_point_{point_letter}",
+                        reason=(
+                            "The OCR glyph does not distinguish consecutive d and đ "
+                            "labels; the next Vietnamese point sequence slot resolves it."
+                        ),
+                        recovery={
+                            "event": "ocr_outer_point_letter_recovered",
+                            "document_id": self.doc_id,
+                            "article": (
+                                current_article["article_number"]
+                                if current_article else None
+                            ),
+                            "outer_clause": current_clause["clause_number"],
+                            "raw_heading": raw_heading,
+                            "normalized_heading": f"{point_letter}) {point_body}",
+                            "source_page": page.logical_page,
+                            "reason": "next_vietnamese_point_sequence_and_d_dd_ocr",
+                            "confidence": 1.0,
+                        },
+                    ))
+
+                if (
+                    self.doc_id in self.OCR_POINT_AWARE_DOCUMENTS
                     and last_point_letter is not None
                     and expected_point is not None
                     and point_letter.lower() != expected_point
@@ -955,7 +1049,7 @@ class LegalParser:
                 if point_suffix not in seen_point_ids:
                     finalize_point()
                     canonical_line = line
-                    if point_letter != point_match[0]:
+                    if recovered_ocr_point or point_letter != point_match[0]:
                         canonical_line = f"{point_letter}) {point_body}".rstrip()
                     current_point = {
                         "point_letter": point_letter,

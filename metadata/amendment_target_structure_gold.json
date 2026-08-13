@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "purpose": "QA-only signed-source oracle for pre-amendment target hierarchy; never used to create legal provisions.",
+  "documents": {
+    "ND_168_2024": {
+      "source_file": "raw/decrees/168-nd-cp.signed.pdf",
+      "verified_regions": {
+        "ART_3_CL_3": {
+          "article": "3",
+          "clause": 3,
+          "expected_points": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "đ",
+            "e",
+            "g",
+            "h",
+            "i",
+            "k",
+            "l",
+            "m",
+            "n",
+            "o",
+            "p",
+            "q",
+            "r",
+            "s",
+            "t"
+          ],
+          "source_pages": [3, 4],
+          "verification": "signed_pdf_visual_review",
+          "text_checks": {
+            "k": {
+              "must_contain": ["Buộc tháo dỡ thiết bị âm thanh"],
+              "must_not_contain": ["Buộc cung cấp, cập nhật, truyền dẫn"]
+            },
+            "l": {
+              "must_contain": ["Buộc cung cấp, cập nhật, truyền dẫn"],
+              "must_not_contain": ["Buộc điều chỉnh lại chỉ số"]
+            },
+            "m": {
+              "must_contain": ["Buộc điều chỉnh lại chỉ số"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

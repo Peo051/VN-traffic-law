@@ -6,10 +6,10 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 
 | metric | old report | actual before | corrected after |
 |---|---:|---:|---:|
-| legal provisions | 4737 | 4737 | 4726 |
+| legal provisions | 4737 | 4737 | 4960 |
 | articles | 432 | 432 | 432 |
-| clauses | 1921 | 1921 | 1937 |
-| points | 2384 | 2384 | 2357 |
+| clauses | 1921 | 1921 | 1963 |
+| points | 2384 | 2384 | 2565 |
 | QCVN nodes | 97 | 97 | 97 |
 | appendix nodes | 1 | 1 | 1 |
 
@@ -37,7 +37,7 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 - Duplicate after correction: `[]`
 - Root cause: OCR omitted an opening amendment-payload quote, so its inner Clause 6 was promoted and later genuine outer clauses were rejected as out of order.
 - Parser fix: Combined amendment payload-introduction context, quote-closure lookahead, operation-heading detection, and expected sequence recovery.
-- Quoted structures ignored: `{'quoted_article_heading_ignored': 24, 'quoted_clause_heading_ignored': 161, 'quoted_point_heading_ignored': 280}`
+- Quoted structures ignored: `{'quoted_article_heading_ignored': 24, 'quoted_clause_heading_ignored': 160, 'quoted_point_heading_ignored': 282}`
 
 ## Per-document Final Table
 
@@ -48,12 +48,12 @@ Initial Git HEAD: `3f734233d74b02c9c3826805b2ea4023981df7e9`
 | TT_38_2024 | 7 | 12 | 32 | 11 | 0 | 55 | 0 | 0 | 0 | 0 | 0 |
 | TT_51_2024 | 1 | 2 | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | QCVN_41_2024_BGTVT | 403 | 0 | 0 | 0 | 0 | 0 | 97 | 0 | 0 | 0 | 0 |
-| ND_165_2024 | 144 | 70 | 269 | 408 | 0 | 747 | 0 | 1 | 158 | 1 | 0 |
-| ND_168_2024 | 111 | 55 | 308 | 708 | 0 | 1071 | 0 | 0 | 140 | 0 | 0 |
-| LAW_112_2025 | 52 | 58 | 266 | 289 | 0 | 613 | 0 | 0 | 81 | 0 | 0 |
-| LAW_118_2025 | 28 | 11 | 123 | 80 | 0 | 214 | 0 | 0 | 226 | 0 | 0 |
+| ND_165_2024 | 144 | 70 | 276 | 458 | 0 | 804 | 0 | 1 | 240 | 1 | 0 |
+| ND_168_2024 | 111 | 55 | 327 | 861 | 0 | 1243 | 0 | 0 | 326 | 0 | 0 |
+| LAW_112_2025 | 52 | 58 | 266 | 294 | 0 | 618 | 0 | 0 | 80 | 0 | 0 |
+| LAW_118_2025 | 28 | 11 | 123 | 80 | 0 | 214 | 0 | 0 | 234 | 0 | 0 |
 | ND_238_2026 | 14 | 21 | 47 | 8 | 0 | 76 | 0 | 0 | 128 | 0 | 0 |
-| ND_241_2026 | 77 | 28 | 62 | 27 | 0 | 117 | 0 | 0 | 285 | 0 | 0 |
+| ND_241_2026 | 77 | 28 | 62 | 27 | 0 | 117 | 0 | 0 | 286 | 0 | 0 |
 
 ## Status
 

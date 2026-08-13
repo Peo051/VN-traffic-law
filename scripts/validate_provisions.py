@@ -24,6 +24,12 @@ from src.extraction.amendment_structure import (  # noqa: E402
     audit_amendment_corpus,
     load_amendment_structure_gold,
 )
+from src.extraction.amendment_targets import (  # noqa: E402
+    audit_target_structure,
+    build_target_reference_inventory,
+    load_target_structure_gold,
+    summarize_target_references,
+)
 
 
 TEMPORAL_CHECKS = [
@@ -167,6 +173,25 @@ def validate_provisions() -> bool:
                 "informational outer-clause sequence jumps"
             )
 
+    target_structure_audit = audit_target_structure(
+        per_document,
+        load_target_structure_gold(ROOT_DIR),
+    )
+    target_references = build_target_reference_inventory(per_document, per_document)
+    target_reference_summary = summarize_target_references(target_references)
+    errors.extend(
+        f"amendment target structure: {message}"
+        for message in target_structure_audit["blocking_errors"]
+    )
+    for reference in target_references:
+        if reference.get("verification_status") == "ERROR":
+            errors.append(
+                "amendment target reference: "
+                f"{reference.get('source_provision_id')} -> "
+                f"{reference.get('canonical_target_id')} "
+                f"(expected_preexisting={reference.get('expected_preexisting')})"
+            )
+
     law118_article8 = [
         record
         for record in per_document.get("LAW_118_2025", [])
@@ -246,9 +271,19 @@ def validate_provisions() -> bool:
     )
     readiness = report.get("readiness", {})
     manifest_readiness = manifest.get("handshake", {})
-    expected_ready = review_errors == 0 and amendment_warnings == 0 and not errors
-    if readiness.get("READY_FOR_AMENDMENT_MAPPING") != (review_errors == 0 and amendment_warnings == 0):
+    qa_ready = (
+        review_errors == 0
+        and amendment_warnings == 0
+        and amendment_audit["structural_gold_failed"] == 0
+        and target_structure_audit["target_structural_gold_failed"] == 0
+        and target_reference_summary["existing_missing"] == 0
+        and target_reference_summary["new_unexpectedly_existing"] == 0
+    )
+    expected_ready = qa_ready and not errors
+    if readiness.get("READY_FOR_AMENDMENT_MAPPING") != qa_ready:
         errors.append("extraction report readiness does not follow the review policy")
+    if readiness.get("READY_TO_RESUME_AMENDMENT_MAPPING") != qa_ready:
+        errors.append("extraction report target-readiness handshake is inconsistent")
     if manifest_readiness != readiness:
         errors.append("manifest handshake differs from extraction report readiness")
     if warnings:
@@ -273,6 +308,14 @@ def validate_provisions() -> bool:
     print(f"Structural gold failed:           {amendment_audit['structural_gold_failed']}")
     print(f"Unexpected gold Points:           {amendment_audit['unexpected_gold_points']}")
     print(f"Missing gold Points:              {amendment_audit['missing_gold_points']}")
+    print(f"Target structural gold regions:   {target_structure_audit['target_structural_gold_regions']}")
+    print(f"Target structural gold passed:    {target_structure_audit['target_structural_gold_passed']}")
+    print(f"Target structural gold failed:    {target_structure_audit['target_structural_gold_failed']}")
+    print(f"Expected existing targets:        {target_reference_summary['expected_existing']}")
+    print(f"Existing target missing:          {target_reference_summary['existing_missing']}")
+    print(f"Expected-new targets:             {target_reference_summary['expected_new']}")
+    print(f"Incorrect preexistence:           {target_reference_summary['new_unexpectedly_existing']}")
+    print(f"Uncertain target references:      {target_reference_summary['uncertain']}")
     print(f"Artifact reconciliation:          {'PASS' if snapshot['consistent'] else 'FAIL'}")
     print(f"Readiness policy:                 {'PASS' if expected_ready else 'FAIL'}")
     print("-" * 56)

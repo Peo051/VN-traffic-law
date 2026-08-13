@@ -4,7 +4,7 @@
   "registry_schema_version": "1.1",
   "provision_schema_version": "0.2",
   "parser_versions": {
-    "legal_parser": "0.8",
+    "legal_parser": "0.9",
     "qcvn_parser": "0.2",
     "pdf_extractor": "0.2",
     "text_normalizer": "0.2"
@@ -16,16 +16,16 @@
     "pages_native_text": 461,
     "pages_layout_text": 103,
     "pages_ocr": 424,
-    "legal_provision_records": 4726,
+    "legal_provision_records": 4960,
     "articles": 432,
-    "clauses": 1937,
-    "points": 2357,
+    "clauses": 1963,
+    "points": 2565,
     "other_legal_nodes": 0,
     "qcvn_nodes": 97,
     "appendix_nodes": 1,
-    "total_structured_records": 4824,
-    "review_items_total": 1020,
-    "review_items_info": 1018,
+    "total_structured_records": 5058,
+    "review_items_total": 1296,
+    "review_items_info": 1294,
     "review_items_warning": 2,
     "review_items_error": 0
   },
@@ -92,37 +92,37 @@
     },
     "ND_165_2024": {
       "article": 70,
-      "clause": 269,
-      "point": 408,
+      "clause": 276,
+      "point": 458,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 747,
+      "total_legal_provisions": 804,
       "qcvn_nodes": 0,
       "appendix_nodes": 1,
-      "review_info": 158,
+      "review_info": 240,
       "review_warning": 1,
       "review_error": 0
     },
     "ND_168_2024": {
       "article": 55,
-      "clause": 308,
-      "point": 708,
+      "clause": 327,
+      "point": 861,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 1071,
+      "total_legal_provisions": 1243,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 140,
+      "review_info": 326,
       "review_warning": 0,
       "review_error": 0
     },
     "LAW_112_2025": {
       "article": 58,
       "clause": 266,
-      "point": 289,
+      "point": 294,
       "other_legal_nodes": 0,
-      "total_legal_provisions": 613,
+      "total_legal_provisions": 618,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 81,
+      "review_info": 80,
       "review_warning": 0,
       "review_error": 0
     },
@@ -134,7 +134,7 @@
       "total_legal_provisions": 214,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 226,
+      "review_info": 234,
       "review_warning": 0,
       "review_error": 0
     },
@@ -158,7 +158,7 @@
       "total_legal_provisions": 117,
       "qcvn_nodes": 0,
       "appendix_nodes": 0,
-      "review_info": 285,
+      "review_info": 286,
       "review_warning": 0,
       "review_error": 0
     }
@@ -171,6 +171,7 @@
     },
     "blocking_warning_count": 0,
     "blockers": [],
-    "READY_FOR_AMENDMENT_MAPPING": true
+    "READY_FOR_AMENDMENT_MAPPING": true,
+    "READY_TO_RESUME_AMENDMENT_MAPPING": true
   }
 }

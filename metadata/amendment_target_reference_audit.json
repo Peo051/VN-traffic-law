@@ -1,0 +1,3394 @@
+{
+  "schema_version": "0.1",
+  "purpose": "QA-only target-reference inventory derived from canonical amendment sources; not an amendment-event or temporal dataset.",
+  "source_target_pairs": [
+    {
+      "source_document_id": "ND_238_2026",
+      "target_document_id": "ND_168_2024"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "target_document_id": "ND_165_2024"
+    }
+  ],
+  "summary": {
+    "total_references": 197,
+    "expected_existing": 160,
+    "existing_found": 160,
+    "existing_missing": 0,
+    "expected_new": 30,
+    "new_correctly_absent": 30,
+    "new_unexpectedly_existing": 0,
+    "uncertain": 0,
+    "noncanonical": 7,
+    "errors": 0,
+    "reviews": 0
+  },
+  "by_source_document": {
+    "ND_238_2026": {
+      "total_references": 97,
+      "expected_existing": 83,
+      "existing_found": 83,
+      "existing_missing": 0,
+      "expected_new": 14,
+      "new_correctly_absent": 14,
+      "new_unexpectedly_existing": 0,
+      "uncertain": 0,
+      "noncanonical": 0,
+      "errors": 0,
+      "reviews": 0
+    },
+    "ND_241_2026": {
+      "total_references": 100,
+      "expected_existing": 77,
+      "existing_found": 77,
+      "existing_missing": 0,
+      "expected_new": 16,
+      "new_correctly_absent": 16,
+      "new_unexpectedly_existing": 0,
+      "uncertain": 0,
+      "noncanonical": 7,
+      "errors": 0,
+      "reviews": 0
+    }
+  },
+  "references": [
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_1_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "3",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_3",
+      "source_page": 1,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_1_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "3",
+        "clause": "3",
+        "point": "l"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_3_CL_3_PT_L",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_2_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "1a",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_1A",
+      "source_page": 2,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_2_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "3",
+        "point": "m"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_3_PT_M",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "13",
+        "clause": "8",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_13_CL_8_PT_B",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "14",
+        "clause": "3",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_14_CL_3_PT_B",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_5",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "2",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_17_CL_2_PT_A",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_6",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "18",
+        "clause": "4",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_18_CL_4_PT_A",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_1_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "5",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_5_PT_DD",
+      "source_page": 3,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_1_PT_B",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "5",
+        "point": "g"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_5_PT_G",
+      "source_page": 3,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_1_PT_C",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "5",
+        "point": "l"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_5_PT_L",
+      "source_page": 3,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_1_PT_C",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "5",
+        "point": "m"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_5_PT_M",
+      "source_page": 3,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_1_PT_D",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "5",
+        "point": "n"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_5_PT_N",
+      "source_page": 3,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "6",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_6_PT_DD",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_3",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "8a",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_8A",
+      "source_page": 4,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_7_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "10",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_10_PT_C",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "2",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_2_PT_B",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "3",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_3_PT_B",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "5",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_5_PT_C",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_4_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "8",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_8_PT_D",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_4_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "8",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_8_PT_DD",
+      "source_page": 4,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_8_CL_4_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "8",
+        "point": "e"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_8_PT_E",
+      "source_page": 5,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_1_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "7",
+        "point": "e"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_7_PT_E",
+      "source_page": 5,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_1_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "7",
+        "point": "k"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_7_PT_K",
+      "source_page": 5,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_1_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "7",
+        "point": "l"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_7_PT_L",
+      "source_page": 5,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "8",
+        "point": "d"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_8_PT_D",
+      "source_page": 5,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "13",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_13_PT_C",
+      "source_page": 6,
+      "reference_verification": "signed_pdf_page_6",
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_9_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "13",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_13_PT_D",
+      "source_page": 6,
+      "reference_verification": "signed_pdf_page_6",
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_10_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "3a",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_29_CL_3A",
+      "source_page": 6,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_10_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "4",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_29_CL_4",
+      "source_page": 6,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_11_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "9a",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_9A",
+      "source_page": 6,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_11_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "11",
+        "point": "e"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_11_PT_E",
+      "source_page": 7,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_11_CL_3",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "13",
+        "point": "e"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_13_PT_E",
+      "source_page": 7,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_11_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "19",
+        "point": "l"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_19_PT_L",
+      "source_page": 7,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_11_CL_5",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "21",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_21_PT_C",
+      "source_page": 7,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_12_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "41",
+        "clause": "2",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_41_CL_2_PT_D",
+      "source_page": 7,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_12_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "41",
+        "clause": "4",
+        "point": "k1"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_41_CL_4_PT_K1",
+      "source_page": 7,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_12_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "41",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_41_CL_5",
+      "source_page": 7,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_13",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "42",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_42",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_14",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "43",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_43",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_15",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "44",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_44",
+      "source_page": 11,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_16",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "46",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_46_CL_2",
+      "source_page": 11,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_17_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "50",
+        "clause": "1",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_50_CL_1_PT_DD",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_17_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "50",
+        "clause": "3",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_50_CL_3_PT_A",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_18",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "53",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_53_CL_3",
+      "source_page": 12,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_18",
+      "operation_family": "add",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "53",
+        "clause": "4",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_168_2024_ART_53_CL_4",
+      "source_page": 12,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "3",
+        "point": "h"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_3_PT_H",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "2",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_2_PT_A",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_5",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "7",
+        "clause": "1",
+        "point": "e"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_7_CL_1_PT_E",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "6",
+        "point": "h"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_8_CL_6_PT_H",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_5",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "7",
+        "clause": "6",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_7_CL_6_PT_B",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "6",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_8_CL_6_PT_D",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "7",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_7_PT_C",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "6",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_8_CL_6_PT_B",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_5",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "14",
+        "clause": "6",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_14_CL_6_PT_A",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_6",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "6",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_20_CL_6_PT_D",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_6",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "5",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_5_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_7",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "11",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_11",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_8",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "47",
+        "clause": "3",
+        "point": "h"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_47_CL_3_PT_H",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_9",
+      "operation_family": "modify",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "53",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_53_CL_1",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_10",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "5",
+        "point": "p"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_6_CL_5_PT_P",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "3",
+        "clause": "3",
+        "point": "r"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_3_CL_3_PT_R",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "13",
+        "clause": "3",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_13_CL_3_PT_D",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "13",
+        "clause": "4",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_13_CL_4_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "18",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_18_CL_3",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "2",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_2_PT_D",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "5",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_5_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "5",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_5_PT_D",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "6",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_6_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "6",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_6_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "7",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_7_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "7",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_7_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "8",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_8_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "8",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_21_CL_8_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "1",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_1_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_3",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_26_CL_5",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "1",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_1_PT_B",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "11",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_11_PT_DD",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "14",
+        "point": "h"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_14_PT_H",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "18",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_18_PT_C",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "18",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_18_PT_DD",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "19",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_19_PT_DD",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "20",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_20",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "40",
+        "clause": "4",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_40_CL_4_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_11",
+      "operation_family": "replace",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "48",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_48_CL_3",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_12",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "18",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_18_PT_DD",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_13",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "47",
+        "clause": "5",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_47_CL_5_PT_C",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_14",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "48",
+        "clause": "1",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_48_CL_1_PT_A",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_15",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "53",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_53_CL_2",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_16",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "55",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_55",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_17",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "17",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_17_PT_D",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_17",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "17",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_17_PT_DD",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_17",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "17",
+        "point": "e"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_17_PT_E",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_238_2026",
+      "source_provision_id": "ND_238_2026_ART_19_CL_17",
+      "operation_family": "repeal",
+      "target_document_id": "ND_168_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "17",
+        "point": "g"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_168_2024_ART_32_CL_17_PT_G",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "4",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_4",
+      "source_page": 2,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "5",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_5",
+      "source_page": 5,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "7",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_7",
+      "source_page": 6,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_4_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_8_CL_2",
+      "source_page": 7,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_4_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_8_CL_5",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_4_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "9",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_8_CL_9",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_4_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "8",
+        "clause": "10",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_8_CL_10",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_5_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "10",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_10_CL_2",
+      "source_page": 8,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_5_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "10",
+        "clause": "7",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_10_CL_7",
+      "source_page": 9,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_6_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "11",
+        "clause": "2",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_11_CL_2_PT_A",
+      "source_page": 9,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_6_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "11",
+        "clause": "7",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_11_CL_7",
+      "source_page": 9,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_7_CL_1_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "1",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_17_CL_1_PT_A",
+      "source_page": 10,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_7_CL_1_PT_B",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "1",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_17_CL_1_PT_C",
+      "source_page": 10,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_7_CL_1_PT_C",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "1",
+        "point": "e"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_17_CL_1_PT_E",
+      "source_page": 10,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_7_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_17_CL_2",
+      "source_page": 10,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_8_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "18",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_18_CL_2",
+      "source_page": 11,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_8_CL_2_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "18",
+        "clause": "3",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_18_CL_3_PT_C",
+      "source_page": 11,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_8_CL_2_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "18",
+        "clause": "3",
+        "point": "d"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_18_CL_3_PT_D",
+      "source_page": 12,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_9_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_20_CL_2",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_9_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "7",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_20_CL_7",
+      "source_page": 12,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_1",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_2",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "1a",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_1A",
+      "source_page": 13,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_2",
+      "source_page": 13,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_3",
+      "source_page": 14,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_5",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_5",
+      "source_page": 14,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_6_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "6",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_6_PT_C",
+      "source_page": 14,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_6_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "6",
+        "point": "d"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_6_PT_D",
+      "source_page": 15,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_7",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "7",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_7_PT_C",
+      "source_page": 15,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_8",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "10",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_10",
+      "source_page": 15,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_10_CL_8",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "21",
+        "clause": "11",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_21_CL_11",
+      "source_page": 15,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_11_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "24",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_24_CL_2",
+      "source_page": 15,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_11_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "24",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_24_CL_3",
+      "source_page": 16,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_12_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "2",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_26_CL_2_PT_B",
+      "source_page": 16,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_12_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_26_CL_3",
+      "source_page": 17,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_12_CL_3_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "4",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_26_CL_4_PT_C",
+      "source_page": 17,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_12_CL_3_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "4",
+        "point": "d"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_26_CL_4_PT_D",
+      "source_page": 17,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_13_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "27",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_27_CL_1",
+      "source_page": 17,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_13_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "27",
+        "clause": "5",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_27_CL_5_PT_B",
+      "source_page": 18,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_13_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "27",
+        "clause": "5",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_27_CL_5_PT_C",
+      "source_page": 18,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_13_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "27",
+        "clause": "6",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_27_CL_6",
+      "source_page": 18,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_13_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "27",
+        "clause": "7",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_27_CL_7",
+      "source_page": 18,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_14_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "28",
+        "clause": "4",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_28_CL_4",
+      "source_page": 19,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_14_CL_2_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "28",
+        "clause": "5",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_28_CL_5_PT_D",
+      "source_page": 19,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_14_CL_2_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "28",
+        "clause": "5",
+        "point": "đ"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_28_CL_5_PT_DD",
+      "source_page": 19,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_15_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_29_CL_1",
+      "source_page": 19,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_15_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "5",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_29_CL_5_PT_A",
+      "source_page": 20,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_15_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "6",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_29_CL_6",
+      "source_page": 20,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_15_CL_4",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "8",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_29_CL_8",
+      "source_page": 21,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_15_CL_5",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "29",
+        "clause": "9",
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_29_CL_9",
+      "source_page": 21,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_16",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "30",
+        "clause": "3",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_30_CL_3_PT_C",
+      "source_page": 21,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "3",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_3_PT_B",
+      "source_page": 21,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "3",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_3_PT_C",
+      "source_page": 21,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_2_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "4",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_4_PT_B",
+      "source_page": 21,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_2_PT_B",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "4",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_4_PT_DD",
+      "source_page": 22,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_3_PT_A",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "5",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_5_PT_C",
+      "source_page": 22,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_17_CL_3_PT_B",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "31",
+        "clause": "5",
+        "point": "d"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_31_CL_5_PT_D",
+      "source_page": 22,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_18_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "1",
+        "point": "b"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_32_CL_1_PT_B",
+      "source_page": 22,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_18_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "32",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_32_CL_3",
+      "source_page": 22,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_19",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "46",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_46",
+      "source_page": 23,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_20",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "47",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_47",
+      "source_page": 24,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_21",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "52a",
+        "clause": null,
+        "point": null
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_52A",
+      "source_page": 25,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_22",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "56",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_56_CL_3",
+      "source_page": 26,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_23_CL_1",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "58",
+        "clause": "4",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_58_CL_4",
+      "source_page": 27,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_23_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "58",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_58_CL_5",
+      "source_page": 27,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "1",
+        "point": "đ"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_1_PT_DD",
+      "source_page": 27,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "1",
+        "point": "e"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_1_PT_E",
+      "source_page": 27,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "1",
+        "point": "g"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_1_PT_G",
+      "source_page": 27,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_1",
+      "operation_family": "add",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "1",
+        "point": "h"
+      },
+      "expected_preexisting": false,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_1_PT_H",
+      "source_page": 27,
+      "canonical_exists": false,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_2",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_2",
+      "source_page": 27,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_24_CL_3",
+      "operation_family": "modify",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "64",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_64_CL_3",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_6_CL_1",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "6",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_6_CL_3",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "9",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_9_CL_1",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "1",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_20_CL_1_PT_A",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_20_CL_3",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "26",
+        "clause": "2",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_26_CL_2_PT_A",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "28",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_28_CL_3",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "58",
+        "clause": "6",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_58_CL_6",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_1",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_2",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "3",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_3",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "4",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_4",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_5",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "61",
+        "clause": "1",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_61_CL_1_PT_C",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "62",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_62_CL_2",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "69",
+        "clause": "5",
+        "point": "a"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_69_CL_5_PT_A",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "69",
+        "clause": "5",
+        "point": "c"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_69_CL_5_PT_C",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_1",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "69",
+        "clause": "5",
+        "point": "đ"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_69_CL_5_PT_DD",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_2",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "1",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_1",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_2",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "2",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_2",
+      "source_page": 28,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_3",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "20",
+        "clause": "6",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_20_CL_6",
+      "source_page": 29,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_3",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "60",
+        "clause": "5",
+        "point": null
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_60_CL_5",
+      "source_page": 29,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_A",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số\n165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định\nnày; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số\n165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_B",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "b) Thay thế Phụ lục II kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ\nlục II kèm theo Nghị định này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_C",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05\nPhụ lục II kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu\nsố 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục IH ban theo Nghị định này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_D",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "d) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định\nsố 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị\nđịnh này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_DD",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "đ) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định\nsố 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị\nđịnh này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_E",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI\nkèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03\nvà Mẫu số 04 Phụ lục VI kèm theo Nghị định này;"
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_G",
+      "operation_family": "replace",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "noncanonical",
+      "target_scope": {
+        "description": "g) Thay thế Phụ lục X kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ\nlục VII kèm theo Nghị định này."
+      },
+      "expected_preexisting": "uncertain",
+      "canonical_target_id": null,
+      "source_page": 29,
+      "canonical_exists": null,
+      "verification_status": "NONCANONICAL"
+    },
+    {
+      "source_document_id": "ND_241_2026",
+      "source_provision_id": "ND_241_2026_ART_25_CL_5",
+      "operation_family": "repeal",
+      "target_document_id": "ND_165_2024",
+      "target_surface": "canonical",
+      "target_scope": {
+        "article": "17",
+        "clause": "1",
+        "point": "d"
+      },
+      "expected_preexisting": true,
+      "canonical_target_id": "ND_165_2024_ART_17_CL_1_PT_D",
+      "source_page": 29,
+      "canonical_exists": true,
+      "verification_status": "PASS"
+    }
+  ]
+}

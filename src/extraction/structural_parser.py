@@ -24,29 +24,62 @@ RE_ARTICLE_OCR_A4 = re.compile(
     r"A(?P<tail>\d+)\s*[\.:]\s*(?P<title>.*)$"
 )
 
-RE_CLAUSE = re.compile(r"^(\d+)\.\s*(.*)$")
+RE_CLAUSE = re.compile(r"^(\d+)\.(?!\d)\s*(.*)$")
 RE_CLAUSE_OCR_GLYPH = re.compile(r"^(?P<glyph>§)\.\s*(?P<body>.*)$")
 RE_CLAUSE_OCR_PREFIX = re.compile(
     r"^[„\.,;:_*#]+\s*(?P<number>\d+)\.\s*(?P<body>.*)$"
 )
 RE_CLAUSE_OCR_COMMA = re.compile(r"^(?P<number>\d+),\s*(?P<body>.*)$")
-RE_POINT = re.compile(r"^([a-zđĐ])[\)\.]\s*(.*)$", re.IGNORECASE)
-RE_POINT_OCR_GLYPH = re.compile(
-    r"^[„\.,;:_*#\-—_]*\s*(?P<glyph>[©ø4])\)\s*(?P<body>.*)$",
+RE_POINT = re.compile(
+    r"^[„\.,;:_*#\-—_]*\s*([a-zđĐ])[\)\.]\s*(.*)$",
     re.IGNORECASE,
+)
+RE_POINT_OCR_GLYPH = re.compile(
+    r"^[„\.,;:_*#\-—_]*\s*(?P<glyph>[©ø4ï¡IÏDJ198Ð€`])"
+    r"(?:\)|(?=\s+(?:Buộc|Thực hiện|Điểm|Khoản|Điều|Các\b)))\s*(?P<body>.*)$",
+)
+RE_POINT_OCR_TOKEN = re.compile(
+    r"^[„\.,;:_*#\-—_]*\s*(?P<glyph>đd|bà|độ)\)\.?\s*(?P<body>.*)$",
+    re.IGNORECASE,
+)
+RE_CLAUSE_OCR_TOKEN = re.compile(
+    r"^(?P<glyph>VÃ)\s+(?P<body>.*)$",
+)
+RE_CLAUSE_OCR_COLON = re.compile(
+    r"^(?P<glyph>5):\s*(?P<body>.*)$",
 )
 
 OCR_CLAUSE_NUMBER_GLYPHS = {
     "§": 8,
+    "VÃ": 2,
+    "5:": 3,
 }
 
 OCR_POINT_GLYPHS = {
     "©": "c",
-    "4": "d",
+    "4": ("a", "d"),
     "ø": "g",
+    "ï": "i",
+    "¡": "i",
+    "I": ("i", "l"),
+    "Ï": "l",
+    "D": "l",
+    "J": "l",
+    "1": ("i", "l"),
+    "8": "a",
+    "9": "o",
+    "Ð": ("l", "t"),
+    "€": "c",
+    "`": "d",
+    "đd": ("d", "đ"),
+    "bà": "d",
+    "độ": "đ",
 }
 
-POINT_SEQUENCE = ("a", "b", "c", "d", "đ", "e", "g", "h", "i", "k", "l", "m", "n")
+POINT_SEQUENCE = (
+    "a", "b", "c", "d", "đ", "e", "g", "h", "i", "k", "l", "m",
+    "n", "o", "p", "q", "r", "s", "t", "u", "v", "x", "y",
+)
 
 # Body citation filter
 RE_BODY_CITATION = re.compile(r"^(của|tại|theo|về|được|nêu)\s+(Luật|Nghị định|Thông tư|Quy định|Khoản|Điều)\b", re.IGNORECASE)
@@ -177,6 +210,8 @@ class StructuralParser:
     def match_ocr_clause(
         line: str,
         expected_number: int,
+        *,
+        allow_substantive: bool = False,
     ) -> Optional[Tuple[int, str]]:
         """Recover a clause heading only when its OCR glyph fits the sequence.
 
@@ -191,6 +226,20 @@ class StructuralParser:
             if recovered_number == expected_number:
                 return recovered_number, match.group("body").strip()
 
+        token = RE_CLAUSE_OCR_TOKEN.match(line.strip())
+        if token:
+            recovered_number = OCR_CLAUSE_NUMBER_GLYPHS.get(token.group("glyph"))
+            if recovered_number == expected_number:
+                return recovered_number, token.group("body").strip()
+
+        colon = RE_CLAUSE_OCR_COLON.match(line.strip())
+        if colon:
+            recovered_number = OCR_CLAUSE_NUMBER_GLYPHS.get(
+                f"{colon.group('glyph')}:"
+            )
+            if recovered_number == expected_number:
+                return recovered_number, colon.group("body").strip()
+
         prefixed = RE_CLAUSE_OCR_PREFIX.match(line.strip())
         comma = RE_CLAUSE_OCR_COMMA.match(line.strip())
         candidate = prefixed or comma
@@ -200,7 +249,10 @@ class StructuralParser:
         body = candidate.group("body").strip()
         if (
             recovered_number == expected_number
-            and StructuralParser.looks_like_amendment_heading(body)
+            and (
+                StructuralParser.looks_like_amendment_heading(body)
+                or allow_substantive
+            )
         ):
             return recovered_number, body
         return None
@@ -224,6 +276,8 @@ class StructuralParser:
         m = RE_POINT.match(line.strip())
         if m:
             pt_ltr = m.group(1).lower()
+            if pt_ltr not in POINT_SEQUENCE:
+                return None
             return pt_ltr, m.group(2).strip()
         return None
 
@@ -235,13 +289,17 @@ class StructuralParser:
         """Recover a point label only when its glyph matches the next sequence slot."""
         if expected_point is None:
             return None
-        match = RE_POINT_OCR_GLYPH.match(line.strip())
+        match = RE_POINT_OCR_TOKEN.match(line.strip())
+        if not match:
+            match = RE_POINT_OCR_GLYPH.match(line.strip())
         if not match:
             return None
-        recovered = OCR_POINT_GLYPHS.get(match.group("glyph").lower())
-        if recovered != expected_point:
+        candidates = OCR_POINT_GLYPHS.get(match.group("glyph"))
+        if isinstance(candidates, str):
+            candidates = (candidates,)
+        if not candidates or expected_point not in candidates:
             return None
-        return recovered, match.group("body").strip()
+        return expected_point, match.group("body").strip()
 
     @staticmethod
     def next_point(point: Optional[str]) -> Optional[str]:

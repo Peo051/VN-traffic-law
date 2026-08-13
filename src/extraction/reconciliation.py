@@ -96,7 +96,13 @@ def summarize_reviews(items: Iterable[Mapping[str, Any]]) -> Dict[str, Any]:
     }
 
 
-def evaluate_readiness(review_summary: Mapping[str, Any]) -> Dict[str, Any]:
+def evaluate_readiness(
+    review_summary: Mapping[str, Any],
+    *,
+    source_structure: Optional[Mapping[str, Any]] = None,
+    target_structure: Optional[Mapping[str, Any]] = None,
+    target_references: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
     blockers: List[str] = []
     if review_summary.get("review_items_error", 0):
         blockers.append("review queue contains ERROR items")
@@ -110,6 +116,24 @@ def evaluate_readiness(review_summary: Mapping[str, Any]) -> Dict[str, Any]:
             f"amendment documents contain {amendment_warnings} unresolved WARNING items"
         )
 
+    if source_structure and source_structure.get("structural_gold_failed", 0):
+        blockers.append(
+            "amendment source structural gold contains failed regions"
+        )
+    if target_structure and target_structure.get("target_structural_gold_failed", 0):
+        blockers.append(
+            "amendment target structural gold contains failed regions"
+        )
+    if target_references:
+        if target_references.get("existing_missing", 0):
+            blockers.append(
+                "expected pre-existing amendment targets are missing"
+            )
+        if target_references.get("new_unexpectedly_existing", 0):
+            blockers.append(
+                "expected-new amendment targets already exist before amendment"
+            )
+
     return {
         "policy": {
             "error": "blocking",
@@ -119,6 +143,7 @@ def evaluate_readiness(review_summary: Mapping[str, Any]) -> Dict[str, Any]:
         "blocking_warning_count": amendment_warnings,
         "blockers": blockers,
         "READY_FOR_AMENDMENT_MAPPING": not blockers,
+        "READY_TO_RESUME_AMENDMENT_MAPPING": not blockers,
     }
 
 
@@ -330,10 +355,39 @@ def generate_extraction_metadata(
             os.path.join(root_dir, "normalized", "appendices", "ND_165_2024.jsonl")
         )
     }
-    reviews = summarize_reviews(read_json(
+    review_items = read_json(
         os.path.join(root_dir, "metadata", "provision_review_required.json"), []
-    ))
-    readiness = evaluate_readiness(reviews)
+    )
+    reviews = summarize_reviews(review_items)
+    from src.extraction.amendment_structure import (
+        audit_amendment_corpus,
+        load_amendment_structure_gold,
+    )
+    from src.extraction.amendment_targets import (
+        audit_target_structure,
+        build_target_reference_inventory,
+        load_target_structure_gold,
+        summarize_target_references,
+    )
+
+    source_structure = audit_amendment_corpus(
+        per_document_records,
+        review_items,
+        load_amendment_structure_gold(root_dir),
+    )
+    target_structure = audit_target_structure(
+        per_document_records,
+        load_target_structure_gold(root_dir),
+    )
+    target_references = summarize_target_references(
+        build_target_reference_inventory(per_document_records, per_document_records)
+    )
+    readiness = evaluate_readiness(
+        reviews,
+        source_structure=source_structure,
+        target_structure=target_structure,
+        target_references=target_references,
+    )
     pages = _load_page_stats(root_dir, document_ids)
 
     qcvn_total = sum(len(records) for records in qcvn_records.values())
