@@ -1,0 +1,35 @@
+{
+  "ontology_version": "0.1",
+  "vehicle_types": [
+    {
+      "vehicle_id": "vehicle",
+      "name_vi": "Phương tiện",
+      "parent": null,
+      "abstract": true
+    },
+    {
+      "vehicle_id": "motor_vehicle",
+      "name_vi": "Xe cơ giới",
+      "parent": "vehicle",
+      "abstract": true
+    },
+    {
+      "vehicle_id": "car",
+      "name_vi": "Xe ô tô",
+      "parent": "motor_vehicle",
+      "abstract": false
+    },
+    {
+      "vehicle_id": "motorcycle",
+      "name_vi": "Xe mô tô",
+      "parent": "motor_vehicle",
+      "abstract": false
+    },
+    {
+      "vehicle_id": "moped",
+      "name_vi": "Xe gắn máy",
+      "parent": "motor_vehicle",
+      "abstract": false
+    }
+  ]
+}

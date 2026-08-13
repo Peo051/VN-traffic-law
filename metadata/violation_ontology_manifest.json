@@ -1,0 +1,60 @@
+{
+  "ontology_version": "0.1",
+  "source_commit": "a48366be31c6492de30869a0a22a87297f49cf35",
+  "reference_date": "2026-08-15",
+  "reference_date_basis": "maximum_local_amendment_effective_date",
+  "build_method": "source_grounded_manual_deterministic_v0.1",
+  "generated_at": "2026-08-13T17:25:30.086302+00:00",
+  "concept_count": 44,
+  "family_count": 15,
+  "fact_count": 103,
+  "actor_count": 5,
+  "vehicle_count": 5,
+  "grounding_count": 66,
+  "review": {
+    "total": 0,
+    "info": 0,
+    "warning": 0,
+    "error": 0
+  },
+  "determinism": {
+    "stable_violation_ids": true,
+    "stable_concepts": true,
+    "stable_grounding": true,
+    "stable_fact_definitions": true,
+    "stable_counts": true
+  },
+  "artifacts": {
+    "violation_concepts.jsonl": {
+      "sha256": "351e5ec4b98653f1c0d66656ac0e4bba2448ef803d2c8d36db7982c051e7c972"
+    },
+    "violation_families.json": {
+      "sha256": "e5a551ef748b23620022230b01f012247c3e8f957a8538f2727f8feb77f89dec"
+    },
+    "fact_types.json": {
+      "sha256": "f62b60420b592850cfdee618e551af14fac44e6a309631d8ac00c39b03d7c0f0"
+    },
+    "actor_types.json": {
+      "sha256": "855c9239a885cf3b2fda07e9c9417caac0c51ffa4793c5a3ee6bc688b98360d9"
+    },
+    "vehicle_types.json": {
+      "sha256": "ab0328ca2dc6855c30092724fc310cd7d660d754f299a7578db9f51e5a0c4b2d"
+    },
+    "context_types.json": {
+      "sha256": "2e4c97bf2e5235a92fe2277fbf13d050aa934a976dc983fd344370103007e596"
+    },
+    "violation_ontology_coverage.json": {
+      "sha256": "158396b32fd8771ff9aaa5b57a689d32741999af368abcf4ebf90242ff8795a3"
+    },
+    "violation_ontology_review_required.json": {
+      "sha256": "6f71e71f3f336f244017ebf645162d633ac9240cd7e627b7b32873c933c69d2c"
+    },
+    "violation_ontology_report.json": {
+      "sha256": "5e6dc4160b14134bc10e5d22cb21bfa2e5bc2508cd5bd71f78919e41f11ce6c9"
+    },
+    "violation_ontology_report.md": {
+      "sha256": "148d4c57fb79f20f089a3aced68c57205ab6758f6f24b4434e4e5c23b6e1b750"
+    }
+  },
+  "status": "PASS"
+}

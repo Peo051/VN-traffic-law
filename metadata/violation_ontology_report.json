@@ -1,0 +1,86 @@
+{
+  "ontology_version": "0.1",
+  "status": "PASS",
+  "candidate_behaviors_reviewed": 48,
+  "canonical_concepts": 44,
+  "excluded_candidates": 4,
+  "excluded_candidate_records": [
+    {
+      "candidate_id": "VIO_GENERIC_TRAFFIC_VIOLATION",
+      "reason": "concept_too_broad",
+      "resolution": "rejected"
+    },
+    {
+      "candidate_id": "VIO_SPEED_PENALTY_TIER",
+      "reason": "penalty_tier_not_semantic",
+      "resolution": "rejected"
+    },
+    {
+      "candidate_id": "VIO_GENERIC_NO_DOCUMENT",
+      "reason": "ambiguous_behavior_boundary",
+      "resolution": "split_into_driver_and_vehicle_document_concepts"
+    },
+    {
+      "candidate_id": "VIO_RED_LIGHT_WITHOUT_APPLICABILITY",
+      "reason": "missing_context",
+      "resolution": "merged_into_signal_noncompliance_with_required_context"
+    }
+  ],
+  "families": 15,
+  "family_counts": {
+    "alcohol_and_substances": 2,
+    "driver_distraction": 1,
+    "driver_documents": 3,
+    "intersection_and_right_of_way": 4,
+    "lane_and_direction": 4,
+    "overtaking": 2,
+    "pedestrian_and_crossing": 2,
+    "road_sign_compliance": 2,
+    "safety_equipment": 6,
+    "special_maneuvers": 8,
+    "speed": 3,
+    "stopping_and_parking": 2,
+    "traffic_signal": 2,
+    "vehicle_condition": 2,
+    "vehicle_documents": 1
+  },
+  "fact_types": 103,
+  "actor_types": 5,
+  "vehicle_types": 5,
+  "grounding_rows": 66,
+  "normative_grounding": {
+    "rows": 66,
+    "penalty_supporting_rows": 0,
+    "concepts_with_normative": 44,
+    "concepts_without_normative": 0
+  },
+  "temporal_grounding": {
+    "reference_date": "2026-08-15",
+    "concepts_referencing_amended_provisions": 1,
+    "version_specific_concepts": 0,
+    "availability_status": "PASS"
+  },
+  "semantic_distinguishability": {
+    "duplicate_signatures": 0,
+    "confusion_relations": 14,
+    "merged_candidates": 2,
+    "overly_broad_candidates_rejected": 1
+  },
+  "review": {
+    "total": 0,
+    "info": 0,
+    "warning": 0,
+    "error": 0
+  },
+  "coverage_gaps": {
+    "penalty_source_supporting_grounding_omitted": true,
+    "reason": "Phase 5 uses normative behavior grounding; penalty mapping is deferred to Phase 6."
+  },
+  "determinism": {
+    "stable_violation_ids": true,
+    "stable_concepts": true,
+    "stable_grounding": true,
+    "stable_fact_definitions": true,
+    "stable_counts": true
+  }
+}

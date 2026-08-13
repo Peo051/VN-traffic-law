@@ -1,0 +1,80 @@
+{
+  "ontology_version": "0.1",
+  "families": [
+    {
+      "family_id": "alcohol_and_substances",
+      "name_vi": "Nồng độ cồn và chất bị cấm",
+      "description_vi": "Hành vi điều khiển phương tiện có nồng độ cồn hoặc chất bị cấm trong cơ thể."
+    },
+    {
+      "family_id": "driver_distraction",
+      "name_vi": "Mất tập trung khi lái xe",
+      "description_vi": "Hành vi sử dụng thiết bị làm phân tán sự chú ý khi phương tiện đang di chuyển."
+    },
+    {
+      "family_id": "driver_documents",
+      "name_vi": "Giấy tờ người lái",
+      "description_vi": "Điều kiện về sự tồn tại, hiệu lực và hạng phù hợp của giấy phép lái xe."
+    },
+    {
+      "family_id": "intersection_and_right_of_way",
+      "name_vi": "Giao nhau và quyền ưu tiên",
+      "description_vi": "Nghĩa vụ nhường đường tại nơi giao nhau, đường sắt, khi tránh nhau và đối với xe ưu tiên."
+    },
+    {
+      "family_id": "lane_and_direction",
+      "name_vi": "Làn đường và hướng đi",
+      "description_vi": "Hành vi sử dụng làn, phần đường, hướng đi và làn dừng khẩn cấp."
+    },
+    {
+      "family_id": "overtaking",
+      "name_vi": "Vượt xe",
+      "description_vi": "Điều kiện vượt xe và nghĩa vụ của xe được xin vượt."
+    },
+    {
+      "family_id": "pedestrian_and_crossing",
+      "name_vi": "Người đi bộ và qua đường",
+      "description_vi": "Nghĩa vụ của người đi bộ và người điều khiển phương tiện tại nơi qua đường."
+    },
+    {
+      "family_id": "road_sign_compliance",
+      "name_vi": "Biển báo và vạch kẻ đường",
+      "description_vi": "Nghĩa vụ chấp hành biển báo, vạch kẻ đường và chỉ dẫn trên mặt đường."
+    },
+    {
+      "family_id": "safety_equipment",
+      "name_vi": "Thiết bị an toàn",
+      "description_vi": "Sử dụng đèn, còi, dây đai, thiết bị trẻ em và mũ bảo hiểm."
+    },
+    {
+      "family_id": "special_maneuvers",
+      "name_vi": "Thao tác và tình huống đặc biệt",
+      "description_vi": "Chuyển hướng, quay đầu, lùi xe, mở cửa và hành vi đặc thù của xe mô tô."
+    },
+    {
+      "family_id": "speed",
+      "name_vi": "Tốc độ và khoảng cách",
+      "description_vi": "Tốc độ giới hạn, khoảng cách an toàn và giảm tốc trước nguy cơ."
+    },
+    {
+      "family_id": "stopping_and_parking",
+      "name_vi": "Dừng và đỗ xe",
+      "description_vi": "Phân biệt hành vi dừng xe và đỗ xe tại vị trí bị hạn chế."
+    },
+    {
+      "family_id": "traffic_signal",
+      "name_vi": "Tín hiệu giao thông",
+      "description_vi": "Tín hiệu đèn và hiệu lệnh của người điều khiển giao thông."
+    },
+    {
+      "family_id": "vehicle_condition",
+      "name_vi": "Điều kiện phương tiện",
+      "description_vi": "An toàn kỹ thuật và tình trạng biển số của phương tiện."
+    },
+    {
+      "family_id": "vehicle_documents",
+      "name_vi": "Giấy tờ phương tiện",
+      "description_vi": "Nghĩa vụ mang theo giấy tờ đăng ký, kiểm định và bảo hiểm bắt buộc."
+    }
+  ]
+}

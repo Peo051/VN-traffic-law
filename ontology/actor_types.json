@@ -1,0 +1,35 @@
+{
+  "ontology_version": "0.1",
+  "actor_types": [
+    {
+      "actor_id": "road_user",
+      "name_vi": "Người tham gia giao thông",
+      "parent": null,
+      "abstract": true
+    },
+    {
+      "actor_id": "driver",
+      "name_vi": "Người lái xe",
+      "parent": "road_user",
+      "abstract": false
+    },
+    {
+      "actor_id": "motorcycle_rider",
+      "name_vi": "Người điều khiển xe mô tô, xe gắn máy",
+      "parent": "driver",
+      "abstract": false
+    },
+    {
+      "actor_id": "passenger",
+      "name_vi": "Người được chở",
+      "parent": "road_user",
+      "abstract": false
+    },
+    {
+      "actor_id": "pedestrian",
+      "name_vi": "Người đi bộ",
+      "parent": "road_user",
+      "abstract": false
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vietnam Traffic Violation Concept v0.1",
+  "type": "object",
+  "required": [
+    "violation_id",
+    "canonical_name_vi",
+    "short_name_vi",
+    "aliases_vi",
+    "family",
+    "description_vi",
+    "actor",
+    "vehicle_scope",
+    "fact_requirements",
+    "derived_facts",
+    "legal_grounding",
+    "normative_grounding_status",
+    "distinguishing_conditions",
+    "positive_signature",
+    "negative_signature",
+    "exclusions",
+    "missing_fact_policy",
+    "abstention_contract",
+    "relations",
+    "status",
+    "review_status",
+    "provenance"
+  ],
+  "properties": {
+    "violation_id": { "type": "string", "pattern": "^VIO_[A-Z0-9_]+$" },
+    "canonical_name_vi": { "type": "string", "minLength": 1 },
+    "short_name_vi": { "type": "string", "minLength": 1 },
+    "aliases_vi": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "family": {
+      "enum": [
+        "alcohol_and_substances",
+        "driver_distraction",
+        "driver_documents",
+        "intersection_and_right_of_way",
+        "lane_and_direction",
+        "overtaking",
+        "pedestrian_and_crossing",
+        "road_sign_compliance",
+        "safety_equipment",
+        "special_maneuvers",
+        "speed",
+        "stopping_and_parking",
+        "traffic_signal",
+        "vehicle_condition",
+        "vehicle_documents"
+      ]
+    },
+    "description_vi": { "type": "string", "minLength": 1 },
+    "actor": {
+      "type": "object",
+      "required": ["allowed"],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["driver", "motorcycle_rider", "passenger", "pedestrian"] }
+        }
+      },
+      "additionalProperties": false
+    },
+    "vehicle_scope": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["car", "motorcycle", "moped"] }
+    },
+    "fact_requirements": {
+      "type": "object",
+      "required": ["required", "optional", "conditional"],
+      "properties": {
+        "required": { "$ref": "#/$defs/fact_ids" },
+        "optional": { "$ref": "#/$defs/fact_ids" },
+        "conditional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["when", "require"],
+            "properties": {
+              "when": {
+                "type": "object",
+                "required": ["fact", "operator", "value"],
+                "properties": {
+                  "fact": { "type": "string" },
+                  "operator": { "enum": ["equals", "not_equals", "in"] },
+                  "value": {}
+                },
+                "additionalProperties": false
+              },
+              "require": { "$ref": "#/$defs/fact_ids" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "derived_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact", "operator", "operands"],
+        "properties": {
+          "fact": { "type": "string" },
+          "operator": { "enum": ["derive_subtract"] },
+          "operands": { "$ref": "#/$defs/fact_ids" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "legal_grounding": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "document_id",
+          "provision_id",
+          "relationship",
+          "source_role",
+          "effective_from",
+          "notes",
+          "provenance"
+        ],
+        "properties": {
+          "document_id": { "type": "string" },
+          "provision_id": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+          "relationship": {
+            "enum": [
+              "defines_behavior",
+              "prohibits_behavior",
+              "requires_behavior",
+              "defines_condition",
+              "defines_actor",
+              "defines_vehicle_scope",
+              "enforcement_reference"
+            ]
+          },
+          "source_role": { "enum": ["normative", "supporting", "penalty_support"] },
+          "effective_from": { "type": "string", "format": "date" },
+          "notes": { "type": "string", "minLength": 1 },
+          "provenance": {
+            "type": "object",
+            "required": ["source_files", "source_pages"],
+            "properties": {
+              "source_files": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "source_pages": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "normative_grounding_status": { "enum": ["available", "unavailable_in_current_corpus"] },
+    "distinguishing_conditions": { "$ref": "#/$defs/text_list" },
+    "positive_signature": { "$ref": "#/$defs/nonempty_text_list" },
+    "negative_signature": { "$ref": "#/$defs/nonempty_text_list" },
+    "exclusions": { "$ref": "#/$defs/text_list" },
+    "missing_fact_policy": {
+      "type": "object",
+      "required": ["abstain_if_missing"],
+      "properties": { "abstain_if_missing": { "$ref": "#/$defs/fact_ids" } },
+      "additionalProperties": false
+    },
+    "abstention_contract": {
+      "type": "object",
+      "required": ["minimum_facts_for_candidate", "minimum_facts_for_determination"],
+      "properties": {
+        "minimum_facts_for_candidate": { "$ref": "#/$defs/fact_ids" },
+        "minimum_facts_for_determination": { "$ref": "#/$defs/fact_ids" }
+      },
+      "additionalProperties": false
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "target"],
+        "properties": {
+          "type": {
+            "enum": ["parent", "related", "mutually_exclusive", "requires_context", "often_confused_with"]
+          },
+          "target": { "type": "string", "pattern": "^VIO_[A-Z0-9_]+$" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": { "const": "active" },
+    "review_status": { "const": "verified" },
+    "provenance": {
+      "type": "object",
+      "required": ["method", "reviewed"],
+      "properties": {
+        "method": { "const": "source_grounded_manual_deterministic_v0.1" },
+        "reviewed": { "const": true }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "fact_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "text_list": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "nonempty_text_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

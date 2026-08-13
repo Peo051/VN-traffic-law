@@ -1,0 +1,169 @@
+{
+  "ontology_version": "0.1",
+  "context_enums": {
+    "action_type": [
+      "stopping",
+      "parking"
+    ],
+    "alcohol_measurement_type": [
+      "breath",
+      "blood"
+    ],
+    "approach_priority": [
+      "has_priority",
+      "must_yield",
+      "undetermined"
+    ],
+    "device_type": [
+      "phone",
+      "electronic_device",
+      "other"
+    ],
+    "driver_license_class": [
+      "A1",
+      "A",
+      "B1",
+      "B",
+      "C1",
+      "C",
+      "D1",
+      "D2",
+      "D",
+      "other"
+    ],
+    "evidence_source": [
+      "user_reported",
+      "visual_observation",
+      "document",
+      "sensor",
+      "derived",
+      "unknown"
+    ],
+    "fact_confidence": [
+      "confirmed",
+      "probable",
+      "uncertain",
+      "missing"
+    ],
+    "intersection_control_type": [
+      "priority_road",
+      "uncontrolled",
+      "roundabout",
+      "rail_crossing",
+      "other"
+    ],
+    "lane": [
+      "left",
+      "right",
+      "center",
+      "dedicated",
+      "emergency",
+      "unknown"
+    ],
+    "location_type": [
+      "ordinary_road",
+      "intersection",
+      "pedestrian_crossing",
+      "rail_crossing",
+      "bridge",
+      "tunnel",
+      "expressway",
+      "one_way_road",
+      "curve",
+      "slope",
+      "other"
+    ],
+    "maneuver_type": [
+      "left_turn",
+      "right_turn",
+      "u_turn",
+      "reverse",
+      "lane_change",
+      "overtake",
+      "other"
+    ],
+    "movement_direction": [
+      "straight",
+      "left",
+      "right",
+      "u_turn",
+      "stationary",
+      "unknown"
+    ],
+    "overtaking_side": [
+      "left",
+      "right",
+      "none"
+    ],
+    "passenger_exception": [
+      "none",
+      "emergency_patient",
+      "law_enforcement",
+      "child_under_12",
+      "elderly_or_disabled"
+    ],
+    "pedestrian_location": [
+      "sidewalk",
+      "road_edge",
+      "marked_crossing",
+      "unmarked_crossing",
+      "median",
+      "roadway",
+      "other"
+    ],
+    "plate_state": [
+      "normal",
+      "obscured",
+      "altered",
+      "wrong_position",
+      "unauthorized"
+    ],
+    "road_instruction": [
+      "prohibition",
+      "mandatory",
+      "direction",
+      "lane_boundary",
+      "stop_line",
+      "other"
+    ],
+    "signal_state": [
+      "red",
+      "yellow",
+      "green",
+      "flashing_yellow",
+      "unknown"
+    ],
+    "stopping_location": [
+      "permitted_area",
+      "left_side_one_way",
+      "limited_visibility",
+      "bridge",
+      "under_overpass",
+      "pedestrian_crossing",
+      "intersection",
+      "bus_stop",
+      "rail_safety_zone",
+      "obscures_signal",
+      "sidewalk",
+      "other_restricted"
+    ],
+    "stunt_action": [
+      "no_hands",
+      "wheelie",
+      "side_sitting",
+      "standing_or_lying",
+      "dragging_object",
+      "other"
+    ],
+    "time_period": [
+      "day",
+      "night_18_to_06",
+      "restricted_horn_22_to_05"
+    ],
+    "vehicle_document_type": [
+      "registration",
+      "inspection_certificate",
+      "mandatory_insurance"
+    ]
+  }
+}
