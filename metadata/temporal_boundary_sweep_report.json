@@ -1,0 +1,18 @@
+{
+  "transitions_checked": 266,
+  "queries_checked": 798,
+  "transition_kinds": {
+    "addition": 34,
+    "amendment": 224,
+    "repeal": 8
+  },
+  "t_minus_1_failures": 0,
+  "t_failures": 0,
+  "t_plus_1_failures": 0,
+  "failures": 0,
+  "failure_examples": [],
+  "interval_gaps": 0,
+  "interval_gap_examples": [],
+  "historical_old_version_cases": 224,
+  "status": "PASS"
+}

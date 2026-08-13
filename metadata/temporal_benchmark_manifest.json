@@ -1,0 +1,125 @@
+{
+  "benchmark_version": "0.1",
+  "source_phase3_commit": "861380788b31c7bc4c0af30dcd853d0050c68337",
+  "temporal_graph_version": "0.1",
+  "oracle_method": "independent_source_interval_oracle_v0.1",
+  "generated_at": "2026-08-13T16:57:04.711700+00:00",
+  "statistics": {
+    "cases": 208,
+    "scored_cases": 206,
+    "integrity_controls": 2,
+    "transition_groups_sampled": 60,
+    "case_type_counts": {
+      "after_addition": 8,
+      "after_repeal": 5,
+      "before_addition": 8,
+      "before_initial_effective": 8,
+      "day_after_amendment": 47,
+      "day_before_amendment": 47,
+      "day_before_repeal": 5,
+      "document_temporal_exception": 7,
+      "exact_addition_date": 8,
+      "exact_amendment_date": 26,
+      "exact_repeal_date": 5,
+      "external_not_applicable": 1,
+      "fragment_modification": 21,
+      "initial_effective_date": 1,
+      "noncanonical_identity_control": 1,
+      "not_found_control": 2,
+      "ordinary_effective": 8
+    },
+    "category_counts": {
+      "addition": 24,
+      "external integrity": 1,
+      "fragment modification": 63,
+      "initial effective": 3,
+      "noncanonical integrity": 1,
+      "not found": 2,
+      "repeal": 15,
+      "replacement": 78,
+      "temporal exception": 21
+    },
+    "metric_category_counts": {
+      "addition": 24,
+      "existing modification": 141,
+      "external integrity": 1,
+      "fragment modification": 63,
+      "initial effective": 3,
+      "noncanonical integrity": 1,
+      "not found": 2,
+      "repeal": 15,
+      "replacement": 78,
+      "temporal exception": 21
+    },
+    "operation_counts": {
+      "add": 25,
+      "initial_effective": 24,
+      "modify": 102,
+      "negative_control": 2,
+      "repeal": 15,
+      "replace": 43
+    },
+    "source_counts": {
+      "LAW_118_2025": 73,
+      "ND_238_2026": 66,
+      "ND_241_2026": 46
+    },
+    "multiple_version_provisions": [],
+    "multiple_version_history_available": false
+  },
+  "determinism": {
+    "stable_case_ids": true,
+    "stable_expected_values": true,
+    "stable_counts": true
+  },
+  "artifacts": {
+    "temporal_cases.jsonl": {
+      "records": 208,
+      "sha256": "8de2d36ad26d839da802874f1eabc6f9108bf4afae64a54315130781cdd288c1"
+    },
+    "temporal_expected.jsonl": {
+      "records": 208,
+      "sha256": "b352a3afbf25050c799fa3292feed35eb71abed59474e3da2c5f8364f292802d"
+    },
+    "temporal_results.jsonl": {
+      "records": 208,
+      "sha256": "0edefd70dec701f1858e9308f8d6f3b4885c7d962369580ed040d0fa319d198f"
+    },
+    "temporal_benchmark_review_required.json": {
+      "records": null,
+      "sha256": "f3dbcad0ef78554aae6a498dc027ee6d2feed5984d3327afe7fc55cab682b745"
+    },
+    "temporal_benchmark_report.json": {
+      "records": null,
+      "sha256": "8e5de5fda5ec04d6b9581906147a6fa54da0682a22f0b9addd2d21b5cf879fa5"
+    },
+    "temporal_boundary_sweep_report.json": {
+      "records": null,
+      "sha256": "50e07fa5fcfc22e1a3a63872cad6f12888c697c1e7e860f6b7db76b4a0f19878"
+    }
+  },
+  "status": "PASS",
+  "evaluated_at": "2026-08-13T16:57:12.821207+00:00",
+  "metrics": {
+    "cases": 206,
+    "status_accuracy": 1.0,
+    "version_id_accuracy": 1.0,
+    "effective_from_accuracy": 1.0,
+    "effective_to_accuracy": 1.0,
+    "text_hash_accuracy": 1.0,
+    "provenance_accuracy": 1.0,
+    "boundary_accuracy": 1.0,
+    "failures": 0
+  },
+  "boundary_sweep": {
+    "transitions_checked": 266,
+    "failures": 0,
+    "interval_gaps": 0
+  },
+  "review": {
+    "total": 0,
+    "info": 0,
+    "warning": 0,
+    "error": 0
+  }
+}

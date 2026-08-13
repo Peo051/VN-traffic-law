@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical Temporal Resolver Benchmark v0.1",
+  "oneOf": [
+    { "$ref": "#/$defs/case" },
+    { "$ref": "#/$defs/expected_record" }
+  ],
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "provision_id",
+        "query_date",
+        "case_type",
+        "category",
+        "metric_categories",
+        "boundary_position",
+        "evaluation_mode",
+        "scored",
+        "basis"
+      ],
+      "properties": {
+        "case_id": { "type": "string", "pattern": "^TEMP_CASE_[0-9]{6}$" },
+        "provision_id": { "type": ["string", "null"] },
+        "query_date": { "type": "string", "format": "date" },
+        "case_type": {
+          "type": "string",
+          "enum": [
+            "before_initial_effective",
+            "initial_effective_date",
+            "document_temporal_exception",
+            "ordinary_effective",
+            "day_before_amendment",
+            "exact_amendment_date",
+            "fragment_modification",
+            "day_after_amendment",
+            "before_addition",
+            "exact_addition_date",
+            "after_addition",
+            "day_before_repeal",
+            "exact_repeal_date",
+            "after_repeal",
+            "multiple_version_history",
+            "external_not_applicable",
+            "noncanonical_identity_control",
+            "not_found_control"
+          ]
+        },
+        "category": { "type": "string" },
+        "metric_categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "boundary_position": { "type": ["string", "null"] },
+        "evaluation_mode": { "enum": ["resolver", "artifact_integrity"] },
+        "scored": { "type": "boolean" },
+        "control_reference": { "type": "string" },
+        "basis": { "$ref": "#/$defs/basis" }
+      },
+      "additionalProperties": false
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "amendment_ids",
+        "amendment_effective_date",
+        "source_document_ids",
+        "source_provision_ids",
+        "source_pages",
+        "source_files",
+        "target_document_id",
+        "operations",
+        "payload_kinds",
+        "preexistence",
+        "resolution"
+      ],
+      "properties": {
+        "amendment_ids": { "type": "array", "items": { "type": "string" } },
+        "amendment_effective_date": { "type": "string", "format": "date" },
+        "source_document_ids": { "type": "array", "items": { "type": "string" } },
+        "source_provision_ids": { "type": "array", "items": { "type": "string" } },
+        "source_pages": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "source_files": { "type": "array", "items": { "type": "string" } },
+        "target_document_id": { "type": ["string", "null"] },
+        "operations": { "type": "array", "items": { "type": "string" } },
+        "payload_kinds": { "type": "array", "items": { "type": "string" } },
+        "preexistence": { "type": "string" },
+        "resolution": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "expected_record": {
+      "type": "object",
+      "required": ["case_id", "expected", "oracle"],
+      "properties": {
+        "case_id": { "type": "string", "pattern": "^TEMP_CASE_[0-9]{6}$" },
+        "expected": { "$ref": "#/$defs/expected" },
+        "oracle": {
+          "type": "object",
+          "required": [
+            "method",
+            "resolver_used",
+            "basis_sha256",
+            "provenance_valid",
+            "operation_semantics_valid"
+          ],
+          "properties": {
+            "method": { "const": "independent_source_interval_oracle_v0.1" },
+            "resolver_used": { "const": false },
+            "basis_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "provenance_valid": { "type": "boolean" },
+            "operation_semantics_valid": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "status",
+        "provision_id",
+        "query_date",
+        "version_id",
+        "effective_from",
+        "effective_to",
+        "text_sha256",
+        "amendment_ids",
+        "provenance"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_yet_effective",
+            "effective",
+            "repealed",
+            "not_found",
+            "ambiguous",
+            "not_applicable"
+          ]
+        },
+        "provision_id": { "type": ["string", "null"] },
+        "query_date": { "type": "string", "format": "date" },
+        "version_id": { "type": ["string", "null"] },
+        "effective_from": { "type": ["string", "null"], "format": "date" },
+        "effective_to": { "type": ["string", "null"], "format": "date" },
+        "text_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+        "amendment_ids": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "type": ["object", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

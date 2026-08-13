@@ -1,0 +1,279 @@
+{
+  "benchmark_version": "0.1",
+  "generated_at": "2026-08-13T16:57:12.821207+00:00",
+  "status": "PASS",
+  "case_counts": {
+    "total": 208,
+    "scored": 206,
+    "integrity_controls": 2,
+    "passed": 208,
+    "failed": 0
+  },
+  "metrics": {
+    "overall": {
+      "cases": 206,
+      "status_accuracy": 1.0,
+      "version_id_accuracy": 1.0,
+      "effective_from_accuracy": 1.0,
+      "effective_to_accuracy": 1.0,
+      "text_hash_accuracy": 1.0,
+      "provenance_accuracy": 1.0,
+      "boundary_accuracy": 1.0,
+      "failures": 0
+    },
+    "per_category": {
+      "addition": {
+        "cases": 24,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "existing modification": {
+        "cases": 141,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "fragment modification": {
+        "cases": 63,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "initial effective": {
+        "cases": 3,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "not found": {
+        "cases": 2,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "repeal": {
+        "cases": 15,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "replacement": {
+        "cases": 78,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "temporal exception": {
+        "cases": 21,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      }
+    },
+    "per_source": {
+      "LAW_118_2025": {
+        "cases": 72,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "ND_238_2026": {
+        "cases": 66,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "ND_241_2026": {
+        "cases": 45,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      }
+    },
+    "per_operation": {
+      "add": {
+        "cases": 24,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "initial_effective": {
+        "cases": 24,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "modify": {
+        "cases": 102,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "negative_control": {
+        "cases": 2,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "repeal": {
+        "cases": 15,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      },
+      "replace": {
+        "cases": 42,
+        "status_accuracy": 1.0,
+        "version_id_accuracy": 1.0,
+        "effective_from_accuracy": 1.0,
+        "effective_to_accuracy": 1.0,
+        "text_hash_accuracy": 1.0,
+        "provenance_accuracy": 1.0,
+        "boundary_accuracy": 1.0,
+        "failures": 0
+      }
+    },
+    "case_type_counts": {
+      "after_addition": 8,
+      "after_repeal": 5,
+      "before_addition": 8,
+      "before_initial_effective": 8,
+      "day_after_amendment": 47,
+      "day_before_amendment": 47,
+      "day_before_repeal": 5,
+      "document_temporal_exception": 7,
+      "exact_addition_date": 8,
+      "exact_amendment_date": 26,
+      "exact_repeal_date": 5,
+      "external_not_applicable": 1,
+      "fragment_modification": 21,
+      "initial_effective_date": 1,
+      "noncanonical_identity_control": 1,
+      "not_found_control": 2,
+      "ordinary_effective": 8
+    }
+  },
+  "boundary_sweep": {
+    "transitions_checked": 266,
+    "queries_checked": 798,
+    "transition_kinds": {
+      "addition": 34,
+      "amendment": 224,
+      "repeal": 8
+    },
+    "t_minus_1_failures": 0,
+    "t_failures": 0,
+    "t_plus_1_failures": 0,
+    "failures": 0,
+    "failure_examples": [],
+    "interval_gaps": 0,
+    "interval_gap_examples": [],
+    "historical_old_version_cases": 224,
+    "status": "PASS"
+  },
+  "historical_retrievability": {
+    "old_version_cases": 224,
+    "passed": 224,
+    "failed": 0
+  },
+  "multiple_version_histories": {
+    "v3_plus_provisions": 0,
+    "cases": 0,
+    "note": "multiple_version_history cases unavailable in current corpus"
+  },
+  "mutation_detection": {
+    "boundary_mutation_detected": true,
+    "addition_mutation_detected": true,
+    "repeal_mutation_detected": true,
+    "version_mutation_detected": true,
+    "text_hash_mutation_detected": true
+  },
+  "review": {
+    "total": 0,
+    "info": 0,
+    "warning": 0,
+    "error": 0
+  },
+  "failure_case_ids": []
+}
