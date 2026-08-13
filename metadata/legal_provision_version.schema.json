@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.vn/schemas/legal_provision_version.schema.json",
+  "title": "Legal Provision Version v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_id", "provision_id", "version_number", "document_id",
+    "provision_type", "parent_provision_id", "hierarchy", "title",
+    "text_scope", "text", "text_sha256", "effective_from", "effective_to",
+    "interval_semantics", "source_kind", "amendment_ids", "provenance"
+  ],
+  "properties": {
+    "version_id": {"type": "string", "pattern": "_V[0-9]+$"},
+    "provision_id": {"type": "string"},
+    "version_number": {"type": "integer", "minimum": 1},
+    "document_id": {"type": "string"},
+    "provision_type": {"enum": ["article", "clause", "point"]},
+    "parent_provision_id": {"type": ["string", "null"]},
+    "hierarchy": {"type": "object"},
+    "title": {"type": ["string", "null"]},
+    "text_scope": {"enum": ["full", "self"]},
+    "text": {"type": "string"},
+    "text_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "effective_from": {"type": "string", "format": "date"},
+    "effective_to": {"type": ["string", "null"], "format": "date"},
+    "interval_semantics": {"const": "half_open"},
+    "source_kind": {"enum": ["phase2_original", "amendment"]},
+    "amendment_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "provenance": {"type": "object"}
+  }
+}

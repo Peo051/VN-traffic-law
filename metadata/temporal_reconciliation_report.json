@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "counts": {
+    "events": 496,
+    "versions": 490,
+    "edges": 496
+  },
+  "duplicate_amendment_ids": 0,
+  "duplicate_version_ids": 0,
+  "duplicate_edge_ids": 0,
+  "missing_source_refs": 0,
+  "missing_resolved_targets": 0,
+  "interval_overlaps": 0,
+  "report_mismatches": 0,
+  "mismatch_details": [],
+  "temporal_validation_errors": 0,
+  "status": "PASS"
+}

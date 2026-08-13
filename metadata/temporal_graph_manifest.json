@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "build_method": "deterministic_half_open_temporal_graph",
+  "interval_semantics": "[effective_from,effective_to)",
+  "statistics": {
+    "events": 496,
+    "applicable_in_corpus_events": 271,
+    "existing_provisions_affected": 232,
+    "original_versions": 232,
+    "amended_versions": 224,
+    "new_provision_identities": 34,
+    "repealed_provisions": 8,
+    "fragment_modification_events": 103,
+    "versions": 490,
+    "edges": 496,
+    "edge_relations": {
+      "adds": 48,
+      "modifies": 269,
+      "repeals": 25,
+      "replaces": 154
+    },
+    "repealed_provision_ids": [
+      "LAW_35_2024_ART_10_CL_4",
+      "LAW_35_2024_ART_83",
+      "LAW_36_2024_ART_62_CL_7",
+      "ND_165_2024_ART_17_CL_1_PT_D",
+      "ND_168_2024_ART_32_CL_17_PT_D",
+      "ND_168_2024_ART_32_CL_17_PT_DD",
+      "ND_168_2024_ART_32_CL_17_PT_E",
+      "ND_168_2024_ART_32_CL_17_PT_G"
+    ]
+  },
+  "artifacts": {
+    "amendment_events.jsonl": {
+      "records": 496,
+      "sha256": "6558644a1332e0bbaf29697f41ea371717e871bf1831031237c4dd6434e181eb"
+    },
+    "provision_versions.jsonl": {
+      "records": 490,
+      "sha256": "4ed52ce9f93f39f975bd8b3fe26d1a5cbd6744c1c4d6de7090f7fc88c803405d"
+    },
+    "temporal_edges.jsonl": {
+      "records": 496,
+      "sha256": "6075ae4ad1cf311b512d27d17f506cd659216b3367aeb3b6482191304bc29ce1"
+    }
+  },
+  "status": "PASS",
+  "validation": {
+    "versions": 490,
+    "edges": 496,
+    "duplicate_versions": 0,
+    "duplicate_edges": 0,
+    "invalid_intervals": 0,
+    "interval_overlaps": 0,
+    "multiple_active": 0,
+    "v1_source_hash_errors": 0,
+    "provenance_errors": 0,
+    "new_before_effective_errors": 0,
+    "repeal_errors": 0,
+    "missing_edges": 0,
+    "temporal_regression_errors": 0,
+    "nd238_existing_boundary": [
+      "effective",
+      "effective",
+      "effective"
+    ],
+    "nd238_new_boundary": [
+      "not_yet_effective",
+      "effective",
+      "effective"
+    ],
+    "status": "PASS"
+  }
+}

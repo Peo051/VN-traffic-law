@@ -1,0 +1,163 @@
+{
+  "schema_version": "0.1",
+  "mapping_method": "canonical_source_provisions_and_deterministic_legal_grammar",
+  "qa_artifacts_used_for_construction": false,
+  "sources_mapped": [
+    "LAW_118_2025",
+    "ND_238_2026",
+    "ND_241_2026",
+    "LAW_112_2025"
+  ],
+  "summary": {
+    "total": {
+      "events": 496,
+      "source_provisions_examined": 315,
+      "candidate_operations": 496,
+      "operations": {
+        "add": 48,
+        "modify": 269,
+        "repeal": 25,
+        "replace": 154
+      },
+      "resolutions": {
+        "external": 218,
+        "partial": 110,
+        "resolved": 168
+      },
+      "preexistence": {
+        "existing": 237,
+        "external": 218,
+        "new": 34,
+        "noncanonical": 7
+      },
+      "expected_existing": 237,
+      "existing_resolved": 237,
+      "existing_missing": 0,
+      "new_targets": 34,
+      "external": 218,
+      "noncanonical": 7,
+      "ambiguous": 0,
+      "missing": 0,
+      "unresolved": 0
+    },
+    "by_source_document": {
+      "LAW_118_2025": {
+        "events": 236,
+        "source_provisions_examined": 169,
+        "candidate_operations": 236,
+        "operations": {
+          "add": 17,
+          "modify": 146,
+          "repeal": 9,
+          "replace": 64
+        },
+        "resolutions": {
+          "external": 157,
+          "partial": 32,
+          "resolved": 47
+        },
+        "preexistence": {
+          "existing": 75,
+          "external": 157,
+          "new": 4
+        },
+        "expected_existing": 75,
+        "existing_resolved": 75,
+        "existing_missing": 0,
+        "new_targets": 4,
+        "external": 157,
+        "noncanonical": 0,
+        "ambiguous": 0,
+        "missing": 0,
+        "unresolved": 0
+      },
+      "ND_238_2026": {
+        "events": 99,
+        "source_provisions_examined": 58,
+        "candidate_operations": 99,
+        "operations": {
+          "add": 14,
+          "modify": 55,
+          "repeal": 4,
+          "replace": 26
+        },
+        "resolutions": {
+          "partial": 49,
+          "resolved": 50
+        },
+        "preexistence": {
+          "existing": 85,
+          "new": 14
+        },
+        "expected_existing": 85,
+        "existing_resolved": 85,
+        "existing_missing": 0,
+        "new_targets": 14,
+        "external": 0,
+        "noncanonical": 0,
+        "ambiguous": 0,
+        "missing": 0,
+        "unresolved": 0
+      },
+      "ND_241_2026": {
+        "events": 100,
+        "source_provisions_examined": 74,
+        "candidate_operations": 100,
+        "operations": {
+          "add": 16,
+          "modify": 54,
+          "repeal": 1,
+          "replace": 29
+        },
+        "resolutions": {
+          "partial": 29,
+          "resolved": 71
+        },
+        "preexistence": {
+          "existing": 77,
+          "new": 16,
+          "noncanonical": 7
+        },
+        "expected_existing": 77,
+        "existing_resolved": 77,
+        "existing_missing": 0,
+        "new_targets": 16,
+        "external": 0,
+        "noncanonical": 7,
+        "ambiguous": 0,
+        "missing": 0,
+        "unresolved": 0
+      },
+      "LAW_112_2025": {
+        "events": 61,
+        "source_provisions_examined": 14,
+        "candidate_operations": 61,
+        "operations": {
+          "add": 1,
+          "modify": 14,
+          "repeal": 11,
+          "replace": 35
+        },
+        "resolutions": {
+          "external": 61
+        },
+        "preexistence": {
+          "external": 61
+        },
+        "expected_existing": 0,
+        "existing_resolved": 0,
+        "existing_missing": 0,
+        "new_targets": 0,
+        "external": 61,
+        "noncanonical": 0,
+        "ambiguous": 0,
+        "missing": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "review_summary": {
+    "info": 7
+  },
+  "status": "PASS"
+}

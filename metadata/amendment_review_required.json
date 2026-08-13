@@ -1,0 +1,135 @@
+[
+  {
+    "amendment_id": "AMD_ND_241_2026_0093",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_A",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "a) Thay thế Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định số\n165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02 Phụ lục I kèm theo Nghị định\nnày; bổ sung Mẫu số 03, Mẫu số 04 vào Phụ lục I kèm theo Nghị định số\n165/2024/NĐ-CP bằng Mẫu số 03, Mẫu số 04 Phụ lục I kèm theo Nghị định này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0094",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_B",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "b) Thay thế Phụ lục II kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ\nlục II kèm theo Nghị định này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0095",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_C",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "c) Thay thế Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05\nPhụ lục II kèm theo Nghị định số 165/2024/NĐ-CP bằng các Mẫu số 01, Mẫu\nsố 02, Mẫu số 03, Mẫu số 04 và Mẫu số 05 Phụ lục IH ban theo Nghị định này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0096",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_D",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "d) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị định\nsố 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục IV kèm theo Nghị\nđịnh này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0097",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_DD",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "đ) Thay thế các Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị định\nsố 165/2024/NĐ-CP bằng Mẫu số 01 và Mẫu số 02 Phụ lục V kèm theo Nghị\nđịnh này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0098",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_E",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "e) Thay thế các Mẫu số 01, Mẫu số 02, Mẫu số 03, Mẫu số 04 Phụ lục VI\nkèm theo Nghị định số 165/2024/NĐ-CP bằng Mẫu số 01, Mẫu số 02, Mẫu số 03\nvà Mẫu số 04 Phụ lục VI kèm theo Nghị định này;"
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  },
+  {
+    "amendment_id": "AMD_ND_241_2026_0099",
+    "source_document_id": "ND_241_2026",
+    "source_provision_id": "ND_241_2026_ART_25_CL_4_PT_G",
+    "issue_type": "noncanonical_target",
+    "severity": "info",
+    "target": {
+      "document_id": "ND_165_2024",
+      "document_number": "165/2024/NĐ-CP",
+      "scope": {
+        "description": "g) Thay thế Phụ lục X kèm theo Nghị định số 165/2024/NĐ-CP bằng Phụ\nlục VII kèm theo Nghị định này."
+      },
+      "target_provision_id": null,
+      "proposed_provision_id": null,
+      "resolution": "partial",
+      "resolution_basis": "noncanonical_target_surface",
+      "preexistence": "noncanonical"
+    }
+  }
+]
