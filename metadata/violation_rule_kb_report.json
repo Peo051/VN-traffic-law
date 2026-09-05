@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-09-05T17:06:07.896682+00:00",
+  "checks": {
+    "rule_schema_valid": "PASS",
+    "penalty_version_schema_valid": "PASS",
+    "license_point_schema_valid": "PASS",
+    "unique_rule_ids": "PASS",
+    "unique_version_ids": "PASS",
+    "unique_point_rule_ids": "PASS",
+    "concept_id_exists": "PASS",
+    "valid_actor_types": "PASS",
+    "valid_vehicle_categories": "PASS",
+    "valid_fact_types": "PASS",
+    "valid_operators": "PASS",
+    "fine_ranges_valid": "PASS",
+    "points_valid": "PASS",
+    "temporal_intervals_valid": "PASS",
+    "no_temporal_overlaps": "PASS",
+    "no_condition_overlaps": "PASS",
+    "provenance_anchors_exist": "PASS",
+    "evaluator_resilience": "PASS",
+    "coverage_completeness": "PASS",
+    "gold_benchmark_consistency": "PASS"
+  },
+  "summary": {
+    "total_rules": 104,
+    "total_penalty_versions": 106,
+    "total_license_point_rules": 10,
+    "errors_count": 0,
+    "warnings_count": 0
+  },
+  "errors": [],
+  "warnings": []
+}

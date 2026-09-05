@@ -1,0 +1,1100 @@
+{
+  "audit_version": "0.1",
+  "total_concepts": 44,
+  "candidates": [
+    {
+      "violation_id": "VIO_CHILD_RESTRAINT_NONCOMPLIANCE",
+      "name_vi": "Không bảo đảm vị trí ngồi hoặc thiết bị an toàn cho trẻ em trên ô tô",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_M",
+        "ND_168_2024_ART_6_CL_1A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024",
+        "ND_238_2026"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "child_age < 10 AND child_height < 1.35 AND (child_seated_front_row OR NOT child_safety_restraint_used)",
+      "candidate_fine_information": "800,000 - 1,000,000 VND (V1); Canh cao for missing restraint (V2)",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": true,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+      "name_vi": "Điều khiển xe khi không có giấy phép lái xe bắt buộc",
+      "family": "driver_documents",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_18_CL_5_PT_A",
+        "ND_168_2024_ART_18_CL_7_PT_B",
+        "ND_168_2024_ART_18_CL_8_PT_DD"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "license_status == 'none'",
+      "candidate_fine_information": "2M-4M (moto <=125cc), 6M-8M (moto >125cc), 8M-10M (car)",
+      "candidate_license_point_information": "0 points (no license to deduct)",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+      "name_vi": "Điều khiển phương tiện có nồng độ cồn",
+      "family": "alcohol_and_substances",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_6_PT_C",
+        "ND_168_2024_ART_6_CL_9_PT_A",
+        "ND_168_2024_ART_6_CL_11_PT_A",
+        "ND_168_2024_ART_7_CL_6_PT_A",
+        "ND_168_2024_ART_7_CL_8_PT_B",
+        "ND_168_2024_ART_7_CL_10"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "breath_alcohol_concentration or blood_alcohol_concentration tiered thresholds",
+      "candidate_fine_information": "Car: 6-8M / 18-20M / 30-40M; Moto: 2-3M / 6-8M / 10-14M",
+      "candidate_license_point_information": "Car: 4 / 10 / 12 points; Moto: 4 / 10 / 12 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_INVALID_LICENSE",
+      "name_vi": "Điều khiển xe với giấy phép lái xe không còn hiệu lực",
+      "family": "driver_documents",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_18_CL_5_PT_A",
+        "ND_168_2024_ART_18_CL_7_PT_B",
+        "ND_168_2024_ART_18_CL_8_PT_DD"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "license_status in ['expired', 'suspended', 'revoked', 'defaced']",
+      "candidate_fine_information": "2M-4M (moto <=125cc), 6M-8M (moto >125cc), 8M-10M (car)",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE",
+      "name_vi": "Điều khiển phương tiện có chất ma túy hoặc chất kích thích bị cấm",
+      "family": "alcohol_and_substances",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_11_PT_C",
+        "ND_168_2024_ART_7_CL_9_PT_E"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "substance_test_result == 'positive'",
+      "candidate_fine_information": "Car: 30-40M; Moto: 8-10M",
+      "candidate_license_point_information": "12 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS",
+      "name_vi": "Điều khiển xe với hạng giấy phép không phù hợp",
+      "family": "driver_documents",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_18_CL_8_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "license_class_matches == False",
+      "candidate_fine_information": "Car: 8-10M",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+      "name_vi": "Chạy xe trên làn dừng khẩn cấp khi không có tình huống khẩn cấp",
+      "family": "lane_and_direction",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_G"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "location_type == 'expressway' AND in_emergency_lane == True",
+      "candidate_fine_information": "4-6M VND",
+      "candidate_license_point_information": "2 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD",
+      "name_vi": "Không giảm tốc độ khi gặp tình huống nguy hiểm",
+      "family": "speed",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "hazard_present == True AND reduced_speed == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_USE_REQUIRED_HEADLIGHTS",
+      "name_vi": "Không bật đèn chiếu sáng khi pháp luật yêu cầu",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_G"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "time_of_day == 'night' AND headlight_on == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_AT_INTERSECTION",
+      "name_vi": "Không nhường đường đúng quy tắc tại nơi giao nhau",
+      "family": "intersection_and_right_of_way",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_DD"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "at_intersection == True AND yielded_right_of_way == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE",
+      "name_vi": "Không nhường đường cho xe xin vượt khi đủ điều kiện",
+      "family": "overtaking",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_4_PT_D",
+        "ND_168_2024_ART_7_CL_3_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "overtaking_request == True AND yield_speed_reduced == False",
+      "candidate_fine_information": "Car: 2M-3M; Moto: 600k-800k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PEDESTRIAN",
+      "name_vi": "Không giảm tốc hoặc nhường người đi bộ qua đường",
+      "family": "pedestrian_and_crossing",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_DD",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "pedestrian_on_crossing == True AND yielded == False",
+      "candidate_fine_information": "Car: 600k-800k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+      "name_vi": "Không nhường đường cho xe ưu tiên đang phát tín hiệu",
+      "family": "intersection_and_right_of_way",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_I",
+        "ND_168_2024_ART_7_CL_5_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "priority_signal_active == True AND yielded == False",
+      "candidate_fine_information": "Car: 4-6M; Moto: 1-2M",
+      "candidate_license_point_information": "2 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING",
+      "name_vi": "Không giảm tốc hoặc nhường đường khi tránh xe ngược chiều",
+      "family": "intersection_and_right_of_way",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_B"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "meeting_oncoming == True AND yielded == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_TURNING",
+      "name_vi": "Không nhường đường khi chuyển hướng",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "turning == True AND yielded_to_straight_traffic == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_OVERTAKE",
+      "name_vi": "Vượt xe không đúng bên hoặc khi không đủ điều kiện",
+      "family": "overtaking",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_A",
+        "ND_168_2024_ART_7_CL_3_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "overtaking_prohibited == True",
+      "candidate_fine_information": "Car: 4-6M; Moto: 600k-800k",
+      "candidate_license_point_information": "Car: 2 points; Moto: 0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_PARKING",
+      "name_vi": "Đỗ xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_E",
+        "ND_168_2024_ART_7_CL_1_PT_D"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "parking_prohibited == True",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_STOPPING",
+      "name_vi": "Dừng xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_DD",
+        "ND_168_2024_ART_7_CL_1_PT_D"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "stopping_prohibited == True",
+      "candidate_fine_information": "Car: 600k-800k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_U_TURN",
+      "name_vi": "Quay đầu xe tại nơi không được phép",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_I",
+        "ND_168_2024_ART_7_CL_2_PT_E"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "u_turn_prohibited == True",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 400k-600k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_IMPROPER_HIGH_BEAM_USE",
+      "name_vi": "Không chuyển sang đèn chiếu gần khi được yêu cầu",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_H"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "high_beam_in_urban_or_meeting == True",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_IMPROPER_HORN_USE",
+      "name_vi": "Sử dụng còi không đúng mục đích, thời gian hoặc âm lượng",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "horn_in_urban_night == True",
+      "candidate_fine_information": "Car: 400k-600k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED",
+      "name_vi": "Che lấp, sửa đổi hoặc gắn biển số không đúng quy định",
+      "family": "vehicle_condition",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_13_CL_8_PT_B",
+        "ND_168_2024_ART_14_CL_3_PT_B"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024",
+        "ND_238_2026"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "plate_obscured_or_altered == True",
+      "candidate_fine_information": "Car: 4-6M; Moto: 1-2M",
+      "candidate_license_point_information": "Car: 6 points (Art 13 Cl 13 Pt b); Moto: 0 points",
+      "temporal_relevance": true,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_EXCESS_PASSENGERS",
+      "name_vi": "Chở quá số người cho phép trên xe mô tô hoặc xe gắn máy",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_7_CL_2_PT_L",
+        "ND_168_2024_ART_7_CL_3_PT_B"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "candidate_conditions": "passengers_carried > 1",
+      "candidate_fine_information": "400k-600k (2 passengers); 600k-800k (3+ passengers)",
+      "candidate_license_point_information": "2 points (for 3+ passengers)",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE",
+      "name_vi": "Không đội mũ bảo hiểm đạt chuẩn hoặc không cài quai đúng quy cách",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_7_CL_2_PT_H",
+        "ND_168_2024_ART_7_CL_2_PT_I"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "candidate_conditions": "helmet_worn == False OR helmet_fastened == False",
+      "candidate_fine_information": "400k-600k VND",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_STUNT_RIDING",
+      "name_vi": "Điều khiển xe mô tô, xe gắn máy bằng tư thế hoặc thao tác nguy hiểm",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_7_CL_9_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "candidate_conditions": "stunt_riding == True",
+      "candidate_fine_information": "8-10M VND",
+      "candidate_license_point_information": "6 points (Art 7 Cl 13 Pt c)",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_OPERATE_UNROADWORTHY_VEHICLE",
+      "name_vi": "Đưa phương tiện không bảo đảm an toàn kỹ thuật tham gia giao thông",
+      "family": "vehicle_condition",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_13_CL_2_PT_A",
+        "ND_168_2024_ART_14_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "technical_standard_met == False",
+      "candidate_fine_information": "Car: 400k-600k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE",
+      "name_vi": "Người đi bộ qua đường không đúng vị trí hoặc tín hiệu",
+      "family": "pedestrian_and_crossing",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_10_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "pedestrian"
+      ],
+      "vehicle_scope": [
+        "vehicle"
+      ],
+      "candidate_conditions": "crossing_not_in_designated_area == True",
+      "candidate_fine_information": "150k-250k VND",
+      "candidate_license_point_information": "0 points (no license)",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_PHONE_USE_WHILE_DRIVING",
+      "name_vi": "Cầm và sử dụng điện thoại hoặc thiết bị điện tử khi phương tiện đang di chuyển",
+      "family": "driver_distraction",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_H",
+        "ND_168_2024_ART_7_CL_4_PT_DD"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "phone_in_hand == True AND vehicle_moving == True",
+      "candidate_fine_information": "Car: 4-6M; Moto: 800k-1M",
+      "candidate_license_point_information": "Car: 4 points; Moto: 4 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_RAIL_CROSSING_NONCOMPLIANCE",
+      "name_vi": "Không dừng hoặc quan sát đúng quy định tại đường ngang đường sắt",
+      "family": "intersection_and_right_of_way",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_7_PT_B",
+        "ND_168_2024_ART_7_CL_7_PT_B"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "rail_signal_active == True AND crossed == True",
+      "candidate_fine_information": "Car: 12-14M; Moto: 4-6M",
+      "candidate_license_point_information": "Car: 4 points; Moto: 6 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED",
+      "name_vi": "Không mang theo giấy tờ phương tiện bắt buộc",
+      "family": "vehicle_documents",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_18_CL_2_PT_A",
+        "ND_168_2024_ART_18_CL_3_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "registration_carried == False",
+      "candidate_fine_information": "Car: 300k-400k; Moto: 100k-200k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_REVERSING_IN_PROHIBITED_LOCATION",
+      "name_vi": "Lùi xe tại vị trí bị cấm",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_D",
+        "ND_168_2024_ART_6_CL_10_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "reversing_in_tunnel_or_expressway == True",
+      "candidate_fine_information": "Tunnel: 800k-1M; Expressway: 20-22M",
+      "candidate_license_point_information": "Tunnel: 0 points; Expressway: 10 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ROAD_MARKING_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành vạch kẻ đường áp dụng",
+      "family": "road_sign_compliance",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "road_marking_followed == False",
+      "candidate_fine_information": "Car: 400k-600k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_ROAD_SIGN_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành biển báo hiệu đường bộ áp dụng",
+      "family": "road_sign_compliance",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "road_sign_followed == False",
+      "candidate_fine_information": "Car: 400k-600k; Moto: 200k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_SEATBELT_NONCOMPLIANCE",
+      "name_vi": "Không thắt dây đai an toàn tại chỗ có trang bị",
+      "family": "safety_equipment",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_K",
+        "ND_168_2024_ART_6_CL_3_PT_L",
+        "ND_168_2024_ART_12_CL_4"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "passenger"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "seatbelt_fastened == False",
+      "candidate_fine_information": "Driver: 800k-1M; Passenger: 350k-400k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_SPEED_EXCEED_LIMIT",
+      "name_vi": "Điều khiển phương tiện vượt quá tốc độ giới hạn",
+      "family": "speed",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_DD",
+        "ND_168_2024_ART_6_CL_6_PT_A",
+        "ND_168_2024_ART_6_CL_7_PT_A",
+        "ND_168_2024_ART_7_CL_2_PT_B",
+        "ND_168_2024_ART_7_CL_4_PT_A",
+        "ND_168_2024_ART_7_CL_8_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "speed_excess tiered thresholds",
+      "candidate_fine_information": "Car: 800k-1M / 4-6M / 6-8M / 12-14M; Moto: 400k-600k / 800k-1M / 6-8M",
+      "candidate_license_point_information": "Car: 0 / 2 / 4 / 6 points; Moto: 0 / 2 / 4 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành hiệu lệnh người điều khiển giao thông",
+      "family": "traffic_signal",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_6_PT_B",
+        "ND_168_2024_ART_7_CL_5_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "controller_order_followed == False",
+      "candidate_fine_information": "Car: 6-8M; Moto: 1-2M",
+      "candidate_license_point_information": "Car: 4 points; Moto: 2 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành tín hiệu đèn giao thông áp dụng",
+      "family": "traffic_signal",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_9_PT_B",
+        "ND_168_2024_ART_7_CL_7_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "traffic_light_signal in ['red', 'yellow'] AND proceeded == True",
+      "candidate_fine_information": "Car: 18-20M; Moto: 4-6M",
+      "candidate_license_point_information": "Car: 4 points; Moto: 4 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_UNSAFE_DOOR_OPENING",
+      "name_vi": "Mở cửa xe khi chưa dừng hoặc chưa bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_G"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "door_opened_safely == False",
+      "candidate_fine_information": "800k-1M VND",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_UNSAFE_FOLLOWING_DISTANCE",
+      "name_vi": "Không giữ khoảng cách an toàn với xe phía trước",
+      "family": "speed",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_L",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "safe_distance_maintained == False",
+      "candidate_fine_information": "Car: 800k-1M (normal), 4-6M (expressway); Moto: 200k-400k",
+      "candidate_license_point_information": "Car: 2 points (expressway); Moto: 0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_UNSAFE_LANE_CHANGE",
+      "name_vi": "Chuyển làn không đúng nơi, không báo hiệu hoặc không an toàn",
+      "family": "lane_and_direction",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_E"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024",
+        "ND_238_2026"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "lane_change_signal == False",
+      "candidate_fine_information": "Car: 600k-800k (normal), 4-6M (expressway); Moto: 200k-400k",
+      "candidate_license_point_information": "Car: 2 points (expressway); Moto: 0 points",
+      "temporal_relevance": true,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_UNSAFE_REVERSING",
+      "name_vi": "Lùi xe không quan sát, không báo hiệu hoặc không an toàn",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_C"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver"
+      ],
+      "vehicle_scope": [
+        "car"
+      ],
+      "candidate_conditions": "reversing_observed == False",
+      "candidate_fine_information": "600k-800k VND",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_UNSAFE_TURN_OR_NO_SIGNAL",
+      "name_vi": "Chuyển hướng không báo hiệu hoặc không bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_C",
+        "ND_168_2024_ART_7_CL_2_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "turn_signal == False",
+      "candidate_fine_information": "Car: 800k-1M; Moto: 400k-600k",
+      "candidate_license_point_information": "0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_WRONG_DIRECTION",
+      "name_vi": "Đi không đúng chiều được phép",
+      "family": "lane_and_direction",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_7_PT_C",
+        "ND_168_2024_ART_6_CL_10_PT_A",
+        "ND_168_2024_ART_7_CL_6_PT_A"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "driving_against_traffic_direction == True",
+      "candidate_fine_information": "Car: 12-14M (normal), 20-22M (expressway); Moto: 2-3M",
+      "candidate_license_point_information": "Car: 6 points (normal), 10 points (expressway); Moto: 4 points",
+      "temporal_relevance": true,
+      "classification": "confirmed"
+    },
+    {
+      "violation_id": "VIO_WRONG_LANE",
+      "name_vi": "Đi không đúng làn đường hoặc làn dành riêng",
+      "family": "lane_and_direction",
+      "candidate_sanction_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_D",
+        "ND_168_2024_ART_7_CL_2_PT_G"
+      ],
+      "candidate_source_documents": [
+        "ND_168_2024"
+      ],
+      "actor_scope": [
+        "driver",
+        "motorcycle_rider"
+      ],
+      "vehicle_scope": [
+        "car",
+        "motorcycle"
+      ],
+      "candidate_conditions": "in_designated_lane == False",
+      "candidate_fine_information": "Car: 4-6M; Moto: 400k-600k",
+      "candidate_license_point_information": "Car: 2 points; Moto: 0 points",
+      "temporal_relevance": false,
+      "classification": "confirmed"
+    }
+  ]
+}

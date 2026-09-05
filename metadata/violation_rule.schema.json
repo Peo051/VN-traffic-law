@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Peo051/VN-traffic-law/metadata/violation_rule.schema.json",
+  "title": "Violation Rule Concept Schema",
+  "description": "Schema for canonical violation rule entities mapping violation concepts to temporal rule versions.",
+  "type": "object",
+  "required": [
+    "rule_id",
+    "violation_id",
+    "name_vi",
+    "family",
+    "actor_scope",
+    "vehicle_scope",
+    "rule_versions",
+    "status"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "pattern": "^RULE_[A-Z0-9_]+$"
+    },
+    "violation_id": {
+      "type": "string",
+      "pattern": "^VIO_[A-Z0-9_]+$"
+    },
+    "name_vi": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "actor_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "vehicle_scope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "rule_versions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^RULE_[A-Z0-9_]+_V\\d+$"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "superseded"]
+    }
+  },
+  "additionalProperties": false
+}

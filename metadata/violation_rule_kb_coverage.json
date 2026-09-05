@@ -1,0 +1,743 @@
+{
+  "coverage_version": "0.1",
+  "total_concepts": 44,
+  "metrics": {
+    "total_covered": 44,
+    "fully_covered": 0,
+    "partially_covered": 44,
+    "uncovered": 0,
+    "out_of_scope": 0,
+    "coverage_percentage": 100.0
+  },
+  "concepts": {
+    "VIO_CHILD_RESTRAINT_NONCOMPLIANCE": {
+      "violation_id": "VIO_CHILD_RESTRAINT_NONCOMPLIANCE",
+      "name_vi": "Không bảo đảm vị trí ngồi hoặc thiết bị an toàn cho trẻ em trên ô tô",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+        "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_M",
+        "ND_168_2024_ART_6_CL_1A"
+      ],
+      "temporal_relevance": true
+    },
+    "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE": {
+      "violation_id": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+      "name_vi": "Điều khiển xe khi không có giấy phép lái xe bắt buộc",
+      "family": "driver_documents",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_LICENSE_MISSING_CAR",
+        "RULE_LICENSE_MISSING_MOTO_TIER_01",
+        "RULE_LICENSE_MISSING_MOTO_TIER_02"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_18_CL_5_PT_A",
+        "ND_168_2024_ART_18_CL_7_PT_B",
+        "ND_168_2024_ART_18_CL_8_PT_DD"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION": {
+      "violation_id": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+      "name_vi": "Điều khiển phương tiện có nồng độ cồn",
+      "family": "alcohol_and_substances",
+      "status": "confirmed",
+      "rules_count": 12,
+      "rule_ids": [
+        "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_03",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_03"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_6_PT_C",
+        "ND_168_2024_ART_6_CL_9_PT_A",
+        "ND_168_2024_ART_6_CL_11_PT_A",
+        "ND_168_2024_ART_7_CL_6_PT_A",
+        "ND_168_2024_ART_7_CL_8_PT_B",
+        "ND_168_2024_ART_7_CL_10"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_DRIVE_WITH_INVALID_LICENSE": {
+      "violation_id": "VIO_DRIVE_WITH_INVALID_LICENSE",
+      "name_vi": "Điều khiển xe với giấy phép lái xe không còn hiệu lực",
+      "family": "driver_documents",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_LICENSE_INVALID_CAR",
+        "RULE_LICENSE_INVALID_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_18_CL_5_PT_A",
+        "ND_168_2024_ART_18_CL_7_PT_B",
+        "ND_168_2024_ART_18_CL_8_PT_DD"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE": {
+      "violation_id": "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE",
+      "name_vi": "Điều khiển phương tiện có chất ma túy hoặc chất kích thích bị cấm",
+      "family": "alcohol_and_substances",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_SUBSTANCE_CAR",
+        "RULE_SUBSTANCE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_11_PT_C",
+        "ND_168_2024_ART_7_CL_9_PT_E"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS": {
+      "violation_id": "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS",
+      "name_vi": "Điều khiển xe với hạng giấy phép không phù hợp",
+      "family": "driver_documents",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_LICENSE_WRONG_CLASS_CAR"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_18_CL_8_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE": {
+      "violation_id": "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+      "name_vi": "Chạy xe trên làn dừng khẩn cấp khi không có tình huống khẩn cấp",
+      "family": "lane_and_direction",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_EMERGENCY_LANE_CAR"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_G"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD": {
+      "violation_id": "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD",
+      "name_vi": "Không giảm tốc độ khi gặp tình huống nguy hiểm",
+      "family": "speed",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_REDUCE_SPEED_HAZARD_CAR",
+        "RULE_REDUCE_SPEED_HAZARD_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_USE_REQUIRED_HEADLIGHTS": {
+      "violation_id": "VIO_FAIL_USE_REQUIRED_HEADLIGHTS",
+      "name_vi": "Không bật đèn chiếu sáng khi pháp luật yêu cầu",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_HEADLIGHT_CAR",
+        "RULE_HEADLIGHT_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_G"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_AT_INTERSECTION": {
+      "violation_id": "VIO_FAIL_YIELD_AT_INTERSECTION",
+      "name_vi": "Không nhường đường đúng quy tắc tại nơi giao nhau",
+      "family": "intersection_and_right_of_way",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_INTERSECTION_CAR",
+        "RULE_YIELD_INTERSECTION_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_DD"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE": {
+      "violation_id": "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE",
+      "name_vi": "Không nhường đường cho xe xin vượt khi đủ điều kiện",
+      "family": "overtaking",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_OVERTAKING_CAR",
+        "RULE_YIELD_OVERTAKING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_4_PT_D",
+        "ND_168_2024_ART_7_CL_3_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_TO_PEDESTRIAN": {
+      "violation_id": "VIO_FAIL_YIELD_TO_PEDESTRIAN",
+      "name_vi": "Không giảm tốc hoặc nhường người đi bộ qua đường",
+      "family": "pedestrian_and_crossing",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_PEDESTRIAN_CAR",
+        "RULE_YIELD_PEDESTRIAN_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_DD",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE": {
+      "violation_id": "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+      "name_vi": "Không nhường đường cho xe ưu tiên đang phát tín hiệu",
+      "family": "intersection_and_right_of_way",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_PRIORITY_CAR",
+        "RULE_YIELD_PRIORITY_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_I",
+        "ND_168_2024_ART_7_CL_5_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING": {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING",
+      "name_vi": "Không giảm tốc hoặc nhường đường khi tránh xe ngược chiều",
+      "family": "intersection_and_right_of_way",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_ONCOMING_CAR",
+        "RULE_YIELD_ONCOMING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_B"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_FAIL_YIELD_WHEN_TURNING": {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_TURNING",
+      "name_vi": "Không nhường đường khi chuyển hướng",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_TURNING_CAR",
+        "RULE_YIELD_TURNING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ILLEGAL_OVERTAKE": {
+      "violation_id": "VIO_ILLEGAL_OVERTAKE",
+      "name_vi": "Vượt xe không đúng bên hoặc khi không đủ điều kiện",
+      "family": "overtaking",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_OVERTAKE_CAR",
+        "RULE_OVERTAKE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_A",
+        "ND_168_2024_ART_7_CL_3_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ILLEGAL_PARKING": {
+      "violation_id": "VIO_ILLEGAL_PARKING",
+      "name_vi": "Đỗ xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_PARKING_CAR_NORMAL",
+        "RULE_PARKING_CAR_EXPRESSWAY",
+        "RULE_PARKING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_E",
+        "ND_168_2024_ART_7_CL_1_PT_D"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ILLEGAL_STOPPING": {
+      "violation_id": "VIO_ILLEGAL_STOPPING",
+      "name_vi": "Dừng xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_STOPPING_CAR_NORMAL",
+        "RULE_STOPPING_CAR_EXPRESSWAY",
+        "RULE_STOPPING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_DD",
+        "ND_168_2024_ART_7_CL_1_PT_D"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ILLEGAL_U_TURN": {
+      "violation_id": "VIO_ILLEGAL_U_TURN",
+      "name_vi": "Quay đầu xe tại nơi không được phép",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_U_TURN_CAR_NORMAL",
+        "RULE_U_TURN_CAR_EXPRESSWAY",
+        "RULE_U_TURN_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_I",
+        "ND_168_2024_ART_7_CL_2_PT_E"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_IMPROPER_HIGH_BEAM_USE": {
+      "violation_id": "VIO_IMPROPER_HIGH_BEAM_USE",
+      "name_vi": "Không chuyển sang đèn chiếu gần khi được yêu cầu",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_HIGH_BEAM_CAR",
+        "RULE_HIGH_BEAM_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_1_PT_H"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_IMPROPER_HORN_USE": {
+      "violation_id": "VIO_IMPROPER_HORN_USE",
+      "name_vi": "Sử dụng còi không đúng mục đích, thời gian hoặc âm lượng",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_HORN_CAR",
+        "RULE_HORN_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED": {
+      "violation_id": "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED",
+      "name_vi": "Che lấp, sửa đổi hoặc gắn biển số không đúng quy định",
+      "family": "vehicle_condition",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_LICENSE_PLATE_OBSCURED_CAR",
+        "RULE_LICENSE_PLATE_OBSCURED_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_13_CL_8_PT_B",
+        "ND_168_2024_ART_14_CL_3_PT_B"
+      ],
+      "temporal_relevance": true
+    },
+    "VIO_MOTORCYCLE_EXCESS_PASSENGERS": {
+      "violation_id": "VIO_MOTORCYCLE_EXCESS_PASSENGERS",
+      "name_vi": "Chở quá số người cho phép trên xe mô tô hoặc xe gắn máy",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_EXCESS_PASSENGERS_MOTO_02",
+        "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_7_CL_2_PT_L",
+        "ND_168_2024_ART_7_CL_3_PT_B"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE": {
+      "violation_id": "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE",
+      "name_vi": "Không đội mũ bảo hiểm đạt chuẩn hoặc không cài quai đúng quy cách",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_HELMET_MOTO_RIDER",
+        "RULE_HELMET_MOTO_PASSENGER"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_7_CL_2_PT_H",
+        "ND_168_2024_ART_7_CL_2_PT_I"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_MOTORCYCLE_STUNT_RIDING": {
+      "violation_id": "VIO_MOTORCYCLE_STUNT_RIDING",
+      "name_vi": "Điều khiển xe mô tô, xe gắn máy bằng tư thế hoặc thao tác nguy hiểm",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_STUNT_RIDING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_7_CL_9_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_OPERATE_UNROADWORTHY_VEHICLE": {
+      "violation_id": "VIO_OPERATE_UNROADWORTHY_VEHICLE",
+      "name_vi": "Đưa phương tiện không bảo đảm an toàn kỹ thuật tham gia giao thông",
+      "family": "vehicle_condition",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_UNROADWORTHY_CAR",
+        "RULE_UNROADWORTHY_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_13_CL_2_PT_A",
+        "ND_168_2024_ART_14_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE": {
+      "violation_id": "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE",
+      "name_vi": "Người đi bộ qua đường không đúng vị trí hoặc tín hiệu",
+      "family": "pedestrian_and_crossing",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_PEDESTRIAN_CROSSING"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_10_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_PHONE_USE_WHILE_DRIVING": {
+      "violation_id": "VIO_PHONE_USE_WHILE_DRIVING",
+      "name_vi": "Cầm và sử dụng điện thoại hoặc thiết bị điện tử khi phương tiện đang di chuyển",
+      "family": "driver_distraction",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_PHONE_USE_CAR",
+        "RULE_PHONE_USE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_H",
+        "ND_168_2024_ART_7_CL_4_PT_DD"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_RAIL_CROSSING_NONCOMPLIANCE": {
+      "violation_id": "VIO_RAIL_CROSSING_NONCOMPLIANCE",
+      "name_vi": "Không dừng hoặc quan sát đúng quy định tại đường ngang đường sắt",
+      "family": "intersection_and_right_of_way",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_RAIL_CROSSING_CAR",
+        "RULE_RAIL_CROSSING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_7_PT_B",
+        "ND_168_2024_ART_7_CL_7_PT_B"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED": {
+      "violation_id": "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED",
+      "name_vi": "Không mang theo giấy tờ phương tiện bắt buộc",
+      "family": "vehicle_documents",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_VEHICLE_DOC_NOT_CARRIED_CAR",
+        "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_18_CL_2_PT_A",
+        "ND_168_2024_ART_18_CL_3_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_REVERSING_IN_PROHIBITED_LOCATION": {
+      "violation_id": "VIO_REVERSING_IN_PROHIBITED_LOCATION",
+      "name_vi": "Lùi xe tại vị trí bị cấm",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_REVERSING_CAR_TUNNEL",
+        "RULE_REVERSING_CAR_EXPRESSWAY"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_D",
+        "ND_168_2024_ART_6_CL_10_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ROAD_MARKING_NONCOMPLIANCE": {
+      "violation_id": "VIO_ROAD_MARKING_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành vạch kẻ đường áp dụng",
+      "family": "road_sign_compliance",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_ROAD_MARKING_CAR",
+        "RULE_ROAD_MARKING_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_ROAD_SIGN_NONCOMPLIANCE": {
+      "violation_id": "VIO_ROAD_SIGN_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành biển báo hiệu đường bộ áp dụng",
+      "family": "road_sign_compliance",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_ROAD_SIGN_CAR",
+        "RULE_ROAD_SIGN_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_1_PT_A",
+        "ND_168_2024_ART_7_CL_1_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_SEATBELT_NONCOMPLIANCE": {
+      "violation_id": "VIO_SEATBELT_NONCOMPLIANCE",
+      "name_vi": "Không thắt dây đai an toàn tại chỗ có trang bị",
+      "family": "safety_equipment",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_SEATBELT_CAR_DRIVER",
+        "RULE_SEATBELT_CAR_PASSENGER"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_K",
+        "ND_168_2024_ART_6_CL_3_PT_L",
+        "ND_168_2024_ART_12_CL_4"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_SPEED_EXCEED_LIMIT": {
+      "violation_id": "VIO_SPEED_EXCEED_LIMIT",
+      "name_vi": "Điều khiển phương tiện vượt quá tốc độ giới hạn",
+      "family": "speed",
+      "status": "confirmed",
+      "rules_count": 7,
+      "rule_ids": [
+        "RULE_SPEED_CAR_TIER_01",
+        "RULE_SPEED_CAR_TIER_02",
+        "RULE_SPEED_CAR_TIER_03",
+        "RULE_SPEED_CAR_TIER_04",
+        "RULE_SPEED_MOTO_TIER_01",
+        "RULE_SPEED_MOTO_TIER_02",
+        "RULE_SPEED_MOTO_TIER_03"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_DD",
+        "ND_168_2024_ART_6_CL_6_PT_A",
+        "ND_168_2024_ART_6_CL_7_PT_A",
+        "ND_168_2024_ART_7_CL_2_PT_B",
+        "ND_168_2024_ART_7_CL_4_PT_A",
+        "ND_168_2024_ART_7_CL_8_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE": {
+      "violation_id": "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành hiệu lệnh người điều khiển giao thông",
+      "family": "traffic_signal",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_CONTROLLER_CAR",
+        "RULE_CONTROLLER_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_6_PT_B",
+        "ND_168_2024_ART_7_CL_5_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE": {
+      "violation_id": "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE",
+      "name_vi": "Không chấp hành tín hiệu đèn giao thông áp dụng",
+      "family": "traffic_signal",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_RED_SIGNAL_CAR",
+        "RULE_RED_SIGNAL_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_9_PT_B",
+        "ND_168_2024_ART_7_CL_7_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_UNSAFE_DOOR_OPENING": {
+      "violation_id": "VIO_UNSAFE_DOOR_OPENING",
+      "name_vi": "Mở cửa xe khi chưa dừng hoặc chưa bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_DOOR_OPENING_CAR"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_G"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_UNSAFE_FOLLOWING_DISTANCE": {
+      "violation_id": "VIO_UNSAFE_FOLLOWING_DISTANCE",
+      "name_vi": "Không giữ khoảng cách an toàn với xe phía trước",
+      "family": "speed",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_FOLLOWING_DISTANCE_CAR_NORMAL",
+        "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+        "RULE_FOLLOWING_DISTANCE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_L",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_UNSAFE_LANE_CHANGE": {
+      "violation_id": "VIO_UNSAFE_LANE_CHANGE",
+      "name_vi": "Chuyển làn không đúng nơi, không báo hiệu hoặc không an toàn",
+      "family": "lane_and_direction",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_LANE_CHANGE_CAR_NORMAL",
+        "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+        "RULE_LANE_CHANGE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_7_CL_1_PT_E"
+      ],
+      "temporal_relevance": true
+    },
+    "VIO_UNSAFE_REVERSING": {
+      "violation_id": "VIO_UNSAFE_REVERSING",
+      "name_vi": "Lùi xe không quan sát, không báo hiệu hoặc không an toàn",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 1,
+      "rule_ids": [
+        "RULE_UNSAFE_REVERSING_CAR"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_2_PT_C"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_UNSAFE_TURN_OR_NO_SIGNAL": {
+      "violation_id": "VIO_UNSAFE_TURN_OR_NO_SIGNAL",
+      "name_vi": "Chuyển hướng không báo hiệu hoặc không bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_TURN_CAR",
+        "RULE_TURN_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_C",
+        "ND_168_2024_ART_7_CL_2_PT_A"
+      ],
+      "temporal_relevance": false
+    },
+    "VIO_WRONG_DIRECTION": {
+      "violation_id": "VIO_WRONG_DIRECTION",
+      "name_vi": "Đi không đúng chiều được phép",
+      "family": "lane_and_direction",
+      "status": "confirmed",
+      "rules_count": 3,
+      "rule_ids": [
+        "RULE_WRONG_DIRECTION_CAR_NORMAL",
+        "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_7_PT_C",
+        "ND_168_2024_ART_6_CL_10_PT_A",
+        "ND_168_2024_ART_7_CL_6_PT_A"
+      ],
+      "temporal_relevance": true
+    },
+    "VIO_WRONG_LANE": {
+      "violation_id": "VIO_WRONG_LANE",
+      "name_vi": "Đi không đúng làn đường hoặc làn dành riêng",
+      "family": "lane_and_direction",
+      "status": "confirmed",
+      "rules_count": 2,
+      "rule_ids": [
+        "RULE_WRONG_LANE_CAR",
+        "RULE_WRONG_LANE_MOTO"
+      ],
+      "candidate_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_D",
+        "ND_168_2024_ART_7_CL_2_PT_G"
+      ],
+      "temporal_relevance": false
+    }
+  }
+}

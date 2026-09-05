@@ -1,0 +1,1904 @@
+{
+  "reconciliation_version": "0.1",
+  "timestamp": "2026-09-05T17:06:15.760759+00:00",
+  "status": "PASS",
+  "summary": {
+    "total_ontology_concepts": 44,
+    "covered_concepts": 44,
+    "fully_covered_concepts": 44,
+    "partially_covered_concepts": 0,
+    "uncovered_concepts": 0,
+    "out_of_scope_concepts": 0,
+    "total_rules": 104,
+    "total_penalty_versions": 106,
+    "total_license_point_rules": 10,
+    "provenance_matched_count": 106,
+    "provenance_missing_count": 0,
+    "temporal_aligned_count": 106,
+    "temporal_unaligned_count": 0
+  },
+  "concept_coverage": {
+    "VIO_CHILD_RESTRAINT_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không bảo đảm vị trí ngồi hoặc thiết bị an toàn cho trẻ em trên ô tô",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 4,
+      "rule_ids": [
+        "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+        "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT"
+      ]
+    },
+    "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE": {
+      "canonical_name_vi": "Điều khiển xe khi không có giấy phép lái xe bắt buộc",
+      "family": "driver_documents",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_LICENSE_MISSING_CAR",
+        "RULE_LICENSE_MISSING_MOTO_TIER_01",
+        "RULE_LICENSE_MISSING_MOTO_TIER_02"
+      ]
+    },
+    "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION": {
+      "canonical_name_vi": "Điều khiển phương tiện có nồng độ cồn",
+      "family": "alcohol_and_substances",
+      "status": "fully_covered",
+      "rules_count": 12,
+      "penalty_versions_count": 12,
+      "rule_ids": [
+        "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_03",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_03"
+      ]
+    },
+    "VIO_DRIVE_WITH_INVALID_LICENSE": {
+      "canonical_name_vi": "Điều khiển xe với giấy phép lái xe không còn hiệu lực",
+      "family": "driver_documents",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_LICENSE_INVALID_CAR",
+        "RULE_LICENSE_INVALID_MOTO"
+      ]
+    },
+    "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE": {
+      "canonical_name_vi": "Điều khiển phương tiện có chất ma túy hoặc chất kích thích bị cấm",
+      "family": "alcohol_and_substances",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_SUBSTANCE_CAR",
+        "RULE_SUBSTANCE_MOTO"
+      ]
+    },
+    "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS": {
+      "canonical_name_vi": "Điều khiển xe với hạng giấy phép không phù hợp",
+      "family": "driver_documents",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_LICENSE_WRONG_CLASS_CAR"
+      ]
+    },
+    "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE": {
+      "canonical_name_vi": "Chạy xe trên làn dừng khẩn cấp khi không có tình huống khẩn cấp",
+      "family": "lane_and_direction",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_EMERGENCY_LANE_CAR"
+      ]
+    },
+    "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD": {
+      "canonical_name_vi": "Không giảm tốc độ khi gặp tình huống nguy hiểm",
+      "family": "speed",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_REDUCE_SPEED_HAZARD_CAR",
+        "RULE_REDUCE_SPEED_HAZARD_MOTO"
+      ]
+    },
+    "VIO_FAIL_USE_REQUIRED_HEADLIGHTS": {
+      "canonical_name_vi": "Không bật đèn chiếu sáng khi pháp luật yêu cầu",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_HEADLIGHT_CAR",
+        "RULE_HEADLIGHT_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_AT_INTERSECTION": {
+      "canonical_name_vi": "Không nhường đường đúng quy tắc tại nơi giao nhau",
+      "family": "intersection_and_right_of_way",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_INTERSECTION_CAR",
+        "RULE_YIELD_INTERSECTION_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE": {
+      "canonical_name_vi": "Không nhường đường cho xe xin vượt khi đủ điều kiện",
+      "family": "overtaking",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_OVERTAKING_CAR",
+        "RULE_YIELD_OVERTAKING_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_TO_PEDESTRIAN": {
+      "canonical_name_vi": "Không giảm tốc hoặc nhường người đi bộ qua đường",
+      "family": "pedestrian_and_crossing",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_PEDESTRIAN_CAR",
+        "RULE_YIELD_PEDESTRIAN_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE": {
+      "canonical_name_vi": "Không nhường đường cho xe ưu tiên đang phát tín hiệu",
+      "family": "intersection_and_right_of_way",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_PRIORITY_CAR",
+        "RULE_YIELD_PRIORITY_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING": {
+      "canonical_name_vi": "Không giảm tốc hoặc nhường đường khi tránh xe ngược chiều",
+      "family": "intersection_and_right_of_way",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_ONCOMING_CAR",
+        "RULE_YIELD_ONCOMING_MOTO"
+      ]
+    },
+    "VIO_FAIL_YIELD_WHEN_TURNING": {
+      "canonical_name_vi": "Không nhường đường khi chuyển hướng",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_YIELD_TURNING_CAR",
+        "RULE_YIELD_TURNING_MOTO"
+      ]
+    },
+    "VIO_ILLEGAL_OVERTAKE": {
+      "canonical_name_vi": "Vượt xe không đúng bên hoặc khi không đủ điều kiện",
+      "family": "overtaking",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_OVERTAKE_CAR",
+        "RULE_OVERTAKE_MOTO"
+      ]
+    },
+    "VIO_ILLEGAL_PARKING": {
+      "canonical_name_vi": "Đỗ xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_PARKING_CAR_NORMAL",
+        "RULE_PARKING_CAR_EXPRESSWAY",
+        "RULE_PARKING_MOTO"
+      ]
+    },
+    "VIO_ILLEGAL_STOPPING": {
+      "canonical_name_vi": "Dừng xe tại vị trí hoặc theo cách không được phép",
+      "family": "stopping_and_parking",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_STOPPING_CAR_NORMAL",
+        "RULE_STOPPING_CAR_EXPRESSWAY",
+        "RULE_STOPPING_MOTO"
+      ]
+    },
+    "VIO_ILLEGAL_U_TURN": {
+      "canonical_name_vi": "Quay đầu xe tại nơi không được phép",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_U_TURN_CAR_NORMAL",
+        "RULE_U_TURN_CAR_EXPRESSWAY",
+        "RULE_U_TURN_MOTO"
+      ]
+    },
+    "VIO_IMPROPER_HIGH_BEAM_USE": {
+      "canonical_name_vi": "Không chuyển sang đèn chiếu gần khi được yêu cầu",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_HIGH_BEAM_CAR",
+        "RULE_HIGH_BEAM_MOTO"
+      ]
+    },
+    "VIO_IMPROPER_HORN_USE": {
+      "canonical_name_vi": "Sử dụng còi không đúng mục đích, thời gian hoặc âm lượng",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_HORN_CAR",
+        "RULE_HORN_MOTO"
+      ]
+    },
+    "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED": {
+      "canonical_name_vi": "Che lấp, sửa đổi hoặc gắn biển số không đúng quy định",
+      "family": "vehicle_condition",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_LICENSE_PLATE_OBSCURED_CAR",
+        "RULE_LICENSE_PLATE_OBSCURED_MOTO"
+      ]
+    },
+    "VIO_MOTORCYCLE_EXCESS_PASSENGERS": {
+      "canonical_name_vi": "Chở quá số người cho phép trên xe mô tô hoặc xe gắn máy",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_EXCESS_PASSENGERS_MOTO_02",
+        "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS"
+      ]
+    },
+    "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không đội mũ bảo hiểm đạt chuẩn hoặc không cài quai đúng quy cách",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_HELMET_MOTO_RIDER",
+        "RULE_HELMET_MOTO_PASSENGER"
+      ]
+    },
+    "VIO_MOTORCYCLE_STUNT_RIDING": {
+      "canonical_name_vi": "Điều khiển xe mô tô, xe gắn máy bằng tư thế hoặc thao tác nguy hiểm",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_STUNT_RIDING_MOTO"
+      ]
+    },
+    "VIO_OPERATE_UNROADWORTHY_VEHICLE": {
+      "canonical_name_vi": "Đưa phương tiện không bảo đảm an toàn kỹ thuật tham gia giao thông",
+      "family": "vehicle_condition",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_UNROADWORTHY_CAR",
+        "RULE_UNROADWORTHY_MOTO"
+      ]
+    },
+    "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE": {
+      "canonical_name_vi": "Người đi bộ qua đường không đúng vị trí hoặc tín hiệu",
+      "family": "pedestrian_and_crossing",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_PEDESTRIAN_CROSSING"
+      ]
+    },
+    "VIO_PHONE_USE_WHILE_DRIVING": {
+      "canonical_name_vi": "Cầm và sử dụng điện thoại hoặc thiết bị điện tử khi phương tiện đang di chuyển",
+      "family": "driver_distraction",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_PHONE_USE_CAR",
+        "RULE_PHONE_USE_MOTO"
+      ]
+    },
+    "VIO_RAIL_CROSSING_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không dừng hoặc quan sát đúng quy định tại đường ngang đường sắt",
+      "family": "intersection_and_right_of_way",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_RAIL_CROSSING_CAR",
+        "RULE_RAIL_CROSSING_MOTO"
+      ]
+    },
+    "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED": {
+      "canonical_name_vi": "Không mang theo giấy tờ phương tiện bắt buộc",
+      "family": "vehicle_documents",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_VEHICLE_DOC_NOT_CARRIED_CAR",
+        "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO"
+      ]
+    },
+    "VIO_REVERSING_IN_PROHIBITED_LOCATION": {
+      "canonical_name_vi": "Lùi xe tại vị trí bị cấm",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_REVERSING_CAR_TUNNEL",
+        "RULE_REVERSING_CAR_EXPRESSWAY"
+      ]
+    },
+    "VIO_ROAD_MARKING_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không chấp hành vạch kẻ đường áp dụng",
+      "family": "road_sign_compliance",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_ROAD_MARKING_CAR",
+        "RULE_ROAD_MARKING_MOTO"
+      ]
+    },
+    "VIO_ROAD_SIGN_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không chấp hành biển báo hiệu đường bộ áp dụng",
+      "family": "road_sign_compliance",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_ROAD_SIGN_CAR",
+        "RULE_ROAD_SIGN_MOTO"
+      ]
+    },
+    "VIO_SEATBELT_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không thắt dây đai an toàn tại chỗ có trang bị",
+      "family": "safety_equipment",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_SEATBELT_CAR_DRIVER",
+        "RULE_SEATBELT_CAR_PASSENGER"
+      ]
+    },
+    "VIO_SPEED_EXCEED_LIMIT": {
+      "canonical_name_vi": "Điều khiển phương tiện vượt quá tốc độ giới hạn",
+      "family": "speed",
+      "status": "fully_covered",
+      "rules_count": 7,
+      "penalty_versions_count": 7,
+      "rule_ids": [
+        "RULE_SPEED_CAR_TIER_01",
+        "RULE_SPEED_CAR_TIER_02",
+        "RULE_SPEED_CAR_TIER_03",
+        "RULE_SPEED_CAR_TIER_04",
+        "RULE_SPEED_MOTO_TIER_01",
+        "RULE_SPEED_MOTO_TIER_02",
+        "RULE_SPEED_MOTO_TIER_03"
+      ]
+    },
+    "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không chấp hành hiệu lệnh người điều khiển giao thông",
+      "family": "traffic_signal",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_CONTROLLER_CAR",
+        "RULE_CONTROLLER_MOTO"
+      ]
+    },
+    "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE": {
+      "canonical_name_vi": "Không chấp hành tín hiệu đèn giao thông áp dụng",
+      "family": "traffic_signal",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_RED_SIGNAL_CAR",
+        "RULE_RED_SIGNAL_MOTO"
+      ]
+    },
+    "VIO_UNSAFE_DOOR_OPENING": {
+      "canonical_name_vi": "Mở cửa xe khi chưa dừng hoặc chưa bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_DOOR_OPENING_CAR"
+      ]
+    },
+    "VIO_UNSAFE_FOLLOWING_DISTANCE": {
+      "canonical_name_vi": "Không giữ khoảng cách an toàn với xe phía trước",
+      "family": "speed",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_FOLLOWING_DISTANCE_CAR_NORMAL",
+        "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+        "RULE_FOLLOWING_DISTANCE_MOTO"
+      ]
+    },
+    "VIO_UNSAFE_LANE_CHANGE": {
+      "canonical_name_vi": "Chuyển làn không đúng nơi, không báo hiệu hoặc không an toàn",
+      "family": "lane_and_direction",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_LANE_CHANGE_CAR_NORMAL",
+        "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+        "RULE_LANE_CHANGE_MOTO"
+      ]
+    },
+    "VIO_UNSAFE_REVERSING": {
+      "canonical_name_vi": "Lùi xe không quan sát, không báo hiệu hoặc không an toàn",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 1,
+      "penalty_versions_count": 1,
+      "rule_ids": [
+        "RULE_UNSAFE_REVERSING_CAR"
+      ]
+    },
+    "VIO_UNSAFE_TURN_OR_NO_SIGNAL": {
+      "canonical_name_vi": "Chuyển hướng không báo hiệu hoặc không bảo đảm an toàn",
+      "family": "special_maneuvers",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_TURN_CAR",
+        "RULE_TURN_MOTO"
+      ]
+    },
+    "VIO_WRONG_DIRECTION": {
+      "canonical_name_vi": "Đi không đúng chiều được phép",
+      "family": "lane_and_direction",
+      "status": "fully_covered",
+      "rules_count": 3,
+      "penalty_versions_count": 3,
+      "rule_ids": [
+        "RULE_WRONG_DIRECTION_CAR_NORMAL",
+        "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_MOTO"
+      ]
+    },
+    "VIO_WRONG_LANE": {
+      "canonical_name_vi": "Đi không đúng làn đường hoặc làn dành riêng",
+      "family": "lane_and_direction",
+      "status": "fully_covered",
+      "rules_count": 2,
+      "penalty_versions_count": 2,
+      "rule_ids": [
+        "RULE_WRONG_LANE_CAR",
+        "RULE_WRONG_LANE_MOTO"
+      ]
+    }
+  },
+  "provenance_audit": [
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_01_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_01",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_02_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_02",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_03_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_03",
+      "provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_04_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_04",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_01_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_01",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_02_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_02",
+      "provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_03_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_03",
+      "provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+      "provision_id": "ND_168_2024_ART_6_CL_6_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+      "provision_id": "ND_168_2024_ART_6_CL_9_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+      "provision_id": "ND_168_2024_ART_6_CL_11_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+      "provision_id": "ND_168_2024_ART_6_CL_6_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+      "provision_id": "ND_168_2024_ART_6_CL_9_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+      "provision_id": "ND_168_2024_ART_6_CL_11_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+      "provision_id": "ND_168_2024_ART_7_CL_6_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+      "provision_id": "ND_168_2024_ART_7_CL_8_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_03",
+      "provision_id": "ND_168_2024_ART_7_CL_10",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+      "provision_id": "ND_168_2024_ART_7_CL_6_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+      "provision_id": "ND_168_2024_ART_7_CL_8_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_03",
+      "provision_id": "ND_168_2024_ART_7_CL_10",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SUBSTANCE_CAR_V1",
+      "rule_id": "RULE_SUBSTANCE_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_11_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SUBSTANCE_MOTO_V1",
+      "rule_id": "RULE_SUBSTANCE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_9_PT_E",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_RED_SIGNAL_CAR_V1",
+      "rule_id": "RULE_RED_SIGNAL_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_9_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_RED_SIGNAL_MOTO_V1",
+      "rule_id": "RULE_RED_SIGNAL_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_7_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CONTROLLER_CAR_V1",
+      "rule_id": "RULE_CONTROLLER_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_6_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CONTROLLER_MOTO_V1",
+      "rule_id": "RULE_CONTROLLER_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_5_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PHONE_USE_CAR_V1",
+      "rule_id": "RULE_PHONE_USE_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_H",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PHONE_USE_MOTO_V1",
+      "rule_id": "RULE_PHONE_USE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_4_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT_V1",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_M",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT_V2",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+      "provision_id": "ND_238_2026_ART_2_CL_1",
+      "document_id": "ND_238_2026",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT_V1",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_M",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT_V2",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT",
+      "provision_id": "ND_238_2026_ART_2_CL_2",
+      "document_id": "ND_238_2026",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SEATBELT_CAR_DRIVER_V1",
+      "rule_id": "RULE_SEATBELT_CAR_DRIVER",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_K",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_SEATBELT_CAR_PASSENGER_V1",
+      "rule_id": "RULE_SEATBELT_CAR_PASSENGER",
+      "provision_id": "ND_168_2024_ART_12_CL_4",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HELMET_MOTO_RIDER_V1",
+      "rule_id": "RULE_HELMET_MOTO_RIDER",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_I",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HELMET_MOTO_PASSENGER_V1",
+      "rule_id": "RULE_HELMET_MOTO_PASSENGER",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_H",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_CAR_NORMAL_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_10_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_MOTO_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_6_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_WRONG_LANE_CAR_V1",
+      "rule_id": "RULE_WRONG_LANE_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_WRONG_LANE_MOTO_V1",
+      "rule_id": "RULE_WRONG_LANE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_CAR_NORMAL_V1",
+      "rule_id": "RULE_STOPPING_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_2_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_STOPPING_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_MOTO_V1",
+      "rule_id": "RULE_STOPPING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PARKING_CAR_NORMAL_V1",
+      "rule_id": "RULE_PARKING_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_E",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PARKING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_PARKING_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PARKING_MOTO_V1",
+      "rule_id": "RULE_PARKING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_OVERTAKE_CAR_V1",
+      "rule_id": "RULE_OVERTAKE_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_OVERTAKE_MOTO_V1",
+      "rule_id": "RULE_OVERTAKE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_3_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_CAR_NORMAL_V1",
+      "rule_id": "RULE_U_TURN_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_I",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_U_TURN_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_10_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_MOTO_V1",
+      "rule_id": "RULE_U_TURN_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_E",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_CAR_NORMAL_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_L",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_MOTO_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_CAR_NORMAL_V1",
+      "rule_id": "RULE_LANE_CHANGE_CAR_NORMAL",
+      "provision_id": "ND_168_2024_ART_6_CL_2_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_MOTO_V1",
+      "rule_id": "RULE_LANE_CHANGE_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_E",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_REVERSING_CAR_TUNNEL_V1",
+      "rule_id": "RULE_REVERSING_CAR_TUNNEL",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_REVERSING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_REVERSING_CAR_EXPRESSWAY",
+      "provision_id": "ND_168_2024_ART_6_CL_10_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_UNSAFE_REVERSING_CAR_V1",
+      "rule_id": "RULE_UNSAFE_REVERSING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_2_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_TURN_CAR_V1",
+      "rule_id": "RULE_TURN_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_TURN_MOTO_V1",
+      "rule_id": "RULE_TURN_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HEADLIGHT_CAR_V1",
+      "rule_id": "RULE_HEADLIGHT_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HEADLIGHT_MOTO_V1",
+      "rule_id": "RULE_HEADLIGHT_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HIGH_BEAM_CAR_V1",
+      "rule_id": "RULE_HIGH_BEAM_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HIGH_BEAM_MOTO_V1",
+      "rule_id": "RULE_HIGH_BEAM_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_H",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HORN_CAR_V1",
+      "rule_id": "RULE_HORN_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_1_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_HORN_MOTO_V1",
+      "rule_id": "RULE_HORN_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_DOOR_OPENING_CAR_V1",
+      "rule_id": "RULE_DOOR_OPENING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_CAR_V1",
+      "rule_id": "RULE_LICENSE_MISSING_CAR",
+      "provision_id": "ND_168_2024_ART_18_CL_8_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_MOTO_TIER_01_V1",
+      "rule_id": "RULE_LICENSE_MISSING_MOTO_TIER_01",
+      "provision_id": "ND_168_2024_ART_18_CL_5_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_MOTO_TIER_02_V1",
+      "rule_id": "RULE_LICENSE_MISSING_MOTO_TIER_02",
+      "provision_id": "ND_168_2024_ART_18_CL_7_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_INVALID_CAR_V1",
+      "rule_id": "RULE_LICENSE_INVALID_CAR",
+      "provision_id": "ND_168_2024_ART_18_CL_8_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_INVALID_MOTO_V1",
+      "rule_id": "RULE_LICENSE_INVALID_MOTO",
+      "provision_id": "ND_168_2024_ART_18_CL_5_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_WRONG_CLASS_CAR_V1",
+      "rule_id": "RULE_LICENSE_WRONG_CLASS_CAR",
+      "provision_id": "ND_168_2024_ART_18_CL_8_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_PLATE_OBSCURED_CAR_V1",
+      "rule_id": "RULE_LICENSE_PLATE_OBSCURED_CAR",
+      "provision_id": "ND_168_2024_ART_13_CL_8_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_PLATE_OBSCURED_MOTO_V1",
+      "rule_id": "RULE_LICENSE_PLATE_OBSCURED_MOTO",
+      "provision_id": "ND_168_2024_ART_14_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_EXCESS_PASSENGERS_MOTO_02_V1",
+      "rule_id": "RULE_EXCESS_PASSENGERS_MOTO_02",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS_V1",
+      "rule_id": "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS",
+      "provision_id": "ND_168_2024_ART_7_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_STUNT_RIDING_MOTO_V1",
+      "rule_id": "RULE_STUNT_RIDING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_9_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_UNROADWORTHY_CAR_V1",
+      "rule_id": "RULE_UNROADWORTHY_CAR",
+      "provision_id": "ND_168_2024_ART_13_CL_2_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_UNROADWORTHY_MOTO_V1",
+      "rule_id": "RULE_UNROADWORTHY_MOTO",
+      "provision_id": "ND_168_2024_ART_14_CL_1_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_PEDESTRIAN_CROSSING_V1",
+      "rule_id": "RULE_PEDESTRIAN_CROSSING",
+      "provision_id": "ND_168_2024_ART_10_CL_1_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_RAIL_CROSSING_CAR_V1",
+      "rule_id": "RULE_RAIL_CROSSING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_RAIL_CROSSING_MOTO_V1",
+      "rule_id": "RULE_RAIL_CROSSING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_7_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_EMERGENCY_LANE_CAR_V1",
+      "rule_id": "RULE_EMERGENCY_LANE_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_G",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PEDESTRIAN_CAR_V1",
+      "rule_id": "RULE_YIELD_PEDESTRIAN_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_2_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PEDESTRIAN_MOTO_V1",
+      "rule_id": "RULE_YIELD_PEDESTRIAN_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PRIORITY_CAR_V1",
+      "rule_id": "RULE_YIELD_PRIORITY_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_I",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PRIORITY_MOTO_V1",
+      "rule_id": "RULE_YIELD_PRIORITY_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_5_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_INTERSECTION_CAR_V1",
+      "rule_id": "RULE_YIELD_INTERSECTION_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_INTERSECTION_MOTO_V1",
+      "rule_id": "RULE_YIELD_INTERSECTION_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_DD",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_ONCOMING_CAR_V1",
+      "rule_id": "RULE_YIELD_ONCOMING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_ONCOMING_MOTO_V1",
+      "rule_id": "RULE_YIELD_ONCOMING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_TURNING_CAR_V1",
+      "rule_id": "RULE_YIELD_TURNING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_TURNING_MOTO_V1",
+      "rule_id": "RULE_YIELD_TURNING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_OVERTAKING_CAR_V1",
+      "rule_id": "RULE_YIELD_OVERTAKING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_4_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_YIELD_OVERTAKING_MOTO_V1",
+      "rule_id": "RULE_YIELD_OVERTAKING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_3_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_REDUCE_SPEED_HAZARD_CAR_V1",
+      "rule_id": "RULE_REDUCE_SPEED_HAZARD_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_REDUCE_SPEED_HAZARD_MOTO_V1",
+      "rule_id": "RULE_REDUCE_SPEED_HAZARD_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ROAD_SIGN_CAR_V1",
+      "rule_id": "RULE_ROAD_SIGN_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_1_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ROAD_SIGN_MOTO_V1",
+      "rule_id": "RULE_ROAD_SIGN_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ROAD_MARKING_CAR_V1",
+      "rule_id": "RULE_ROAD_MARKING_CAR",
+      "provision_id": "ND_168_2024_ART_6_CL_1_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_ROAD_MARKING_MOTO_V1",
+      "rule_id": "RULE_ROAD_MARKING_MOTO",
+      "provision_id": "ND_168_2024_ART_7_CL_1",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_VEHICLE_DOC_NOT_CARRIED_CAR_V1",
+      "rule_id": "RULE_VEHICLE_DOC_NOT_CARRIED_CAR",
+      "provision_id": "ND_168_2024_ART_18_CL_3_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    },
+    {
+      "rule_version_id": "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO_V1",
+      "rule_id": "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO",
+      "provision_id": "ND_168_2024_ART_18_CL_2_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_found": true
+    }
+  ],
+  "temporal_audit": [
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_01_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_02_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_03_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_CAR_TIER_04_V1",
+      "rule_id": "RULE_SPEED_CAR_TIER_04",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_01_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_02_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_03_V1",
+      "rule_id": "RULE_SPEED_MOTO_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BREATH_MOTO_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_01_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_02_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_03_V1",
+      "rule_id": "RULE_ALCOHOL_BLOOD_MOTO_TIER_03",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SUBSTANCE_CAR_V1",
+      "rule_id": "RULE_SUBSTANCE_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SUBSTANCE_MOTO_V1",
+      "rule_id": "RULE_SUBSTANCE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_RED_SIGNAL_CAR_V1",
+      "rule_id": "RULE_RED_SIGNAL_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_RED_SIGNAL_MOTO_V1",
+      "rule_id": "RULE_RED_SIGNAL_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CONTROLLER_CAR_V1",
+      "rule_id": "RULE_CONTROLLER_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CONTROLLER_MOTO_V1",
+      "rule_id": "RULE_CONTROLLER_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PHONE_USE_CAR_V1",
+      "rule_id": "RULE_PHONE_USE_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PHONE_USE_MOTO_V1",
+      "rule_id": "RULE_PHONE_USE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT_V1",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT_V2",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_RESTRAINT",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT_V1",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT_V2",
+      "rule_id": "RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SEATBELT_CAR_DRIVER_V1",
+      "rule_id": "RULE_SEATBELT_CAR_DRIVER",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_SEATBELT_CAR_PASSENGER_V1",
+      "rule_id": "RULE_SEATBELT_CAR_PASSENGER",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HELMET_MOTO_RIDER_V1",
+      "rule_id": "RULE_HELMET_MOTO_RIDER",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HELMET_MOTO_PASSENGER_V1",
+      "rule_id": "RULE_HELMET_MOTO_PASSENGER",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_CAR_NORMAL_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_WRONG_DIRECTION_MOTO_V1",
+      "rule_id": "RULE_WRONG_DIRECTION_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_WRONG_LANE_CAR_V1",
+      "rule_id": "RULE_WRONG_LANE_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_WRONG_LANE_MOTO_V1",
+      "rule_id": "RULE_WRONG_LANE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_CAR_NORMAL_V1",
+      "rule_id": "RULE_STOPPING_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_STOPPING_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_STOPPING_MOTO_V1",
+      "rule_id": "RULE_STOPPING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PARKING_CAR_NORMAL_V1",
+      "rule_id": "RULE_PARKING_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PARKING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_PARKING_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PARKING_MOTO_V1",
+      "rule_id": "RULE_PARKING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_OVERTAKE_CAR_V1",
+      "rule_id": "RULE_OVERTAKE_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_OVERTAKE_MOTO_V1",
+      "rule_id": "RULE_OVERTAKE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_CAR_NORMAL_V1",
+      "rule_id": "RULE_U_TURN_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_U_TURN_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_U_TURN_MOTO_V1",
+      "rule_id": "RULE_U_TURN_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_CAR_NORMAL_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_FOLLOWING_DISTANCE_MOTO_V1",
+      "rule_id": "RULE_FOLLOWING_DISTANCE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_CAR_NORMAL_V1",
+      "rule_id": "RULE_LANE_CHANGE_CAR_NORMAL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LANE_CHANGE_MOTO_V1",
+      "rule_id": "RULE_LANE_CHANGE_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_REVERSING_CAR_TUNNEL_V1",
+      "rule_id": "RULE_REVERSING_CAR_TUNNEL",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_REVERSING_CAR_EXPRESSWAY_V1",
+      "rule_id": "RULE_REVERSING_CAR_EXPRESSWAY",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_UNSAFE_REVERSING_CAR_V1",
+      "rule_id": "RULE_UNSAFE_REVERSING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_TURN_CAR_V1",
+      "rule_id": "RULE_TURN_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_TURN_MOTO_V1",
+      "rule_id": "RULE_TURN_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HEADLIGHT_CAR_V1",
+      "rule_id": "RULE_HEADLIGHT_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HEADLIGHT_MOTO_V1",
+      "rule_id": "RULE_HEADLIGHT_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HIGH_BEAM_CAR_V1",
+      "rule_id": "RULE_HIGH_BEAM_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HIGH_BEAM_MOTO_V1",
+      "rule_id": "RULE_HIGH_BEAM_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HORN_CAR_V1",
+      "rule_id": "RULE_HORN_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_HORN_MOTO_V1",
+      "rule_id": "RULE_HORN_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_DOOR_OPENING_CAR_V1",
+      "rule_id": "RULE_DOOR_OPENING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_CAR_V1",
+      "rule_id": "RULE_LICENSE_MISSING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_MOTO_TIER_01_V1",
+      "rule_id": "RULE_LICENSE_MISSING_MOTO_TIER_01",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_MISSING_MOTO_TIER_02_V1",
+      "rule_id": "RULE_LICENSE_MISSING_MOTO_TIER_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_INVALID_CAR_V1",
+      "rule_id": "RULE_LICENSE_INVALID_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_INVALID_MOTO_V1",
+      "rule_id": "RULE_LICENSE_INVALID_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_WRONG_CLASS_CAR_V1",
+      "rule_id": "RULE_LICENSE_WRONG_CLASS_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_PLATE_OBSCURED_CAR_V1",
+      "rule_id": "RULE_LICENSE_PLATE_OBSCURED_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_LICENSE_PLATE_OBSCURED_MOTO_V1",
+      "rule_id": "RULE_LICENSE_PLATE_OBSCURED_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_EXCESS_PASSENGERS_MOTO_02_V1",
+      "rule_id": "RULE_EXCESS_PASSENGERS_MOTO_02",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS_V1",
+      "rule_id": "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_STUNT_RIDING_MOTO_V1",
+      "rule_id": "RULE_STUNT_RIDING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_UNROADWORTHY_CAR_V1",
+      "rule_id": "RULE_UNROADWORTHY_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_UNROADWORTHY_MOTO_V1",
+      "rule_id": "RULE_UNROADWORTHY_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_PEDESTRIAN_CROSSING_V1",
+      "rule_id": "RULE_PEDESTRIAN_CROSSING",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_RAIL_CROSSING_CAR_V1",
+      "rule_id": "RULE_RAIL_CROSSING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_RAIL_CROSSING_MOTO_V1",
+      "rule_id": "RULE_RAIL_CROSSING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_EMERGENCY_LANE_CAR_V1",
+      "rule_id": "RULE_EMERGENCY_LANE_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PEDESTRIAN_CAR_V1",
+      "rule_id": "RULE_YIELD_PEDESTRIAN_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PEDESTRIAN_MOTO_V1",
+      "rule_id": "RULE_YIELD_PEDESTRIAN_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PRIORITY_CAR_V1",
+      "rule_id": "RULE_YIELD_PRIORITY_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_PRIORITY_MOTO_V1",
+      "rule_id": "RULE_YIELD_PRIORITY_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_INTERSECTION_CAR_V1",
+      "rule_id": "RULE_YIELD_INTERSECTION_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_INTERSECTION_MOTO_V1",
+      "rule_id": "RULE_YIELD_INTERSECTION_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_ONCOMING_CAR_V1",
+      "rule_id": "RULE_YIELD_ONCOMING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_ONCOMING_MOTO_V1",
+      "rule_id": "RULE_YIELD_ONCOMING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_TURNING_CAR_V1",
+      "rule_id": "RULE_YIELD_TURNING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_TURNING_MOTO_V1",
+      "rule_id": "RULE_YIELD_TURNING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_OVERTAKING_CAR_V1",
+      "rule_id": "RULE_YIELD_OVERTAKING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_YIELD_OVERTAKING_MOTO_V1",
+      "rule_id": "RULE_YIELD_OVERTAKING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_REDUCE_SPEED_HAZARD_CAR_V1",
+      "rule_id": "RULE_REDUCE_SPEED_HAZARD_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_REDUCE_SPEED_HAZARD_MOTO_V1",
+      "rule_id": "RULE_REDUCE_SPEED_HAZARD_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ROAD_SIGN_CAR_V1",
+      "rule_id": "RULE_ROAD_SIGN_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ROAD_SIGN_MOTO_V1",
+      "rule_id": "RULE_ROAD_SIGN_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ROAD_MARKING_CAR_V1",
+      "rule_id": "RULE_ROAD_MARKING_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_ROAD_MARKING_MOTO_V1",
+      "rule_id": "RULE_ROAD_MARKING_MOTO",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_VEHICLE_DOC_NOT_CARRIED_CAR_V1",
+      "rule_id": "RULE_VEHICLE_DOC_NOT_CARRIED_CAR",
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "rule_version_id": "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO_V1",
+      "rule_id": "RULE_VEHICLE_DOC_NOT_CARRIED_MOTO",
+      "aligned": true,
+      "reason": null
+    }
+  ]
+}

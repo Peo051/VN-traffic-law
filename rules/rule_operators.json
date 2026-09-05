@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ViTrafficLaw Rule Condition DSL Operators",
+  "version": "0.1",
+  "logical_operators": {
+    "all": {
+      "description": "True if and only if all sub-conditions evaluate to TRUE. If any sub-condition is FALSE, returns FALSE. Otherwise if any is UNKNOWN, returns UNKNOWN."
+    },
+    "any": {
+      "description": "True if at least one sub-condition evaluates to TRUE. If all are FALSE, returns FALSE. Otherwise if any is UNKNOWN, returns UNKNOWN."
+    },
+    "not": {
+      "description": "Inverts the truth value: TRUE -> FALSE, FALSE -> TRUE, UNKNOWN -> UNKNOWN."
+    }
+  },
+  "comparison_operators": {
+    "eq": { "description": "Equal to specified value" },
+    "neq": { "description": "Not equal to specified value" },
+    "gt": { "description": "Greater than specified numeric value" },
+    "gte": { "description": "Greater than or equal to specified numeric value" },
+    "lt": { "description": "Less than specified numeric value" },
+    "lte": { "description": "Less than or equal to specified numeric value" },
+    "in": { "description": "Value is contained in specified list" },
+    "not_in": { "description": "Value is not contained in specified list" },
+    "exists": { "description": "Fact is present and not null in case facts" },
+    "not_exists": { "description": "Fact is not present or is null in case facts" },
+    "between": { "description": "Numeric value is within [min, max] range inclusive" }
+  }
+}
