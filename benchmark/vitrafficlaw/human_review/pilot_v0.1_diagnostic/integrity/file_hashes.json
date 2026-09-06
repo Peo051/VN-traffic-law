@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "source_filename": "R01_reviewed.jsonl",
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_first_pass.jsonl",
+      "bytes": 71444,
+      "sha256": "55b21d9cda6ff46d2cc197646741679bf0ff02d68228e58f9d120f051f66b019",
+      "line_count": 25,
+      "status": "already_imported",
+      "hash_preserved": true,
+      "role": "R01_first_pass"
+    },
+    {
+      "source_filename": "R01_review_summary.md",
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_review_summary.md",
+      "bytes": 43072,
+      "sha256": "9871235d217a20fdcdd0592f578823390c5e68d4893f09d6fc7dff7453501e43",
+      "line_count": 476,
+      "status": "already_imported",
+      "hash_preserved": true,
+      "role": "R01_summary"
+    },
+    {
+      "source_filename": "R02_filled.jsonl",
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R02/R02_candidate_first_pass.jsonl",
+      "bytes": 76979,
+      "sha256": "8afacca20100802bb5173b903d8f3245e147f1f5ff3855d330f4aa5d9d7c79cd",
+      "line_count": 25,
+      "status": "already_imported",
+      "hash_preserved": true,
+      "role": "R02_candidate_first_pass"
+    },
+    {
+      "source_filename": "r02.txt",
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/conflicting_artifacts/R02/R02_alternate_version.txt",
+      "bytes": 62624,
+      "sha256": "e53f57bb2a7f854bb5fc334e3b8fc5b23e5f48d5903932ffacff79a6683b0d7b",
+      "line_count": 25,
+      "status": "already_imported",
+      "hash_preserved": true,
+      "role": "R02_alternate"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "pilot_version": "0.1-diagnostic",
+  "guideline_version": "0.1",
+  "repository_source_commit": "798e0f352add397707fc1491451baf80636a9a63",
+  "raw_annotations": {
+    "R01": {
+      "role": "candidate_first_pass",
+      "authoritative_status": "candidate",
+      "record_count": 25,
+      "file": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_first_pass.jsonl",
+      "sha256": "55b21d9cda6ff46d2cc197646741679bf0ff02d68228e58f9d120f051f66b019",
+      "original_filename": "R01_reviewed.jsonl"
+    },
+    "R02": {
+      "role": "candidate_first_pass",
+      "authoritative_status": "unresolved",
+      "record_count": 25,
+      "file": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R02/R02_candidate_first_pass.jsonl",
+      "sha256": "8afacca20100802bb5173b903d8f3245e147f1f5ff3855d330f4aa5d9d7c79cd",
+      "original_filename": "R02_filled.jsonl"
+    }
+  },
+  "conflicting_artifacts": [
+    {
+      "reviewer_id": "R02",
+      "file": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/conflicting_artifacts/R02/R02_alternate_version.txt",
+      "sha256": "e53f57bb2a7f854bb5fc334e3b8fc5b23e5f48d5903932ffacff79a6683b0d7b",
+      "relationship": "alternate_or_derivative_version",
+      "authority_status": "unresolved"
+    }
+  ],
+  "case_alignment": {
+    "shared": 25,
+    "r01_only": [],
+    "r02_only": [],
+    "pilot_case_alignment": "PASS"
+  },
+  "human_gold_count": 0,
+  "status": "diagnostic_raw_evidence"
+}
