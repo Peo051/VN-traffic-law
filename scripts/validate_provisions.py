@@ -40,6 +40,9 @@ TEMPORAL_CHECKS = [
     ("LAW_35_2024_ART_50", "2024-10-01", "document_effective_exception"),
     ("LAW_35_2024_ART_84_CL_1", "2024-10-01", "document_effective_exception"),
     ("LAW_118_2025_ART_7_CL_20_PT_A", "2026-01-01", "document_effective_exception"),
+    ("ND_168_2024_ART_6_CL_3_PT_M", "2026-01-01", "document_effective_exception"),
+    ("ND_168_2024_ART_26_CL_4_PT_E", "2026-01-01", "document_effective_exception"),
+    ("ND_168_2024_ART_27_CL_1_PT_B", "2026-01-01", "document_effective_exception"),
 ]
 
 

@@ -69,6 +69,26 @@ def test_law_35_effective_exception_targets():
     # Ensure effective_from 2024-10-01 is NOT applied to main law or whole article 85
     assert law_35.get("effective_from") != "2024-10-01"
 
+def test_nd_168_effective_exceptions():
+    data = get_registry()
+    doc_map = {d["document_id"]: d for d in data["documents"]}
+    nd_168 = doc_map.get("ND_168_2024")
+    assert nd_168 is not None
+    assert nd_168.get("effective_from") == "2025-01-01"
+
+    exceptions = nd_168.get("effective_exceptions", [])
+    assert len(exceptions) == 1
+
+    exc = exceptions[0]
+    assert exc.get("effective_from") == "2026-01-01"
+    assert exc.get("basis") == {"article": 53, "clause": 2}
+
+    targets = exc.get("targets", [])
+    assert len(targets) == 3
+    assert targets[0] == {"article": 6, "clause": 3, "points": ["m"]}
+    assert targets[1] == {"article": 26, "clause": 4, "points": ["e"]}
+    assert targets[2] == {"article": 27, "clause": 1, "points": ["b"]}
+
 def test_law_112_integrity_and_relationships():
     data = get_registry()
     doc_map = {d["document_id"]: d for d in data["documents"]}

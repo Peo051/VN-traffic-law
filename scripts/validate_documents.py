@@ -58,6 +58,13 @@ def validate_documents():
 
     # Regression verification anchors
     EXPECTED_REGRESSIONS = {
+        "ND_168_2024": {
+            "issued_date": "2024-12-26",
+            "effective_from": "2025-01-01",
+            "exception_basis": { "article": 53, "clause": 2 },
+            "exception_target": { "article": 6, "clause": 3, "point": "m" },
+            "exception_effective_from": "2026-01-01"
+        },
         "LAW_118_2025": {
             "issued_date": "2025-12-10",
             "effective_from": "2026-07-01",
@@ -125,6 +132,25 @@ def validate_documents():
                             break
                 if not found_exc:
                     print(f"[ERROR] Regression anchor failure for {doc_id}: effective_exception with basis {exp['exception_basis']} not found.")
+                    is_valid = False
+
+            if "exception_target" in exp:
+                target_found = False
+                for exc in doc.get("effective_exceptions", []):
+                    for t in exc.get("targets", []):
+                        if t.get("article") == exp["exception_target"].get("article"):
+                            if "clause" in exp["exception_target"] and t.get("clause") != exp["exception_target"]["clause"]:
+                                continue
+                            if "point" in exp["exception_target"]:
+                                pts = t.get("points", [])
+                                if exp["exception_target"]["point"] not in pts:
+                                    continue
+                            target_found = True
+                            break
+                    if target_found:
+                        break
+                if not target_found:
+                    print(f"[ERROR] Regression anchor failure for {doc_id}: exception target {exp['exception_target']} not found.")
                     is_valid = False
 
         # C. source_files & local_file check

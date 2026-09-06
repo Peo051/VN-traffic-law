@@ -1,6 +1,6 @@
 {
   "reconciliation_version": "0.1",
-  "timestamp": "2026-09-05T17:06:15.760759+00:00",
+  "timestamp": "2026-09-06T04:33:58.158797+00:00",
   "status": "PASS",
   "summary": {
     "total_ontology_concepts": 44,
@@ -11,7 +11,7 @@
     "out_of_scope_concepts": 0,
     "total_rules": 104,
     "total_penalty_versions": 106,
-    "total_license_point_rules": 10,
+    "total_license_point_rules": 9,
     "provenance_matched_count": 106,
     "provenance_missing_count": 0,
     "temporal_aligned_count": 106,
@@ -586,7 +586,7 @@
     {
       "rule_version_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03_V1",
       "rule_id": "RULE_ALCOHOL_BREATH_CAR_TIER_03",
-      "provision_id": "ND_168_2024_ART_6_CL_11_PT_A",
+      "provision_id": "ND_168_2024_ART_6_CL_11_PT_DD",
       "document_id": "ND_168_2024",
       "provision_found": true
     },
@@ -607,7 +607,7 @@
     {
       "rule_version_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03_V1",
       "rule_id": "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
-      "provision_id": "ND_168_2024_ART_6_CL_11_PT_A",
+      "provision_id": "ND_168_2024_ART_6_CL_11_PT_DD",
       "document_id": "ND_168_2024",
       "provision_found": true
     },

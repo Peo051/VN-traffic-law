@@ -3,21 +3,21 @@
   "source_phase3_commit": "861380788b31c7bc4c0af30dcd853d0050c68337",
   "temporal_graph_version": "0.1",
   "oracle_method": "independent_source_interval_oracle_v0.1",
-  "generated_at": "2026-08-13T16:57:04.711700+00:00",
+  "generated_at": "2026-09-06T04:33:16.358121+00:00",
   "statistics": {
-    "cases": 208,
-    "scored_cases": 206,
+    "cases": 217,
+    "scored_cases": 215,
     "integrity_controls": 2,
     "transition_groups_sampled": 60,
     "case_type_counts": {
       "after_addition": 8,
       "after_repeal": 5,
       "before_addition": 8,
-      "before_initial_effective": 8,
+      "before_initial_effective": 11,
       "day_after_amendment": 47,
       "day_before_amendment": 47,
       "day_before_repeal": 5,
-      "document_temporal_exception": 7,
+      "document_temporal_exception": 10,
       "exact_addition_date": 8,
       "exact_amendment_date": 26,
       "exact_repeal_date": 5,
@@ -26,7 +26,7 @@
       "initial_effective_date": 1,
       "noncanonical_identity_control": 1,
       "not_found_control": 2,
-      "ordinary_effective": 8
+      "ordinary_effective": 11
     },
     "category_counts": {
       "addition": 24,
@@ -37,7 +37,7 @@
       "not found": 2,
       "repeal": 15,
       "replacement": 78,
-      "temporal exception": 21
+      "temporal exception": 30
     },
     "metric_category_counts": {
       "addition": 24,
@@ -49,11 +49,11 @@
       "not found": 2,
       "repeal": 15,
       "replacement": 78,
-      "temporal exception": 21
+      "temporal exception": 30
     },
     "operation_counts": {
       "add": 25,
-      "initial_effective": 24,
+      "initial_effective": 33,
       "modify": 102,
       "negative_control": 2,
       "repeal": 15,
@@ -74,16 +74,16 @@
   },
   "artifacts": {
     "temporal_cases.jsonl": {
-      "records": 208,
-      "sha256": "8de2d36ad26d839da802874f1eabc6f9108bf4afae64a54315130781cdd288c1"
+      "records": 217,
+      "sha256": "c22489d2e98b6d711d450754463a84d38a3dc236c2f49c03fe54c37b2493275c"
     },
     "temporal_expected.jsonl": {
-      "records": 208,
-      "sha256": "b352a3afbf25050c799fa3292feed35eb71abed59474e3da2c5f8364f292802d"
+      "records": 217,
+      "sha256": "4b2559b95ad3ac440576452b70bb34727c2968078dabe65f7ef26be2e5aa1d3c"
     },
     "temporal_results.jsonl": {
-      "records": 208,
-      "sha256": "0edefd70dec701f1858e9308f8d6f3b4885c7d962369580ed040d0fa319d198f"
+      "records": 217,
+      "sha256": "02dac57eb43319896932b1c03f60d0662be8ddd2eae0b9252556ae0719d4a28a"
     },
     "temporal_benchmark_review_required.json": {
       "records": null,
@@ -91,7 +91,7 @@
     },
     "temporal_benchmark_report.json": {
       "records": null,
-      "sha256": "8e5de5fda5ec04d6b9581906147a6fa54da0682a22f0b9addd2d21b5cf879fa5"
+      "sha256": "2764fcfacb278c4b05e15e6b6d14291c33fd375df7eda9d8a80b2b548423a080"
     },
     "temporal_boundary_sweep_report.json": {
       "records": null,
@@ -99,9 +99,9 @@
     }
   },
   "status": "PASS",
-  "evaluated_at": "2026-08-13T16:57:12.821207+00:00",
+  "evaluated_at": "2026-09-06T04:33:26.041678+00:00",
   "metrics": {
-    "cases": 206,
+    "cases": 215,
     "status_accuracy": 1.0,
     "version_id_accuracy": 1.0,
     "effective_from_accuracy": 1.0,

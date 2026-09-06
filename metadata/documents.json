@@ -460,7 +460,39 @@
       "issued_date": "2024-12-26",
       "effective_from": "2025-01-01",
       "effective_to": null,
-      "effective_exceptions": [],
+      "effective_exceptions": [
+        {
+          "effective_from": "2026-01-01",
+          "effective_to": null,
+          "targets": [
+            {
+              "article": 6,
+              "clause": 3,
+              "points": [
+                "m"
+              ]
+            },
+            {
+              "article": 26,
+              "clause": 4,
+              "points": [
+                "e"
+              ]
+            },
+            {
+              "article": 27,
+              "clause": 1,
+              "points": [
+                "b"
+              ]
+            }
+          ],
+          "basis": {
+            "article": 53,
+            "clause": 2
+          }
+        }
+      ],
       "source": {
         "type": "official",
         "provider": "Chính phủ / Cổng Thông tin điện tử Chính phủ",
@@ -513,7 +545,7 @@
         "algorithm": "sha256",
         "value": "7bb11b939d162499ab404aa41a940cce05dbf071d9cbae7a8898b00d4b4a48bd"
       },
-      "notes": "Được sửa đổi bởi Nghị định 238/2026/NĐ-CP."
+      "notes": "Điểm m khoản 3 Điều 6, điểm e khoản 4 Điều 26, điểm b khoản 1 Điều 27 có hiệu lực từ 2026-01-01 theo căn cứ Khoản 2 Điều 53; điểm b khoản 1 Điều 32 có hiệu lực theo quy định tại điểm a khoản 2 Điều 88 Luật Trật tự, an toàn giao thông đường bộ. Được sửa đổi bởi Nghị định 238/2026/NĐ-CP."
     },
     {
       "document_id": "LAW_112_2025",

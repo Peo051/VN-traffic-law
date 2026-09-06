@@ -1,17 +1,17 @@
 {
   "benchmark_version": "0.1",
-  "generated_at": "2026-08-13T16:57:12.821207+00:00",
+  "generated_at": "2026-09-06T04:33:26.041678+00:00",
   "status": "PASS",
   "case_counts": {
-    "total": 208,
-    "scored": 206,
+    "total": 217,
+    "scored": 215,
     "integrity_controls": 2,
-    "passed": 208,
+    "passed": 217,
     "failed": 0
   },
   "metrics": {
     "overall": {
-      "cases": 206,
+      "cases": 215,
       "status_accuracy": 1.0,
       "version_id_accuracy": 1.0,
       "effective_from_accuracy": 1.0,
@@ -100,7 +100,7 @@
         "failures": 0
       },
       "temporal exception": {
-        "cases": 21,
+        "cases": 30,
         "status_accuracy": 1.0,
         "version_id_accuracy": 1.0,
         "effective_from_accuracy": 1.0,
@@ -159,7 +159,7 @@
         "failures": 0
       },
       "initial_effective": {
-        "cases": 24,
+        "cases": 33,
         "status_accuracy": 1.0,
         "version_id_accuracy": 1.0,
         "effective_from_accuracy": 1.0,
@@ -218,11 +218,11 @@
       "after_addition": 8,
       "after_repeal": 5,
       "before_addition": 8,
-      "before_initial_effective": 8,
+      "before_initial_effective": 11,
       "day_after_amendment": 47,
       "day_before_amendment": 47,
       "day_before_repeal": 5,
-      "document_temporal_exception": 7,
+      "document_temporal_exception": 10,
       "exact_addition_date": 8,
       "exact_amendment_date": 26,
       "exact_repeal_date": 5,
@@ -231,7 +231,7 @@
       "initial_effective_date": 1,
       "noncanonical_identity_control": 1,
       "not_found_control": 2,
-      "ordinary_effective": 8
+      "ordinary_effective": 11
     }
   },
   "boundary_sweep": {

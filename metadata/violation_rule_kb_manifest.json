@@ -1,6 +1,6 @@
 {
   "manifest_version": "0.1",
-  "generated_at": "2026-09-05T17:06:07.896682+00:00",
+  "generated_at": "2026-09-06T04:33:40.831545+00:00",
   "status": "PASS",
   "files": {
     "rules/violation_rules.jsonl": {
@@ -9,23 +9,23 @@
     },
     "rules/penalty_rule_versions.jsonl": {
       "records": 106,
-      "sha256": "953bb8f9c4a92d3c383f0f6165036b0c4482ac1389de1603b34a0eae39e26678"
+      "sha256": "7562eb232c1add6326e6dbb802eccd77a7cdcf8faec61a88e4010200e4bd57d1"
     },
     "rules/license_point_rules.jsonl": {
-      "records": 10,
-      "sha256": "82ae651d7ba6d540c4bb074c1a60f59525254a8dcbefc7258cdc2800e6924338"
+      "records": 9,
+      "sha256": "2d4c2105dd94a41d22edf26ba1fa8990f0a497dc9aee9e68c8bd6c5f4e10b8fb"
     },
     "rules/rule_sets.json": {
       "records": null,
-      "sha256": "212b68ec22d0e1a01000568c5c42d681cf7e8f06db9c94560a275e18483ff6f0"
+      "sha256": "63a29d308f4d981f16d393db55b00cefb21be3963febc9fd9888c53933794dbd"
     },
     "rules/rule_operators.json": {
       "records": null,
       "sha256": "017ef9d3107226a1f749404f38415cb69e5dc52a1bf2c4a1f5f315e3b6be6111"
     },
     "metadata/violation_rule_gold.json": {
-      "records": 34,
-      "sha256": "be5069367a2555a0bf7b290a6cf3ecaf386d95b8735c2f8a412f327fd35bb7d1"
+      "records": 40,
+      "sha256": "051c61ad1f738e0b282ebbc11b0d8b8902dde627a3b8e4cc13ff76a241ed8098"
     }
   }
 }

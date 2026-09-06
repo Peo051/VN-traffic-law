@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "timestamp": "2026-09-05T17:06:07.896682+00:00",
+  "timestamp": "2026-09-06T04:33:40.831545+00:00",
   "checks": {
     "rule_schema_valid": "PASS",
     "penalty_version_schema_valid": "PASS",
@@ -21,12 +21,13 @@
     "provenance_anchors_exist": "PASS",
     "evaluator_resilience": "PASS",
     "coverage_completeness": "PASS",
-    "gold_benchmark_consistency": "PASS"
+    "gold_benchmark_consistency": "PASS",
+    "mutation_tests_detected": "PASS"
   },
   "summary": {
     "total_rules": 104,
     "total_penalty_versions": 106,
-    "total_license_point_rules": 10,
+    "total_license_point_rules": 9,
     "errors_count": 0,
     "warnings_count": 0
   },

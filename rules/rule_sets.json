@@ -2,7 +2,7 @@
   "kb_version": "0.1",
   "total_rules": 104,
   "total_versions": 106,
-  "total_license_point_rules": 10,
+  "total_license_point_rules": 9,
   "rule_families": {
     "speed": [
       "RULE_SPEED_CAR_TIER_01",

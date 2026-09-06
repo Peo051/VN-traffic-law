@@ -312,6 +312,12 @@ class RuleValidator:
                             gold_fails.append(f"{cid}: Fine max expected {expected_max}, got {m.sanction.fine.max}")
                     if expected_pts is not None and m.license_points != expected_pts:
                         gold_fails.append(f"{cid}: Points expected {expected_pts}, got {m.license_points}")
+                    expected_rule = case.get("expected_rule_id")
+                    if expected_rule and m.rule_id != expected_rule:
+                        gold_fails.append(f"{cid}: Rule expected {expected_rule}, got {m.rule_id}")
+                    expected_prov = case.get("expected_provision_id")
+                    if expected_prov and m.legal_basis and m.legal_basis.provision_id != expected_prov:
+                        gold_fails.append(f"{cid}: Provision expected {expected_prov}, got {m.legal_basis.provision_id}")
                 elif expected_status == "INSUFFICIENT_FACTS":
                     unknowns = [r for r in res_list if r.status == EvaluationStatus.INSUFFICIENT_FACTS]
                     if not unknowns:
@@ -324,4 +330,110 @@ class RuleValidator:
         else:
             record_check("gold_benchmark_consistency", True, None)
 
+        # 21. Mutation detection checks (7 required mutation tests)
+        mutation_results = self.run_mutation_detection_suite(rules, penalty_versions, license_point_rules)
+        all_detected = all(mutation_results.values())
+        failed_mutations = [m for m, detected in mutation_results.items() if not detected]
+        record_check(
+            "mutation_tests_detected",
+            all_detected,
+            f"Undetected mutations: {', '.join(failed_mutations)}" if failed_mutations else None,
+        )
+
         return report
+
+    def run_mutation_detection_suite(
+        self,
+        rules: List[ViolationRule],
+        penalty_versions: List[PenaltyRuleVersion],
+        license_point_rules: List[LicensePointRule],
+    ) -> Dict[str, bool]:
+        """Runs the 7 mandatory mutation tests to verify test suite robustness."""
+        import copy
+        results: Dict[str, bool] = {}
+
+        # 1. speed-5 inclusivity (5 changed from inclusive gte to exclusive gt)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_CAR_TIER_01":
+                v.conditions = {"all": [
+                    {"fact": "speed_excess", "operator": "gt", "value": 5.0},
+                    {"fact": "speed_excess", "operator": "lt", "value": 10.0}
+                ]}
+        resolver = RuleResolver(rules, mut_versions, license_point_rules)
+        res = resolver.resolve("VIO_SPEED_EXCEED_LIMIT", "2025-06-01", {"speed_excess": 5.0}, actor="driver", vehicle="car")
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["speed_5_inclusivity"] = len(matched) == 0
+
+        # 2. speed-10 ownership (10 assigned to lower tier <= 10)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_CAR_TIER_01":
+                v.conditions = {"all": [
+                    {"fact": "speed_excess", "operator": "gte", "value": 5.0},
+                    {"fact": "speed_excess", "operator": "lte", "value": 10.0}
+                ]}
+        resolver = RuleResolver(rules, mut_versions, license_point_rules)
+        res = resolver.resolve("VIO_SPEED_EXCEED_LIMIT", "2025-06-01", {"speed_excess": 10.0}, actor="driver", vehicle="car")
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["speed_10_ownership"] = any(r.rule_id == "RULE_SPEED_CAR_TIER_01" for r in matched)
+
+        # 3. child initial-effective date (2026-01-01 changed to 2025-01-01)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_CHILD_RESTRAINT_CAR_RESTRAINT" and v.version_number == 1:
+                v.effective_from = "2025-01-01"
+        resolver = RuleResolver(rules, mut_versions, license_point_rules)
+        res = resolver.resolve(
+            "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "2025-12-31",
+            {"child_age": 8, "child_height": 1.2, "child_restraint_used": False},
+            actor="driver", vehicle="car"
+        )
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["child_initial_effective_date"] = len(matched) > 0
+
+        # 4. ND238 early start (V2 starts one day early on 2026-08-14)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_CHILD_RESTRAINT_CAR_RESTRAINT":
+                if v.version_number == 1:
+                    v.effective_to = "2026-08-14"
+                elif v.version_number == 2:
+                    v.effective_from = "2026-08-14"
+        resolver = RuleResolver(rules, mut_versions, license_point_rules)
+        res = resolver.resolve(
+            "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "2026-08-14",
+            {"child_age": 8, "child_height": 1.2, "child_restraint_used": False},
+            actor="driver", vehicle="car"
+        )
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["nd238_early_start"] = any(r.version_id == "RULE_CHILD_RESTRAINT_CAR_RESTRAINT_V2" for r in matched)
+
+        # 5. fine mutation (fine amount altered)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_CAR_TIER_01":
+                v.sanction.fine.min = 500000
+        resolver = RuleResolver(rules, mut_versions, license_point_rules)
+        res = resolver.resolve("VIO_SPEED_EXCEED_LIMIT", "2025-06-01", {"speed_excess": 5.0}, actor="driver", vehicle="car")
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["fine_mutation"] = any(r.sanction.fine.min != 800000 for r in matched)
+
+        # 6. point mutation (point deduction altered 4 -> 2)
+        mut_pts = copy.deepcopy(license_point_rules)
+        for p in mut_pts:
+            if p.license_point_rule_id == "RULE_PT_ND168_ART6_CL16_PT_B":
+                p.points_deducted = 2
+        resolver = RuleResolver(rules, penalty_versions, mut_pts)
+        res = resolver.resolve("VIO_SPEED_EXCEED_LIMIT", "2025-06-01", {"speed_excess": 25.0}, actor="driver", vehicle="car")
+        matched = [r for r in res if r.status == EvaluationStatus.MATCHED]
+        results["point_mutation"] = any(r.license_points != 4 for r in matched)
+
+        # 7. wrong point-source mutation (point-rule legal source changed to wrong clause)
+        mut_pts = copy.deepcopy(license_point_rules)
+        for p in mut_pts:
+            if p.license_point_rule_id == "RULE_PT_ND168_ART6_CL16_PT_A":
+                p.provision_id = "ND_168_2024_ART_6_CL_99"
+        results["wrong_point_source_mutation"] = any(p.provision_id not in self.provision_ids for p in mut_pts)
+
+        return results

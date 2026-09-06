@@ -136,23 +136,6 @@ class TemporalRuleBuilder:
                 provenance=self.get_provenance("ND_168_2024_ART_6_CL_16_PT_D")
             ),
             LicensePointRule(
-                license_point_rule_id="RULE_PT_ND168_ART6_CL16_PT_E",
-                document_id="ND_168_2024",
-                provision_id="ND_168_2024_ART_6_CL_16_PT_E",
-                actor_scope=["driver"],
-                vehicle_scope=["car"],
-                points_deducted=12,
-                target_provisions=[
-                    "ND_168_2024_ART_6_CL_11_PT_A", "ND_168_2024_ART_6_CL_11_PT_B",
-                    "ND_168_2024_ART_6_CL_11_PT_C", "ND_168_2024_ART_6_CL_12",
-                    "ND_168_2024_ART_6_CL_13"
-                ],
-                description_vi="Trừ 12 điểm GPLX đối với người điều khiển xe ô tô vi phạm nồng độ cồn kịch khung, ma túy, lạng lách",
-                effective_from="2025-01-01",
-                effective_to=None,
-                provenance=self.get_provenance("ND_168_2024_ART_6_CL_16")
-            ),
-            LicensePointRule(
                 license_point_rule_id="RULE_PT_ND168_ART7_CL13_PT_A",
                 document_id="ND_168_2024",
                 provision_id="ND_168_2024_ART_7_CL_13_PT_A",
@@ -160,7 +143,7 @@ class TemporalRuleBuilder:
                 vehicle_scope=["motorcycle", "moped"],
                 points_deducted=2,
                 target_provisions=[
-                    "ND_168_2024_ART_7_CL_3_PT_B", "ND_168_2024_ART_7_CL_4_PT_A",
+                    "ND_168_2024_ART_7_CL_3_PT_B",
                     "ND_168_2024_ART_7_CL_5_PT_A", "ND_168_2024_ART_7_CL_5_PT_C",
                     "ND_168_2024_ART_7_CL_6_PT_B", "ND_168_2024_ART_7_CL_6_PT_C",
                     "ND_168_2024_ART_7_CL_6_PT_D", "ND_168_2024_ART_7_CL_7_PT_A"
@@ -372,7 +355,7 @@ class TemporalRuleBuilder:
         add_rule("RULE_SPEED_MOTO_TIER_01", "VIO_SPEED_EXCEED_LIMIT", "Mô tô chạy quá tốc độ từ 5 đến dưới 10 km/h", "speed", ["motorcycle_rider"], ["motorcycle", "moped"],
                  ConditionBuilder.build_speed_condition(5, 10, inclusive_max=False), 400000, 600000, 0, "ND_168_2024_ART_7_CL_2_PT_B")
         add_rule("RULE_SPEED_MOTO_TIER_02", "VIO_SPEED_EXCEED_LIMIT", "Mô tô chạy quá tốc độ từ 10 đến 20 km/h", "speed", ["motorcycle_rider"], ["motorcycle", "moped"],
-                 ConditionBuilder.build_speed_condition(10, 20, inclusive_max=True), 800000, 1000000, 2, "ND_168_2024_ART_7_CL_4_PT_A", "RULE_PT_ND168_ART7_CL13_PT_A")
+                 ConditionBuilder.build_speed_condition(10, 20, inclusive_max=True), 800000, 1000000, 0, "ND_168_2024_ART_7_CL_4_PT_A")
         add_rule("RULE_SPEED_MOTO_TIER_03", "VIO_SPEED_EXCEED_LIMIT", "Mô tô chạy quá tốc độ trên 20 km/h", "speed", ["motorcycle_rider"], ["motorcycle", "moped"],
                  ConditionBuilder.build_speed_condition(20, None), 6000000, 8000000, 4, "ND_168_2024_ART_7_CL_8_PT_A", "RULE_PT_ND168_ART7_CL13_PT_B")
 
@@ -385,7 +368,7 @@ class TemporalRuleBuilder:
         add_rule("RULE_ALCOHOL_BREATH_CAR_TIER_02", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Ô tô có nồng độ cồn khí thở trên 0.25 đến 0.4 mg/l", "alcohol_and_substances", ["driver"], ["car"],
                  ConditionBuilder.build_alcohol_breath_condition(0.25, 0.4), 18000000, 20000000, 10, "ND_168_2024_ART_6_CL_9_PT_A", "RULE_PT_ND168_ART6_CL16_PT_D")
         add_rule("RULE_ALCOHOL_BREATH_CAR_TIER_03", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Ô tô có nồng độ cồn khí thở trên 0.4 mg/l", "alcohol_and_substances", ["driver"], ["car"],
-                 ConditionBuilder.build_alcohol_breath_condition(0.4, None), 30000000, 40000000, 12, "ND_168_2024_ART_6_CL_11_PT_A", "RULE_PT_ND168_ART6_CL16_PT_E")
+                 ConditionBuilder.build_alcohol_breath_condition(0.4, None), 30000000, 40000000, 10, "ND_168_2024_ART_6_CL_11_PT_DD", "RULE_PT_ND168_ART6_CL16_PT_D")
 
         # Car Blood (3 tiers)
         add_rule("RULE_ALCOHOL_BLOOD_CAR_TIER_01", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Ô tô có nồng độ cồn trong máu đến 50 mg/100ml", "alcohol_and_substances", ["driver"], ["car"],
@@ -393,7 +376,7 @@ class TemporalRuleBuilder:
         add_rule("RULE_ALCOHOL_BLOOD_CAR_TIER_02", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Ô tô có nồng độ cồn trong máu trên 50 đến 80 mg/100ml", "alcohol_and_substances", ["driver"], ["car"],
                  ConditionBuilder.build_alcohol_blood_condition(50, 80), 18000000, 20000000, 10, "ND_168_2024_ART_6_CL_9_PT_A", "RULE_PT_ND168_ART6_CL16_PT_D")
         add_rule("RULE_ALCOHOL_BLOOD_CAR_TIER_03", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Ô tô có nồng độ cồn trong máu trên 80 mg/100ml", "alcohol_and_substances", ["driver"], ["car"],
-                 ConditionBuilder.build_alcohol_blood_condition(80, None), 30000000, 40000000, 12, "ND_168_2024_ART_6_CL_11_PT_A", "RULE_PT_ND168_ART6_CL16_PT_E")
+                 ConditionBuilder.build_alcohol_blood_condition(80, None), 30000000, 40000000, 10, "ND_168_2024_ART_6_CL_11_PT_DD", "RULE_PT_ND168_ART6_CL16_PT_D")
 
         # Moto Breath (3 tiers)
         add_rule("RULE_ALCOHOL_BREATH_MOTO_TIER_01", "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION", "Mô tô có nồng độ cồn khí thở đến 0.25 mg/l", "alcohol_and_substances", ["motorcycle_rider"], ["motorcycle", "moped"],
@@ -415,7 +398,7 @@ class TemporalRuleBuilder:
         # 3. PROHIBITED SUBSTANCES (VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE)
         # -------------------------------------------------------------
         add_rule("RULE_SUBSTANCE_CAR", "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE", "Ô tô có chất ma túy", "alcohol_and_substances", ["driver"], ["car"],
-                 ConditionBuilder.all_of([ConditionBuilder.leaf("prohibited_substance_detected", "eq", True)]), 30000000, 40000000, 12, "ND_168_2024_ART_6_CL_11_PT_C", "RULE_PT_ND168_ART6_CL16_PT_E")
+                 ConditionBuilder.all_of([ConditionBuilder.leaf("prohibited_substance_detected", "eq", True)]), 30000000, 40000000, 0, "ND_168_2024_ART_6_CL_11_PT_C")
         add_rule("RULE_SUBSTANCE_MOTO", "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE", "Mô tô có chất ma túy", "alcohol_and_substances", ["motorcycle_rider"], ["motorcycle", "moped"],
                  ConditionBuilder.all_of([ConditionBuilder.leaf("prohibited_substance_detected", "eq", True)]), 8000000, 10000000, 0, "ND_168_2024_ART_7_CL_9_PT_E")
 
@@ -450,17 +433,17 @@ class TemporalRuleBuilder:
         # V1: 2025-01-01 to 2026-08-15 (Fine 800k-1M)
         add_rule("RULE_CHILD_RESTRAINT_CAR_RESTRAINT", "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "Không dùng thiết bị an toàn cho trẻ em trên ô tô", "safety_equipment", ["driver"], ["car"],
                  ConditionBuilder.all_of([ConditionBuilder.leaf("child_age", "lt", 10), ConditionBuilder.leaf("child_height", "lt", 1.35), ConditionBuilder.leaf("child_restraint_used", "eq", False)]),
-                 800000, 1000000, 0, "ND_168_2024_ART_6_CL_3_PT_M", effective_from="2025-01-01", effective_to="2026-08-15", version_num=1)
+                 800000, 1000000, 0, "ND_168_2024_ART_6_CL_3_PT_M", effective_from="2026-01-01", effective_to="2026-08-15", version_num=1)
         # V2: 2026-08-15+ (Warning penalty under ND 238)
         add_rule("RULE_CHILD_RESTRAINT_CAR_RESTRAINT", "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "Không dùng thiết bị an toàn cho trẻ em trên ô tô (NĐ 238)", "safety_equipment", ["driver"], ["car"],
                  ConditionBuilder.all_of([ConditionBuilder.leaf("child_age", "lt", 10), ConditionBuilder.leaf("child_height", "lt", 1.35), ConditionBuilder.leaf("child_restraint_used", "eq", False)]),
                  None, None, 0, "ND_238_2026_ART_2_CL_1", effective_from="2026-08-15", effective_to=None, warning_penalty=True, amendment_id="AMD_ND_238_2026_0003", version_num=2)
 
         # Sub-rule 2: Seated in front row
-        # V1: 2025-01-01 to 2026-08-15
+        # V1: 2026-01-01 to 2026-08-15
         add_rule("RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT", "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "Chở trẻ em ngồi cùng hàng ghế người lái trên ô tô", "safety_equipment", ["driver"], ["car"],
                  ConditionBuilder.all_of([ConditionBuilder.leaf("child_age", "lt", 10), ConditionBuilder.leaf("child_height", "lt", 1.35), ConditionBuilder.leaf("child_seated_front_row", "eq", True)]),
-                 800000, 1000000, 0, "ND_168_2024_ART_6_CL_3_PT_M", effective_from="2025-01-01", effective_to="2026-08-15", version_num=1)
+                 800000, 1000000, 0, "ND_168_2024_ART_6_CL_3_PT_M", effective_from="2026-01-01", effective_to="2026-08-15", version_num=1)
         # V2: 2026-08-15+
         add_rule("RULE_CHILD_RESTRAINT_CAR_FRONT_SEAT", "VIO_CHILD_RESTRAINT_NONCOMPLIANCE", "Chở trẻ em ngồi cùng hàng ghế người lái trên ô tô (NĐ 238)", "safety_equipment", ["driver"], ["car"],
                  ConditionBuilder.all_of([ConditionBuilder.leaf("child_age", "lt", 10), ConditionBuilder.leaf("child_height", "lt", 1.35), ConditionBuilder.leaf("child_seated_front_row", "eq", True)]),

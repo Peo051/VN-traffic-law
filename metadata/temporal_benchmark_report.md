@@ -4,8 +4,8 @@ Status: **PASS**
 
 ## Coverage
 
-- Cases: 208
-- Scored resolver cases: 206
+- Cases: 217
+- Scored resolver cases: 215
 - Artifact-integrity controls: 2
 - Review errors: 0
 

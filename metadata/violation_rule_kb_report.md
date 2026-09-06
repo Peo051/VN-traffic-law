@@ -1,10 +1,10 @@
 # ViTrafficLaw Sanction Rule Knowledge Base — Validation Report
 
 - **Overall Status**: `PASS`
-- **Timestamp**: `2026-09-05T17:06:07.896682+00:00`
+- **Timestamp**: `2026-09-06T04:33:40.831545+00:00`
 - **Total Rules**: `104`
 - **Total Penalty Versions**: `106`
-- **Total License Point Rules**: `10`
+- **Total License Point Rules**: `9`
 - **Errors**: `0`
 - **Warnings**: `0`
 
@@ -18,6 +18,7 @@
 | `fine_ranges_valid` | ✅ PASS |
 | `gold_benchmark_consistency` | ✅ PASS |
 | `license_point_schema_valid` | ✅ PASS |
+| `mutation_tests_detected` | ✅ PASS |
 | `no_condition_overlaps` | ✅ PASS |
 | `no_temporal_overlaps` | ✅ PASS |
 | `penalty_version_schema_valid` | ✅ PASS |
