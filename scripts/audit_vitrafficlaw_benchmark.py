@@ -82,7 +82,10 @@ def main():
             "test_split": sha256_file(base_path / "benchmark" / "vitrafficlaw" / "splits" / "test_source_gold.jsonl"),
         },
         "readiness": {
-            "READY_FOR_BENCHMARK_HUMAN_REVIEW": True,
+            # Readiness is derived from the audit gates; never preserve the
+            # old hard-coded true value when an audit fails.
+            "AUDIT_OVERRIDE": report["readiness"]["AUDIT_OVERRIDE"],
+            "READY_FOR_BENCHMARK_HUMAN_REVIEW": report["readiness"]["READY_FOR_BENCHMARK_HUMAN_REVIEW"],
             "FINAL_BENCHMARK_FROZEN": False,
         },
     }

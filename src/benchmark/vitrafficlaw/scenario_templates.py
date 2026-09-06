@@ -411,6 +411,22 @@ def render_scenario_text(
     elif family == "pedestrian_and_crossing":
         scenario_family_id = "FAM_PEDESTRIAN"
         template_id = f"TPL_PEDESTRIAN_{variant_idx % 2 + 1}"
+        # A pedestrian is the actor for VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE;
+        # do not describe that case as a driver operating a vehicle.
+        if facts.get("actor_type") == "pedestrian":
+            if scenario_type == "negative":
+                return (
+                    f"Ngày {event_date}, tại vị trí qua đường trên {loc}, người đi bộ quan sát tín hiệu và "
+                    "chỉ qua đường khi được phép, bảo đảm an toàn.",
+                    "TPL_PEDESTRIAN_ACTOR_NEG",
+                    scenario_family_id,
+                )
+            return (
+                f"Vào ngày {event_date}, trên {loc}, người đi bộ qua đường không đúng vị trí hoặc không chấp hành "
+                "tín hiệu dành cho người đi bộ.",
+                "TPL_PEDESTRIAN_ACTOR_POS",
+                scenario_family_id,
+            )
         if scenario_type == "negative":
             text = (
                 f"Ngày {event_date}, tại vị trí có vạch kẻ đường dành cho người đi bộ trên {loc}, người lái {v_desc} "

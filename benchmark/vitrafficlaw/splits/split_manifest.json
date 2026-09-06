@@ -11,9 +11,9 @@
   },
   "status_distribution": {
     "train": {
-      "no_violation": 104,
-      "violation": 491,
-      "insufficient_facts": 30
+      "no_violation": 114,
+      "violation": 482,
+      "insufficient_facts": 29
     },
     "dev": {
       "no_violation": 35,
@@ -23,23 +23,27 @@
     },
     "test_source_gold": {
       "no_violation": 4,
-      "violation": 70
+      "violation": 69,
+      "insufficient_facts": 1
     }
   },
   "vehicle_distribution": {
     "train": {
-      "car": 250,
+      "car": 241,
       "motorcycle": 199,
-      "moped": 176
+      "moped": 176,
+      "not_applicable": 9
     },
     "dev": {
-      "car": 124,
+      "car": 115,
       "motorcycle": 68,
-      "moped": 59
+      "moped": 59,
+      "not_applicable": 9
     },
     "test_source_gold": {
-      "car": 62,
-      "motorcycle": 12
+      "car": 61,
+      "motorcycle": 12,
+      "not_applicable": 1
     }
   },
   "grouping_rules": [

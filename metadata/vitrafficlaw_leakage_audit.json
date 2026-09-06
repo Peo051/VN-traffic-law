@@ -1,6 +1,39 @@
 {
   "status": "PASS",
-  "total_findings": 0,
+  "total_findings": 1,
   "errors_count": 0,
-  "findings": []
+  "blocking_findings": 0,
+  "scenario_family_overlap_count": 16,
+  "checks": {
+    "exact_duplicate": true,
+    "normalized_duplicate": true,
+    "scenario_family_overlap_reviewed": true,
+    "minimal_pair_grouping": true,
+    "label_leakage": true
+  },
+  "findings": [
+    {
+      "issue_type": "scenario_family_overlap_allowed",
+      "families": [
+        "FAM_ALCOHOL",
+        "FAM_DISTRACTION",
+        "FAM_DRIVER_DOCS",
+        "FAM_GENERAL",
+        "FAM_INTERSECTION",
+        "FAM_LANE_DIRECTION",
+        "FAM_OVERTAKING",
+        "FAM_PEDESTRIAN",
+        "FAM_SAFETY_EQUIPMENT",
+        "FAM_SIGN",
+        "FAM_SPECIAL_MANEUVERS",
+        "FAM_SPEED",
+        "FAM_STOP_PARK",
+        "FAM_TRAFFIC_SIGNAL",
+        "FAM_VEHICLE_CONDITION",
+        "FAM_VEHICLE_DOCS"
+      ],
+      "severity": "warning",
+      "blocking": false
+    }
+  ]
 }

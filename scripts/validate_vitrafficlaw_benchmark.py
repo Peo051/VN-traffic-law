@@ -39,11 +39,15 @@ def main():
 
     validator = BenchmarkValidator(base_dir=str(base_path))
     val_report = validator.validate_cases(all_cases)
+    report_path = base_path / "metadata" / "vitrafficlaw_benchmark_report.json"
+    benchmark_report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+    artifact_report = validator.validate_artifacts(candidates, source_gold, human_gold, benchmark_report)
 
     print("\nBenchmark Validation Result:")
     print(f"  - Status: {val_report['status']}")
     print(f"  - Cases Validated: {val_report['total_cases_validated']}")
     print(f"  - Errors Count: {val_report['errors_count']}")
+    print(f"  - Artifact reconciliation: {artifact_report['status']} ({artifact_report['errors_count']} errors)")
 
     if val_report["errors_count"] > 0:
         print("\nErrors encountered:")
@@ -52,13 +56,13 @@ def main():
         if len(val_report["errors"]) > 20:
             print(f"    ... and {len(val_report['errors']) - 20} more errors.")
 
-    print("\nRunning 7-check mutation detection suite...")
-    mutation_results = validator.run_mutation_detection_suite(all_cases)
+    print("\nRunning benchmark mutation detection suite...")
+    mutation_results = validator.run_mutation_detection_suite(all_cases, benchmark_report)
     all_mutations_detected = all(mutation_results.values())
     for mut_id, detected in mutation_results.items():
         print(f"  [{mut_id}]: {'DETECTED' if detected else 'UNDETECTED'}")
 
-    if val_report["status"] != "PASS" or not all_mutations_detected:
+    if val_report["status"] != "PASS" or artifact_report["status"] != "PASS" or not all_mutations_detected:
         print("\nValidation FAILED.")
         sys.exit(1)
 

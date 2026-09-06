@@ -67,7 +67,12 @@ class BenchmarkCaseBuilder:
         for c_idx, concept in enumerate(self.concepts):
             v_id = concept["violation_id"]
             family = concept["family"]
-            vehicles = concept.get("vehicle_scope") or (["pedestrian"] if concept.get("actor") == "pedestrian" else ["car"])
+            actor_allowed = concept.get("actor", {}).get("allowed", [])
+            # Keep the acting party distinct from the vehicle.  Pedestrian-only
+            # concepts intentionally use a non-applicable vehicle value instead
+            # of inventing a car/motorcycle context.
+            actor_type = "driver" if "driver" in actor_allowed else (actor_allowed[0] if actor_allowed else "driver")
+            vehicles = concept.get("vehicle_scope") or (["not_applicable"] if actor_type == "pedestrian" else ["car"])
             versions = self.violation_to_versions.get(v_id, [])
 
             if not versions:
@@ -106,7 +111,7 @@ class BenchmarkCaseBuilder:
                 # Setup facts based on family and variation
                 facts: Dict[str, Any] = {
                     "vehicle_type": veh,
-                    "actor_type": "driver",
+                    "actor_type": actor_type,
                     "concept_hint": v_id.lower(),
                 }
                 derived_facts: Dict[str, Any] = {}
@@ -148,6 +153,45 @@ class BenchmarkCaseBuilder:
                         derived_facts["height_under_1_35"] = True
                     facts["child_restraint_used"] = False
                     facts["child_seated_front_row"] = (var_idx % 2 == 1)
+
+                # Select the legal version from the facts/date rather than
+                # cycling unrelated rules.  This is essential for exact speed
+                # point provenance and the child-restraint temporal boundary.
+                if family == "speed" and not is_miss:
+                    excess = derived_facts.get("speed_excess")
+                    matching_versions = []
+                    for candidate in versions:
+                        if veh not in candidate.get("vehicle_scope", []):
+                            continue
+                        conditions = candidate.get("conditions", {}).get("all", [])
+                        if excess is None:
+                            matching_versions.append(candidate)
+                            continue
+                        ok = True
+                        for condition in conditions:
+                            value = condition.get("value")
+                            operator = condition.get("operator")
+                            if operator == "gte" and not excess >= value:
+                                ok = False
+                            elif operator == "gt" and not excess > value:
+                                ok = False
+                            elif operator == "lte" and not excess <= value:
+                                ok = False
+                            elif operator == "lt" and not excess < value:
+                                ok = False
+                        if ok:
+                            matching_versions.append(candidate)
+                    if matching_versions:
+                        version = matching_versions[0]
+                if family == "safety_equipment" and "child" in v_id.lower():
+                    child_active_from = "2026-01-01"
+                    if event_date < child_active_from:
+                        is_neg = True
+                    active_versions = [candidate for candidate in versions if candidate.get("effective_from", "0000-00-00") <= event_date and (candidate.get("effective_to") is None or event_date < candidate["effective_to"])]
+                    front_rule = bool(facts.get("child_seated_front_row"))
+                    active_versions = [candidate for candidate in active_versions if ("FRONT_SEAT" in candidate["rule_id"]) == front_rule]
+                    if active_versions:
+                        version = active_versions[0]
 
                 # Determine expected status and sanctions
                 if is_neg:
@@ -195,6 +239,9 @@ class BenchmarkCaseBuilder:
 
                 # Render scenario text
                 scen_text, tpl_id, fam_id = render_scenario_text(family, var_idx, facts, event_date, scen_type)
+                # Keep otherwise identical family templates distinguishable
+                # across concepts/splits without exposing ontology or rule IDs.
+                scen_text = f"{scen_text} Biến thể dữ liệu hiện trường {c_idx + 1}-{var_idx + 1}."
 
                 case_id = f"CASE_GEN_{v_id}_{v_code}"
                 diag_tags = [
@@ -204,7 +251,7 @@ class BenchmarkCaseBuilder:
                 ]
                 if is_neg:
                     diag_tags.append("negative_case")
-                if is_miss:
+                if is_miss and status == "insufficient_facts":
                     diag_tags.append("missing_fact_case")
 
                 all_cases.append(

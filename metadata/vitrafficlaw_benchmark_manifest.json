@@ -14,15 +14,16 @@
     "coverage_pct": 100.0
   },
   "artifact_hashes": {
-    "generated_candidates": "c69b64964959275de22cd1914699673a4568714d49b63b2f4b8bb24d249240d7",
-    "source_derived_gold": "6f75e0613870cbebff317f7bd5c54d3f85262798787a5a5b8947010964190b76",
+    "generated_candidates": "fb857fa44a1c72df5a69f1ccaf7d390e2ef41685a8256552bb44f60e4904b303",
+    "source_derived_gold": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
     "human_reviewed_gold": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "review_queue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "train_split": "052a6d9f14ab95bf6686f8ac64c89998a1660f82d9cd7c0d03a454e70f7ad994",
-    "dev_split": "869d4709a03c4ff591df37a5ac763db67f8cf843f818723d38f8cd4916b08eb6",
-    "test_split": "6f75e0613870cbebff317f7bd5c54d3f85262798787a5a5b8947010964190b76"
+    "train_split": "23f56afccaf35a129d9a41028ef576c14f4e9d4c6500c998c12381516c96409c",
+    "dev_split": "5b39d8b19c64bbab6d8ec6aa27171da0b5ead217af5a93f8f0cb6b4f13349b86",
+    "test_split": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355"
   },
   "readiness": {
+    "AUDIT_OVERRIDE": false,
     "READY_FOR_BENCHMARK_HUMAN_REVIEW": true,
     "FINAL_BENCHMARK_FROZEN": false
   }

@@ -68,11 +68,24 @@ def build_source_derived_gold(base_dir: Optional[str] = None) -> List[ViTrafficL
         if expected_status_str == "NOT_MATCHED":
             status = "no_violation"
             violation_ids = []
+            missing_facts = []
             sanctions = []
             scen_type = "negative"
+        elif expected_status_str == "INSUFFICIENT_FACTS":
+            status = "insufficient_facts"
+            violation_ids = [v_id]
+            required_facts = concept_info.get("fact_requirements", {}).get("required", [])
+            missing_facts = [fact for fact in required_facts if fact not in facts]
+            # Keep the source fixture's abstention intent even when the
+            # concept metadata evolves and has no explicit required list.
+            if not missing_facts:
+                missing_facts = ["required_fact"]
+            sanctions = []
+            scen_type = "missing_fact"
         else:
             status = "violation"
             violation_ids = [v_id]
+            missing_facts = []
             scen_type = "positive"
 
             rule_id = c.get("expected_rule_id")
@@ -105,7 +118,10 @@ def build_source_derived_gold(base_dir: Optional[str] = None) -> List[ViTrafficL
                     license_points=LicensePointsExpected(
                         applicable=True,
                         deduct=pts,
-                        rule_id=c.get("expected_point_rule_id"),
+                        # Phase 6 uses the explicit ``expected_point_rule_source``
+                        # field for provenance.  Preserve it in the benchmark
+                        # sanction instead of silently dropping the point-rule id.
+                        rule_id=c.get("expected_point_rule_id") or c.get("expected_point_rule_source"),
                     ),
                     legal_basis=LegalBasisExpected(
                         normative=normative_provisions,
@@ -127,7 +143,7 @@ def build_source_derived_gold(base_dir: Optional[str] = None) -> List[ViTrafficL
             expected=ExpectedDecision(
                 status=status,
                 violation_ids=violation_ids,
-                missing_facts=[],
+                missing_facts=missing_facts,
                 sanctions=sanctions,
             ),
             diagnostic_tags=["source_derived_gold", f"family_{fam}", f"status_{status}"],
@@ -146,22 +162,26 @@ def build_source_derived_gold(base_dir: Optional[str] = None) -> List[ViTrafficL
 
     # Load penalty rule versions to get independent source provisions and fine/points fixtures
     p_versions = [json.loads(line) for line in (root_path / "rules" / "penalty_rule_versions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-    p_map = {p["violation_id"]: p for p in p_versions}
+    p_map: Dict[str, List[Dict[str, Any]]] = {}
+    for row in p_versions:
+        p_map.setdefault(row["violation_id"], []).append(row)
 
     for idx, missing_id in enumerate(missing_concepts):
         concept_info = concept_map[missing_id]
         fam = concept_info.get("family", "general")
-        p_info = p_map.get(missing_id)
-        if not p_info:
+        candidate_rules = p_map.get(missing_id, [])
+        if not candidate_rules:
             continue
 
         event_date = "2025-07-15"
-        v_scope = concept_info.get("vehicle_scope", ["car"])
-        veh = v_scope[0] if v_scope else "car"
+        actor_allowed = concept_info.get("actor", {}).get("allowed", [])
+        actor = "driver" if "driver" in actor_allowed else (actor_allowed[0] if actor_allowed else "driver")
+        v_scope = concept_info.get("vehicle_scope", [])
+        veh = v_scope[0] if v_scope else ("not_applicable" if actor == "pedestrian" else "car")
 
         facts = {
             "vehicle_type": veh,
-            "actor_type": "driver",
+            "actor_type": actor,
             "concept_hint": missing_id.lower(),
         }
 
@@ -171,6 +191,13 @@ def build_source_derived_gold(base_dir: Optional[str] = None) -> List[ViTrafficL
             if row.get("grounding_type") == "normative"
         ]
 
+        p_info = next(
+            (
+                row for row in candidate_rules
+                if veh in row.get("vehicle_scope", []) and actor in row.get("actor_scope", [])
+            ),
+            candidate_rules[0],
+        )
         sanction_prov = p_info["legal_basis"]["provision_id"]
         fine_dict = p_info["sanction"]["fine"]
         pt_dict = p_info["sanction"]["license_points"]

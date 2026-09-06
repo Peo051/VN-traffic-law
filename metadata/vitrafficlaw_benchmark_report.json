@@ -7,8 +7,8 @@
     "source_derived_gold": 74
   },
   "status_distribution": {
-    "no_violation": 143,
-    "violation": 762,
+    "no_violation": 153,
+    "violation": 752,
     "insufficient_facts": 42,
     "multiple_violations": 3
   },
@@ -18,127 +18,1252 @@
     "missing_concepts": [],
     "coverage_pct": 100.0
   },
+  "concept_category_coverage": [
+    {
+      "violation_id": "VIO_CHILD_RESTRAINT_NONCOMPLIANCE",
+      "canonical_name_vi": "Không bảo đảm vị trí ngồi hoặc thiết bị an toàn cho trẻ em trên ô tô",
+      "positive": 17,
+      "negative": 18,
+      "insufficient_facts": 3,
+      "source_gold": 6
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+      "canonical_name_vi": "Điều khiển xe khi không có giấy phép lái xe bắt buộc",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+      "canonical_name_vi": "Điều khiển phương tiện có nồng độ cồn",
+      "positive": 26,
+      "negative": 1,
+      "insufficient_facts": 4,
+      "source_gold": 5
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_INVALID_LICENSE",
+      "canonical_name_vi": "Điều khiển xe với giấy phép lái xe không còn hiệu lực",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE",
+      "canonical_name_vi": "Điều khiển phương tiện có chất ma túy hoặc chất kích thích bị cấm",
+      "positive": 20,
+      "negative": 0,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS",
+      "canonical_name_vi": "Điều khiển xe với hạng giấy phép không phù hợp",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+      "canonical_name_vi": "Chạy xe trên làn dừng khẩn cấp khi không có tình huống khẩn cấp",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD",
+      "canonical_name_vi": "Không giảm tốc độ khi gặp tình huống nguy hiểm",
+      "positive": 16,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_USE_REQUIRED_HEADLIGHTS",
+      "canonical_name_vi": "Không bật đèn chiếu sáng khi pháp luật yêu cầu",
+      "positive": 16,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_AT_INTERSECTION",
+      "canonical_name_vi": "Không nhường đường đúng quy tắc tại nơi giao nhau",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE",
+      "canonical_name_vi": "Không nhường đường cho xe xin vượt khi đủ điều kiện",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PEDESTRIAN",
+      "canonical_name_vi": "Không giảm tốc hoặc nhường người đi bộ qua đường",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+      "canonical_name_vi": "Không nhường đường cho xe ưu tiên đang phát tín hiệu",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING",
+      "canonical_name_vi": "Không giảm tốc hoặc nhường đường khi tránh xe ngược chiều",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_TURNING",
+      "canonical_name_vi": "Không nhường đường khi chuyển hướng",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_OVERTAKE",
+      "canonical_name_vi": "Vượt xe không đúng bên hoặc khi không đủ điều kiện",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_PARKING",
+      "canonical_name_vi": "Đỗ xe tại vị trí hoặc theo cách không được phép",
+      "positive": 14,
+      "negative": 3,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_STOPPING",
+      "canonical_name_vi": "Dừng xe tại vị trí hoặc theo cách không được phép",
+      "positive": 14,
+      "negative": 3,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_U_TURN",
+      "canonical_name_vi": "Quay đầu xe tại nơi không được phép",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_IMPROPER_HIGH_BEAM_USE",
+      "canonical_name_vi": "Không chuyển sang đèn chiếu gần khi được yêu cầu",
+      "positive": 16,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_IMPROPER_HORN_USE",
+      "canonical_name_vi": "Sử dụng còi không đúng mục đích, thời gian hoặc âm lượng",
+      "positive": 16,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED",
+      "canonical_name_vi": "Che lấp, sửa đổi hoặc gắn biển số không đúng quy định",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_EXCESS_PASSENGERS",
+      "canonical_name_vi": "Chở quá số người cho phép trên xe mô tô hoặc xe gắn máy",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE",
+      "canonical_name_vi": "Không đội mũ bảo hiểm đạt chuẩn hoặc không cài quai đúng quy cách",
+      "positive": 17,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_STUNT_RIDING",
+      "canonical_name_vi": "Điều khiển xe mô tô, xe gắn máy bằng tư thế hoặc thao tác nguy hiểm",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_OPERATE_UNROADWORTHY_VEHICLE",
+      "canonical_name_vi": "Đưa phương tiện không bảo đảm an toàn kỹ thuật tham gia giao thông",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE",
+      "canonical_name_vi": "Người đi bộ qua đường không đúng vị trí hoặc tín hiệu",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_PHONE_USE_WHILE_DRIVING",
+      "canonical_name_vi": "Cầm và sử dụng điện thoại hoặc thiết bị điện tử khi phương tiện đang di chuyển",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_RAIL_CROSSING_NONCOMPLIANCE",
+      "canonical_name_vi": "Không dừng hoặc quan sát đúng quy định tại đường ngang đường sắt",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED",
+      "canonical_name_vi": "Không mang theo giấy tờ phương tiện bắt buộc",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_REVERSING_IN_PROHIBITED_LOCATION",
+      "canonical_name_vi": "Lùi xe tại vị trí bị cấm",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ROAD_MARKING_NONCOMPLIANCE",
+      "canonical_name_vi": "Không chấp hành vạch kẻ đường áp dụng",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_ROAD_SIGN_NONCOMPLIANCE",
+      "canonical_name_vi": "Không chấp hành biển báo hiệu đường bộ áp dụng",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_SEATBELT_NONCOMPLIANCE",
+      "canonical_name_vi": "Không thắt dây đai an toàn tại chỗ có trang bị",
+      "positive": 17,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_SPEED_EXCEED_LIMIT",
+      "canonical_name_vi": "Điều khiển phương tiện vượt quá tốc độ giới hạn",
+      "positive": 49,
+      "negative": 7,
+      "insufficient_facts": 5,
+      "source_gold": 22
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE",
+      "canonical_name_vi": "Không chấp hành hiệu lệnh người điều khiển giao thông",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE",
+      "canonical_name_vi": "Không chấp hành tín hiệu đèn giao thông áp dụng",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_UNSAFE_DOOR_OPENING",
+      "canonical_name_vi": "Mở cửa xe khi chưa dừng hoặc chưa bảo đảm an toàn",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_UNSAFE_FOLLOWING_DISTANCE",
+      "canonical_name_vi": "Không giữ khoảng cách an toàn với xe phía trước",
+      "positive": 16,
+      "negative": 4,
+      "insufficient_facts": 3,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_UNSAFE_LANE_CHANGE",
+      "canonical_name_vi": "Chuyển làn không đúng nơi, không báo hiệu hoặc không an toàn",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_UNSAFE_REVERSING",
+      "canonical_name_vi": "Lùi xe không quan sát, không báo hiệu hoặc không an toàn",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_UNSAFE_TURN_OR_NO_SIGNAL",
+      "canonical_name_vi": "Chuyển hướng không báo hiệu hoặc không bảo đảm an toàn",
+      "positive": 16,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_WRONG_DIRECTION",
+      "canonical_name_vi": "Đi không đúng chiều được phép",
+      "positive": 17,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    },
+    {
+      "violation_id": "VIO_WRONG_LANE",
+      "canonical_name_vi": "Đi không đúng làn đường hoặc làn dành riêng",
+      "positive": 18,
+      "negative": 3,
+      "insufficient_facts": 0,
+      "source_gold": 1
+    }
+  ],
+  "concept_category_exceptions": [
+    {
+      "violation_id": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_INVALID_LICENSE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE",
+      "missing_categories": [
+        "negative"
+      ]
+    },
+    {
+      "violation_id": "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_AT_INTERSECTION",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PEDESTRIAN",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_FAIL_YIELD_WHEN_TURNING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_OVERTAKE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_ILLEGAL_U_TURN",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_EXCESS_PASSENGERS",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_MOTORCYCLE_STUNT_RIDING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_OPERATE_UNROADWORTHY_VEHICLE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_PHONE_USE_WHILE_DRIVING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_RAIL_CROSSING_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_REVERSING_IN_PROHIBITED_LOCATION",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_ROAD_MARKING_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_ROAD_SIGN_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_UNSAFE_DOOR_OPENING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_UNSAFE_LANE_CHANGE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_UNSAFE_REVERSING",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_UNSAFE_TURN_OR_NO_SIGNAL",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_WRONG_DIRECTION",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    },
+    {
+      "violation_id": "VIO_WRONG_LANE",
+      "missing_categories": [
+        "insufficient_facts"
+      ]
+    }
+  ],
   "family_coverage": [
     {
       "family": "safety_equipment",
       "concepts_count": 6,
-      "cases_count": 152,
-      "source_gold_count": 10,
-      "diagnostic_cases_count": 9
+      "cases_count": 154,
+      "source_gold_count": 11,
+      "diagnostic_cases_count": 154
     },
     {
       "family": "driver_documents",
       "concepts_count": 3,
       "cases_count": 60,
       "source_gold_count": 3,
-      "diagnostic_cases_count": 3
+      "diagnostic_cases_count": 60
     },
     {
       "family": "alcohol_and_substances",
       "concepts_count": 2,
       "cases_count": 54,
-      "source_gold_count": 5,
-      "diagnostic_cases_count": 4
+      "source_gold_count": 6,
+      "diagnostic_cases_count": 54
     },
     {
       "family": "lane_and_direction",
       "concepts_count": 4,
       "cases_count": 79,
       "source_gold_count": 4,
-      "diagnostic_cases_count": 3
+      "diagnostic_cases_count": 79
     },
     {
       "family": "speed",
       "concepts_count": 3,
-      "cases_count": 106,
-      "source_gold_count": 22,
-      "diagnostic_cases_count": 16
+      "cases_count": 107,
+      "source_gold_count": 24,
+      "diagnostic_cases_count": 107
     },
     {
       "family": "intersection_and_right_of_way",
       "concepts_count": 4,
       "cases_count": 76,
       "source_gold_count": 4,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 76
     },
     {
       "family": "overtaking",
       "concepts_count": 2,
       "cases_count": 38,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 38
     },
     {
       "family": "pedestrian_and_crossing",
       "concepts_count": 2,
       "cases_count": 38,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 38
     },
     {
       "family": "special_maneuvers",
       "concepts_count": 8,
       "cases_count": 152,
       "source_gold_count": 8,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 152
     },
     {
       "family": "stopping_and_parking",
       "concepts_count": 2,
       "cases_count": 40,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 2
+      "diagnostic_cases_count": 40
     },
     {
       "family": "vehicle_condition",
       "concepts_count": 2,
       "cases_count": 38,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 38
     },
     {
       "family": "driver_distraction",
       "concepts_count": 1,
-      "cases_count": 20,
+      "cases_count": 19,
       "source_gold_count": 1,
-      "diagnostic_cases_count": 1
+      "diagnostic_cases_count": 19
     },
     {
       "family": "vehicle_documents",
       "concepts_count": 1,
       "cases_count": 19,
       "source_gold_count": 1,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 19
     },
     {
       "family": "road_sign_compliance",
       "concepts_count": 2,
       "cases_count": 38,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 0
+      "diagnostic_cases_count": 38
     },
     {
       "family": "traffic_signal",
       "concepts_count": 2,
-      "cases_count": 39,
+      "cases_count": 38,
       "source_gold_count": 2,
-      "diagnostic_cases_count": 1
+      "diagnostic_cases_count": 38
     }
   ],
+  "family_coverage_semantics": "additive primary-family assignment; multi-family cases use their first declared family tag",
   "vehicle_coverage": {
-    "car": 436,
+    "car": 417,
     "motorcycle": 279,
-    "moped": 235
+    "moped": 235,
+    "not_applicable": 19
   },
+  "vehicle_coverage_categories": [
+    "car",
+    "motorcycle",
+    "moped",
+    "not_applicable",
+    "no_primary_vehicle",
+    "other"
+  ],
+  "actor_coverage": {
+    "driver": 861,
+    "motorcycle_rider": 70,
+    "pedestrian": 19
+  },
+  "actor_coverage_categories": [
+    "driver",
+    "motorcycle_rider",
+    "passenger",
+    "pedestrian",
+    "not_applicable",
+    "other"
+  ],
   "diagnostic_summary": {
     "temporal_cases": 8,
     "threshold_cases": 16,
     "missing_fact_cases": 42,
-    "negative_cases": 143,
+    "negative_cases": 153,
     "confusion_cases": 7,
     "multi_violation_cases": 3
   },
+  "diagnostic_subsets": {
+    "subsets": {
+      "temporal_pairs": {
+        "count": 8,
+        "status_counts": {
+          "no_violation": 2,
+          "violation": 6
+        },
+        "missing": [],
+        "unexpected": []
+      },
+      "threshold_pairs": {
+        "count": 16,
+        "status_counts": {
+          "violation": 14,
+          "no_violation": 2
+        },
+        "missing": [],
+        "unexpected": []
+      },
+      "missing_fact_pairs": {
+        "count": 44,
+        "status_counts": {
+          "insufficient_facts": 41,
+          "violation": 3
+        },
+        "missing": [],
+        "unexpected": []
+      },
+      "confusion_pairs": {
+        "count": 7,
+        "status_counts": {
+          "violation": 7
+        },
+        "missing": [],
+        "unexpected": []
+      },
+      "multi_violation_cases": {
+        "count": 3,
+        "status_counts": {
+          "multiple_violations": 3
+        },
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "mismatches": [],
+    "status": "PASS"
+  },
   "source_derived_gold_count": 74,
+  "source_gold_audit": {
+    "total": 74,
+    "phase6_grounded": 40,
+    "coverage_expansion": 34,
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "speed_point_audit": {
+    "expected_points": {
+      "car": {
+        "T1": 0,
+        "T2": 2,
+        "T3": 4,
+        "T4": 6
+      },
+      "motorcycle": {
+        "T1": 0,
+        "T2": 0,
+        "T3": 4
+      }
+    },
+    "assertion_count": 44,
+    "assertions": [
+      {
+        "case_id": "CASE_TEMP_SPEED_CAR_2025",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 15,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_TEMP_SPEED_CAR_2026",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 15,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_5_0",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 5.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_9_999",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 9.999,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_10_0",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 10.0,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_20_0",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 20.0,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_20_001",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 20.001,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_35_0",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 35.0,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_THRESH_CAR_SPEED_35_001",
+        "vehicle_type": "car",
+        "tier": "T4",
+        "speed_excess": 35.001,
+        "expected_points": 6,
+        "actual_points": 6,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C"
+      },
+      {
+        "case_id": "CASE_THRESH_MOTO_SPEED_9_999",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 9.999,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_THRESH_MOTO_SPEED_10_0",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 10.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_THRESH_MOTO_SPEED_20_0",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 20.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_THRESH_MOTO_SPEED_20_001",
+        "vehicle_type": "motorcycle",
+        "tier": "T3",
+        "speed_excess": 20.001,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B"
+      },
+      {
+        "case_id": "CASE_MISSING_SPEED_COMPLETE",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 18,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_MULTI_CAR_SPEED_AND_PHONE",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 16,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_02",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 16,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_05",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 8,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_07",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 28,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_10",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 16,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_13",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 8,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_14",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 16,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_16",
+        "vehicle_type": "car",
+        "tier": "T4",
+        "speed_excess": 42,
+        "expected_points": 6,
+        "actual_points": 6,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C"
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_17",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 8,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_19",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 28,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_20",
+        "vehicle_type": "motorcycle",
+        "tier": "T3",
+        "speed_excess": 42,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T1_MIN",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 5.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T1_JUST_ABOVE_MIN",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 5.001,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T1_JUST_BELOW_T2",
+        "vehicle_type": "car",
+        "tier": "T1",
+        "speed_excess": 9.999,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T2_EXACT_10",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 10.0,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T2_JUST_ABOVE_10",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 10.001,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T2_JUST_BELOW_20",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 19.999,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T2_EXACT_20",
+        "vehicle_type": "car",
+        "tier": "T2",
+        "speed_excess": 20.0,
+        "expected_points": 2,
+        "actual_points": 2,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T3_JUST_ABOVE_20",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 20.001,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T3_JUST_BELOW_35",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 34.999,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T3_EXACT_35",
+        "vehicle_type": "car",
+        "tier": "T3",
+        "speed_excess": 35.0,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_CAR_T4_JUST_ABOVE_35",
+        "vehicle_type": "car",
+        "tier": "T4",
+        "speed_excess": 35.001,
+        "expected_points": 6,
+        "actual_points": 6,
+        "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+        "actual_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C"
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T1_MIN",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 5.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T1_JUST_ABOVE_MIN",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 5.001,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T1_JUST_BELOW_10",
+        "vehicle_type": "motorcycle",
+        "tier": "T1",
+        "speed_excess": 9.999,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T2_EXACT_10",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 10.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T2_JUST_ABOVE_10",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 10.001,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T2_JUST_BELOW_20",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 19.999,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T2_EXACT_20",
+        "vehicle_type": "motorcycle",
+        "tier": "T2",
+        "speed_excess": 20.0,
+        "expected_points": 0,
+        "actual_points": 0,
+        "expected_point_rule_id": null,
+        "actual_point_rule_id": null
+      },
+      {
+        "case_id": "CASE_SRC_GOLD_GOLD_SPEED_MOTO_T3_JUST_ABOVE_20",
+        "vehicle_type": "motorcycle",
+        "tier": "T3",
+        "speed_excess": 20.001,
+        "expected_points": 4,
+        "actual_points": 4,
+        "expected_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+        "actual_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B"
+      }
+    ],
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "child_restraint_audit": {
+    "effective_date": "2026-08-15",
+    "audited_sanctions": 17,
+    "expected_nd168_provision": "ND_168_2024_ART_6_CL_3_PT_M",
+    "mismatches": [],
+    "status": "PASS"
+  },
+  "stale_legal_reference_scan": {
+    "forbidden_reference_patterns_checked": 3,
+    "effective_date": "2026-08-15",
+    "findings": [],
+    "status": "PASS"
+  },
+  "document_display_mapping": {
+    "ND_168_2024": "Nghị định 168/2024/NĐ-CP",
+    "ND_238_2026": "Nghị định 238/2026/NĐ-CP"
+  },
+  "arithmetic_reconciliation": {
+    "origin_sum": 950,
+    "status_sum": 950,
+    "family_total_sum": 950,
+    "family_source_gold_sum": 74,
+    "expected_total": 950,
+    "expected_source_gold": 74,
+    "invariants": {
+      "origin_sum_equals_total": true,
+      "status_sum_equals_total": true,
+      "family_total_sum_equals_total": true,
+      "family_source_gold_sum_equals_source_gold": true
+    },
+    "status": "PASS"
+  },
   "human_reviewed_gold_count": 0,
-  "review_queue_count": 0
+  "review_queue_count": 0,
+  "audit_status": "PASS",
+  "readiness": {
+    "AUDIT_OVERRIDE": false,
+    "READY_FOR_BENCHMARK_HUMAN_REVIEW": true,
+    "FINAL_BENCHMARK_FROZEN": false
+  }
 }
