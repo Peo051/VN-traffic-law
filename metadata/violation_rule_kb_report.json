@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "timestamp": "2026-09-06T05:01:43.976340+00:00",
+  "timestamp": "2026-09-06T05:06:00.384149+00:00",
   "checks": {
     "rule_schema_valid": "PASS",
     "penalty_version_schema_valid": "PASS",
@@ -212,7 +212,7 @@
     },
     {
       "mapping": "car_tier4",
-      "legacy_report_provision_id": "ND_168_2024_ART_9_CL_9_PT_A",
+      "legacy_report_provision_id": "ND_168_2024_ART_6_CL_9_PT_A",
       "canonical_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
       "rule_id": "RULE_SPEED_CAR_TIER_04",
       "status": "report_only_mismatch",

@@ -1,7 +1,7 @@
 # ViTrafficLaw Sanction Rule Knowledge Base — Validation Report
 
 - **Overall Status**: `PASS`
-- **Timestamp**: `2026-09-06T05:01:43.976340+00:00`
+- **Timestamp**: `2026-09-06T05:06:00.384149+00:00`
 - **Total Rules**: `104`
 - **Total Penalty Versions**: `106`
 - **Total License Point Rules**: `9`
@@ -64,7 +64,7 @@ The following four labels are retained only as audit inputs; they are not canoni
 | Mapping | Legacy report provision | Canonical provision | Status |
 | :--- | :--- | :--- | :--- |
 | `car_tier2` | `ND_168_2024_ART_6_CL_5_PT_I` | `ND_168_2024_ART_6_CL_5_PT_DD` | `report_only_mismatch` |
-| `car_tier4` | `ND_168_2024_ART_9_CL_9_PT_A` | `ND_168_2024_ART_6_CL_7_PT_A` | `report_only_mismatch` |
+| `car_tier4` | `ND_168_2024_ART_6_CL_9_PT_A` | `ND_168_2024_ART_6_CL_7_PT_A` | `report_only_mismatch` |
 | `moto_tier1` | `ND_168_2024_ART_7_CL_2_PT_A` | `ND_168_2024_ART_7_CL_2_PT_B` | `report_only_mismatch` |
 | `moto_tier3` | `ND_168_2024_ART_7_CL_7_PT_A` | `ND_168_2024_ART_7_CL_8_PT_A` | `report_only_mismatch` |
 

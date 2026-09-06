@@ -79,7 +79,7 @@ class RuleValidator:
             "rule_id": "RULE_SPEED_CAR_TIER_02",
         },
         "car_tier4": {
-            "legacy_report_provision_id": "ND_168_2024_ART_9_CL_9_PT_A",
+            "legacy_report_provision_id": "ND_168_2024_ART_6_CL_9_PT_A",
             "canonical_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
             "rule_id": "RULE_SPEED_CAR_TIER_04",
         },
@@ -747,7 +747,7 @@ class RuleValidator:
         mut_versions = copy.deepcopy(penalty_versions)
         for v in mut_versions:
             if v.rule_id == "RULE_SPEED_CAR_TIER_04":
-                v.legal_basis.provision_id = "ND_168_2024_ART_9_CL_9_PT_A"
+                v.legal_basis.provision_id = "ND_168_2024_ART_6_CL_9_PT_A"
         results["car_tier4_source_mutation"] = bool(self._speed_provenance_issues(mut_versions))
 
         # 10. Motorcycle tier 1 sanction source mutation (b -> a)
