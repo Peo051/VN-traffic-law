@@ -62,7 +62,7 @@ def main():
             gold_cases = json.load(f).get("cases", [])
 
     print(f"Loaded {len(rules)} rules, {len(versions)} versions, {len(point_rules)} point rules, {len(gold_cases)} gold cases.")
-    print("Running 20-check validation suite...")
+    print("Running 24-check validation suite...")
 
     validator = RuleValidator(base_dir=str(repo_root))
     report = validator.validate_rules(rules, versions, point_rules, gold_cases)

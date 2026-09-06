@@ -55,7 +55,7 @@ python scripts/build_violation_rules.py --family speed
 ```bash
 python scripts/validate_violation_rules.py
 ```
-Kiểm tra 20 chỉ tiêu chất lượng: Schema Draft 2020-12, tính duy nhất ID, tính hợp lệ concept/actor/vehicle/facts/operators, ranh giới tiền phạt, điểm trừ, không chồng lấn thời gian, không chồng lấn điều kiện, và 34 ca kiểm thử vàng (Gold Benchmark).
+Kiểm tra 24 chỉ tiêu chất lượng: Schema Draft 2020-12, tính duy nhất ID, tính hợp lệ concept/actor/vehicle/facts/operators, ranh giới tiền phạt, điểm trừ, provenance source tốc độ, liên kết hành vi–point-rule, không chồng lấn thời gian, không chồng lấn điều kiện, và 40 ca kiểm thử vàng (Gold Benchmark).
 
 ### C. Khảo sát Độ phủ (Coverage & Candidate Audit)
 ```bash
