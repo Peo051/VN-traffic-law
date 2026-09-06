@@ -11,6 +11,7 @@ import json
 import math
 import re
 import unicodedata
+from datetime import datetime
 from difflib import SequenceMatcher
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -24,7 +25,43 @@ CASES = BENCHMARK / "cases"
 SPLITS = BENCHMARK / "splits"
 HUMAN_REVIEW = BENCHMARK / "human_review"
 ANNOTATION = BENCHMARK / "annotation"
+ANNOTATIONS = HUMAN_REVIEW / "annotations"
 METADATA = ROOT / "metadata"
+PILOT_CASE_COUNT = 25
+REVIEWER_IDS = ("R01", "R02")
+GUIDELINE_VERSION = "0.1"
+TEMPORAL_APPLICABILITY = (
+    "applicable",
+    "not_yet_effective",
+    "expired",
+    "insufficient_temporal_information",
+)
+GUIDELINE_ISSUE_CATEGORIES = (
+    "unclear_fact_definition",
+    "unclear_vehicle_scope",
+    "citation_entry_difficult",
+    "temporal_rule_confusing",
+    "multiple_violation_unclear",
+    "missing_fact_unclear",
+    "scenario_ambiguous",
+)
+FORBIDDEN_REVIEW_KEYS = {
+    "expected",
+    "case_origin",
+    "split",
+    "quarantine",
+    "quarantine_reason",
+    "source_gold_status",
+    "rule_engine",
+    "machine_confidence",
+    "gold",
+    "expected_answer",
+    "reviewer_name",
+    "reviewer_email",
+    "email",
+    "phone",
+    "personal_data",
+}
 
 STATUSES = ("violation", "no_violation", "insufficient_facts", "multiple_violations")
 WORKFLOW_STATES = (
@@ -58,6 +95,68 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def read_annotation_records(path: Path) -> list[dict[str, Any]]:
+    """Read one JSONL file or all JSONL files in an annotation directory."""
+    if path.is_dir():
+        rows: list[dict[str, Any]] = []
+        for child in sorted(path.glob("*.jsonl")):
+            rows.extend(read_jsonl(child))
+        return rows
+    return read_jsonl(path)
+
+
+def pilot_assignment_rows() -> list[dict[str, Any]]:
+    return read_jsonl(HUMAN_REVIEW / "pilot_assignments.jsonl")
+
+
+def pilot_case_ids() -> list[str]:
+    return [row["review_case_id"] for row in pilot_assignment_rows()]
+
+
+def _forbidden_review_paths(value: Any, path: str = "") -> list[str]:
+    """Find machine/audit metadata that must not be copied into a blind review."""
+    found: list[str] = []
+    if isinstance(value, Mapping):
+        for key, child in value.items():
+            child_path = f"{path}.{key}" if path else str(key)
+            if str(key).casefold() in FORBIDDEN_REVIEW_KEYS:
+                found.append(child_path)
+            found.extend(_forbidden_review_paths(child, child_path))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            found.extend(_forbidden_review_paths(child, f"{path}[{index}]"))
+    return found
+
+
+def pilot_completion(records_a: list[Mapping[str, Any]], records_b: list[Mapping[str, Any]]) -> dict[str, Any]:
+    pilot_ids = set(pilot_case_ids())
+    counts = {
+        "R01": len({r.get("review_case_id") for r in records_a if r.get("review_case_id") in pilot_ids}),
+        "R02": len({r.get("review_case_id") for r in records_b if r.get("review_case_id") in pilot_ids}),
+    }
+    return {
+        "pilot_case_count": len(pilot_ids),
+        "reviewer_counts": counts,
+        "complete": counts["R01"] == PILOT_CASE_COUNT and counts["R02"] == PILOT_CASE_COUNT,
+        "pilot_case_ids": sorted(pilot_ids),
+    }
+
+
+def pilot_readiness(
+    completion: Mapping[str, Any],
+    disagreement_case_ids: Iterable[str],
+    adjudicator_records: Iterable[Mapping[str, Any]] = (),
+) -> bool:
+    """Return the conservative gate for starting the remaining review set."""
+    if not completion.get("complete"):
+        return False
+    disagreement_ids = set(disagreement_case_ids)
+    resolved_ids = {
+        row.get("review_case_id")
+        for row in adjudicator_records
+        if row.get("reviewer_id") == "ADJ01"
+    }
+    return disagreement_ids.issubset(resolved_ids)
 def write_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -654,6 +753,17 @@ def canonical_citation(value: Any) -> dict[str, Any]:
     if isinstance(value, Mapping):
         document = value.get("document_id") or value.get("document")
         provision = value.get("provision_id") or value.get("citation") or ""
+        if not provision and document:
+            article = value.get("article")
+            clause = value.get("clause")
+            point = value.get("point")
+            return {
+                "document_id": document,
+                "article": article,
+                "clause": clause,
+                "point": point,
+                "provision_id": f"{document}_ART_{article}" + (f"_CL_{clause}" if clause is not None else "") + (f"_PT_{point}" if point is not None else ""),
+            }
     else:
         document = None
         provision = str(value)
@@ -710,26 +820,78 @@ def build_source_reference_package(sample_rows: list[Mapping[str, Any]], by_id: 
     return package
 
 
-def validate_annotation_records(records: list[Mapping[str, Any]], *, cases: Mapping[str, Mapping[str, Any]], adjudicator_records: list[Mapping[str, Any]] | None = None) -> list[str]:
+def validate_annotation_records(
+    records: list[Mapping[str, Any]],
+    *,
+    cases: Mapping[str, Mapping[str, Any]],
+    adjudicator_records: list[Mapping[str, Any]] | None = None,
+    expected_reviewer_id: str | None = None,
+    expected_case_ids: Iterable[str] | None = None,
+    require_submission_metadata: bool = False,
+) -> list[str]:
+    """Validate annotations without ever deriving an answer from the machine gold.
+
+    ``require_submission_metadata`` is enabled by the execution scripts.  It is
+    optional here to keep the Phase 7.2 programmatic API backward compatible for
+    callers that build in-memory records in tests.
+    """
     errors: list[str] = []
     seen: set[tuple[str, str]] = set()
     valid_ids = set(cases)
+    expected_ids = set(expected_case_ids or ())
     valid_violation_ids = canonical_concepts()
     valid_provision_ids = canonical_provisions()
-    adjudicators = {record.get("review_case_id") for record in adjudicator_records or []}
+    adjudicators = {
+        record.get("review_case_id")
+        for record in adjudicator_records or []
+        if record.get("reviewer_id") == "ADJ01"
+    }
     for index, record in enumerate(records):
         prefix = f"record[{index}]"
         reviewer_id = record.get("reviewer_id")
         case_id = record.get("review_case_id")
         if not isinstance(reviewer_id, str) or not REVIEWER_RE.fullmatch(reviewer_id):
             errors.append(f"{prefix}: invalid reviewer_id")
+        if expected_reviewer_id and reviewer_id != expected_reviewer_id:
+            errors.append(f"{prefix}: reviewer_id does not match {expected_reviewer_id}")
         if case_id not in valid_ids:
             errors.append(f"{prefix}: invalid review_case_id")
+        if expected_ids and case_id not in expected_ids:
+            errors.append(f"{prefix}: review_case_id is outside the pilot")
         key = (str(reviewer_id), str(case_id))
         if key in seen:
             errors.append(f"{prefix}: duplicate reviewer/case")
         seen.add(key)
+        forbidden = _forbidden_review_paths(record)
+        if forbidden:
+            errors.append(f"{prefix}: forbidden machine metadata: {', '.join(forbidden)}")
+        if require_submission_metadata:
+            for field in ("annotation_version", "submitted_at", "guideline_version"):
+                if not isinstance(record.get(field), str) or not record.get(field):
+                    errors.append(f"{prefix}: missing {field}")
+            if isinstance(record.get("submitted_at"), str):
+                try:
+                    datetime.fromisoformat(record["submitted_at"].replace("Z", "+00:00"))
+                except ValueError:
+                    errors.append(f"{prefix}: submitted_at must be ISO-8601")
+            if record.get("guideline_version") != GUIDELINE_VERSION:
+                errors.append(f"{prefix}: unsupported guideline_version")
+            if not isinstance(record.get("annotation_id"), str) or not re.fullmatch(r"ANN_[A-Z0-9_]+", str(record.get("annotation_id"))):
+                errors.append(f"{prefix}: invalid annotation_id")
+            stage_a_value = record.get("stage_a")
+            if not isinstance(stage_a_value, Mapping):
+                errors.append(f"{prefix}: stage_a must be an object")
+            else:
+                for field in ("facts", "missing_facts", "ambiguous", "actor", "vehicle"):
+                    if field not in stage_a_value:
+                        errors.append(f"{prefix}: stage_a missing {field}")
+            for field in ("status", "violation_ids", "normative_citations", "sanction_citations", "fine", "license_points"):
+                if field not in record.get("stage_b", {}):
+                    errors.append(f"{prefix}: stage_b missing {field}")
         stage_b = record.get("stage_b", {})
+        if not isinstance(stage_b, Mapping):
+            errors.append(f"{prefix}: stage_b must be an object")
+            stage_b = {}
         status = stage_b.get("status")
         if status not in STATUSES:
             errors.append(f"{prefix}: invalid status")
@@ -754,6 +916,11 @@ def validate_annotation_records(records: list[Mapping[str, Any]], *, cases: Mapp
         point_items = points if isinstance(points, list) else [points]
         if points is not None and any(isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 12 for value in point_items):
             errors.append(f"{prefix}: invalid license_points")
+        temporal = stage_b.get("temporal_applicability")
+        if temporal is not None and temporal not in TEMPORAL_APPLICABILITY and not isinstance(temporal, Mapping):
+            errors.append(f"{prefix}: invalid temporal_applicability")
+        if "needs_source_check" in stage_b and not isinstance(stage_b.get("needs_source_check"), bool):
+            errors.append(f"{prefix}: needs_source_check must be boolean")
         for citation_field in ("normative_citations", "sanction_citations"):
             for citation in stage_b.get(citation_field, []):
                 if isinstance(citation, Mapping):
@@ -772,6 +939,23 @@ def validate_annotation_records(records: list[Mapping[str, Any]], *, cases: Mapp
         state = record.get("workflow_state", "not_reviewed")
         if state not in WORKFLOW_STATES:
             errors.append(f"{prefix}: invalid workflow_state")
+        if require_submission_metadata and reviewer_id == "R01" and state == "reviewer_b_complete":
+            errors.append(f"{prefix}: R01 must use reviewer_a_complete for first-pass submission")
+        if require_submission_metadata and reviewer_id == "R02" and state == "reviewer_a_complete":
+            errors.append(f"{prefix}: R02 must use reviewer_b_complete for first-pass submission")
+        if require_submission_metadata and reviewer_id in {"R01", "R02"} and state not in {"reviewer_a_complete", "reviewer_b_complete", "agreement", "needs_adjudication", "adjudicated", "human_gold"}:
+            errors.append(f"{prefix}: submitted reviewer record has incomplete workflow_state")
+        if require_submission_metadata and state in {"agreement", "needs_adjudication", "adjudicated", "human_gold"}:
+            reviewer_count = len({
+                item.get("reviewer_id")
+                for item in records
+                if item.get("review_case_id") == case_id and str(item.get("reviewer_id", "")).startswith("R")
+            })
+            if reviewer_count < 2:
+                errors.append(f"{prefix}: {state} requires both independent reviewer submissions")
+        issue_categories = record.get("guideline_issue_categories", [])
+        if not isinstance(issue_categories, list) or any(item not in GUIDELINE_ISSUE_CATEGORIES for item in issue_categories):
+            errors.append(f"{prefix}: invalid guideline_issue_categories")
         if state == "human_gold" and not promotion_gate(records, case_id, adjudicator_records):
             errors.append(f"{prefix}: human_gold promotion gate failed")
         if state == "adjudicated" and case_id not in adjudicators:
@@ -792,17 +976,106 @@ def promotion_gate(records: list[Mapping[str, Any]], case_id: str, adjudicator_r
     critical = (
         (a.get("stage_b", {}).get("status"), b.get("stage_b", {}).get("status")),
         (tuple(sorted(a.get("stage_b", {}).get("violation_ids", []))), tuple(sorted(b.get("stage_b", {}).get("violation_ids", [])))),
-        (tuple(sorted(a.get("stage_b", {}).get("normative_citations", []))), tuple(sorted(b.get("stage_b", {}).get("normative_citations", [])))),
-        (tuple(sorted(a.get("stage_b", {}).get("sanction_citations", []))), tuple(sorted(b.get("stage_b", {}).get("sanction_citations", [])))),
+        (_citation_set(a.get("stage_b", {}).get("normative_citations", [])), _citation_set(b.get("stage_b", {}).get("normative_citations", []))),
+        (_citation_set(a.get("stage_b", {}).get("sanction_citations", [])), _citation_set(b.get("stage_b", {}).get("sanction_citations", []))),
         (a.get("stage_b", {}).get("fine"), b.get("stage_b", {}).get("fine")),
         (a.get("stage_b", {}).get("license_points"), b.get("stage_b", {}).get("license_points")),
+        (a.get("stage_b", {}).get("temporal_applicability"), b.get("stage_b", {}).get("temporal_applicability")),
     )
     if all(left == right for left, right in critical):
         return True
-    return any(record.get("review_case_id") == case_id for record in adjudicator_records or [])
+    return any(record.get("review_case_id") == case_id and record.get("reviewer_id") == "ADJ01" for record in adjudicator_records or [])
 
 
-def agreement_report(records_a: list[Mapping[str, Any]], records_b: list[Mapping[str, Any]]) -> dict[str, Any]:
+def _citation_set(values: Iterable[Any]) -> set[str]:
+    return {json.dumps(canonical_citation(value), sort_keys=True) for value in values}
+
+
+def _stage_value(record: Mapping[str, Any], primary: str, alias: str) -> Any:
+    stage_a = record.get("stage_a", {})
+    if not isinstance(stage_a, Mapping):
+        return None
+    return stage_a.get(primary) if stage_a.get(primary) is not None else stage_a.get(alias)
+
+
+def compare_annotation_pair(left: Mapping[str, Any], right: Mapping[str, Any]) -> dict[str, Any]:
+    """Return only human-vs-human differences for one case."""
+    a = left.get("stage_b", {})
+    b = right.get("stage_b", {})
+    dimensions: list[str] = []
+    if a.get("status") != b.get("status"):
+        dimensions.append("status")
+    if set(a.get("violation_ids", [])) != set(b.get("violation_ids", [])):
+        dimensions.append("violation_ids")
+    if _stage_value(left, "actor", "actor_type") != _stage_value(right, "actor", "actor_type"):
+        dimensions.append("actor")
+    if _stage_value(left, "vehicle", "vehicle_type") != _stage_value(right, "vehicle", "vehicle_type"):
+        dimensions.append("vehicle")
+    if set(left.get("stage_a", {}).get("missing_facts", [])) != set(right.get("stage_a", {}).get("missing_facts", [])):
+        dimensions.append("missing_facts")
+    if a.get("temporal_applicability") != b.get("temporal_applicability"):
+        dimensions.append("temporal_applicability")
+    if _citation_set(a.get("normative_citations", [])) != _citation_set(b.get("normative_citations", [])):
+        dimensions.append("normative_citations")
+    if _citation_set(a.get("sanction_citations", [])) != _citation_set(b.get("sanction_citations", [])):
+        dimensions.append("sanction_citations")
+    if a.get("fine") != b.get("fine"):
+        dimensions.append("fine")
+    if a.get("license_points") != b.get("license_points"):
+        dimensions.append("license_points")
+    if left.get("stage_a", {}).get("ambiguous") != right.get("stage_a", {}).get("ambiguous"):
+        dimensions.append("scenario_ambiguity")
+    critical = bool(set(dimensions) & {"status", "violation_ids", "temporal_applicability", "normative_citations", "sanction_citations", "fine", "license_points"})
+    return {"review_case_id": left.get("review_case_id"), "dimensions": dimensions, "critical": critical, "agreement": not dimensions}
+
+
+def guideline_issue_counts(records: Iterable[Mapping[str, Any]]) -> dict[str, int]:
+    counts = Counter()
+    for record in records:
+        for category in record.get("guideline_issue_categories", []):
+            counts[str(category)] += 1
+    return dict(sorted(counts.items()))
+
+
+def source_gold_human_disagreements(
+    records_a: list[Mapping[str, Any]],
+    records_b: list[Mapping[str, Any]],
+    cases: Mapping[str, Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Compare human decisions with Source Gold as a separate evidence layer.
+
+    The returned flag is diagnostic only; this function never mutates source
+    cases, annotations, or the canonical gold layer.
+    """
+    by_a = {row.get("review_case_id"): row for row in records_a}
+    by_b = {row.get("review_case_id"): row for row in records_b}
+    results: list[dict[str, Any]] = []
+    for case_id in sorted(set(by_a) & set(by_b)):
+        case = cases.get(case_id, {})
+        if case.get("case_origin") != "source_derived_gold":
+            continue
+        expected = case.get("expected", {})
+        human = by_a[case_id].get("stage_b", {})
+        human_b = by_b[case_id].get("stage_b", {})
+        disagreements: list[str] = []
+        if human.get("status") != expected.get("status") or human_b.get("status") != expected.get("status"):
+            disagreements.append("status")
+        expected_ids = set(expected.get("violation_ids", []))
+        if set(human.get("violation_ids", [])) != expected_ids or set(human_b.get("violation_ids", [])) != expected_ids:
+            disagreements.append("violation_ids")
+        results.append({
+            "review_case_id": case_id,
+            "source_gold_human_disagreement": bool(disagreements),
+            "dimensions": disagreements,
+            "source_gold_status": expected.get("status"),
+            "source_gold_violation_ids": sorted(expected_ids),
+            "human_r01": human,
+            "human_r02": human_b,
+        })
+    return results
+
+
+def agreement_report(records_a: list[Mapping[str, Any]], records_b: list[Mapping[str, Any]], *, allow_partial: bool = False) -> dict[str, Any]:
     if not records_a or not records_b:
         return {"status": "no_annotations", "reviewer_a_count": len(records_a), "reviewer_b_count": len(records_b), "dimensions": {}}
     by_a = {row.get("review_case_id"): row for row in records_a}
@@ -810,26 +1083,54 @@ def agreement_report(records_a: list[Mapping[str, Any]], records_b: list[Mapping
     common = sorted(set(by_a) & set(by_b))
     if not common:
         return {"status": "no_annotations", "reviewer_a_count": len(records_a), "reviewer_b_count": len(records_b), "dimensions": {}}
+    completion = pilot_completion(records_a, records_b)
+    if not completion["complete"] and not allow_partial:
+        return {
+            "status": "partial_annotations",
+            "reviewer_a_count": len(records_a),
+            "reviewer_b_count": len(records_b),
+            "common_cases": common,
+            "completion": completion,
+            "dimensions": {},
+        }
     dimensions: dict[str, Any] = {}
     for name, getter in {
         "status": lambda row: row.get("stage_b", {}).get("status"),
-        "actor": lambda row: row.get("stage_a", {}).get("actor"),
-        "vehicle": lambda row: row.get("stage_a", {}).get("vehicle"),
+        "actor": lambda row: _stage_value(row, "actor", "actor_type"),
+        "vehicle": lambda row: _stage_value(row, "vehicle", "vehicle_type"),
     }.items():
         pairs = [(getter(by_a[case_id]), getter(by_b[case_id])) for case_id in common]
         dimensions[name] = {"metric": "cohen_kappa", "n": len(pairs), "agreement": sum(x == y for x, y in pairs) / len(pairs), "kappa": _cohen_kappa(pairs)}
     for name, getter in {
         "violation_ids": lambda row: set(row.get("stage_b", {}).get("violation_ids", [])),
         "missing_facts": lambda row: set(row.get("stage_a", {}).get("missing_facts", [])),
-        "normative_citations": lambda row: set(json.dumps(canonical_citation(x), sort_keys=True) for x in row.get("stage_b", {}).get("normative_citations", [])),
-        "sanction_citations": lambda row: set(json.dumps(canonical_citation(x), sort_keys=True) for x in row.get("stage_b", {}).get("sanction_citations", [])),
+        "normative_citations": lambda row: _citation_set(row.get("stage_b", {}).get("normative_citations", [])),
+        "sanction_citations": lambda row: _citation_set(row.get("stage_b", {}).get("sanction_citations", [])),
     }.items():
         scores = []
         for case_id in common:
             left, right = getter(by_a[case_id]), getter(by_b[case_id])
             union = left | right
-            scores.append({"exact": left == right, "jaccard": 1.0 if not union else len(left & right) / len(union), "f1": 1.0 if not left and not right else (0.0 if not left or not right else 2 * len(left & right) / (len(left) + len(right)))})
-        dimensions[name] = {"metric": "exact_jaccard_f1", "n": len(scores), "scores": scores}
+            intersection = len(left & right)
+            precision = 1.0 if not right and not left else (0.0 if not right else intersection / len(right))
+            recall = 1.0 if not left and not right else (0.0 if not left else intersection / len(left))
+            scores.append({
+                "exact": left == right,
+                "jaccard": 1.0 if not union else intersection / len(union),
+                "precision": precision,
+                "recall": recall,
+                "f1": 1.0 if not left and not right else (0.0 if not left or not right else 2 * intersection / (len(left) + len(right))),
+            })
+        dimensions[name] = {
+            "metric": "exact_jaccard_f1",
+            "n": len(scores),
+            "exact_agreement": sum(item["exact"] for item in scores) / len(scores),
+            "mean_jaccard": sum(item["jaccard"] for item in scores) / len(scores),
+            "mean_precision": sum(item["precision"] for item in scores) / len(scores),
+            "mean_recall": sum(item["recall"] for item in scores) / len(scores),
+            "mean_f1": sum(item["f1"] for item in scores) / len(scores),
+            "scores": scores,
+        }
     for name, getter in {
         "fine": lambda row: row.get("stage_b", {}).get("fine"),
         "license_points": lambda row: row.get("stage_b", {}).get("license_points"),
@@ -837,7 +1138,17 @@ def agreement_report(records_a: list[Mapping[str, Any]], records_b: list[Mapping
     }.items():
         pairs = [(getter(by_a[c]), getter(by_b[c])) for c in common]
         dimensions[name] = {"metric": "exact", "n": len(pairs), "agreement": sum(x == y for x, y in pairs) / len(pairs)}
-    return {"status": "computed", "reviewer_a_count": len(records_a), "reviewer_b_count": len(records_b), "common_cases": common, "dimensions": dimensions}
+    pair_comparisons = [compare_annotation_pair(by_a[case_id], by_b[case_id]) for case_id in common]
+    return {
+        "status": "computed" if completion["complete"] else "provisional",
+        "reviewer_a_count": len(records_a),
+        "reviewer_b_count": len(records_b),
+        "common_cases": common,
+        "completion": completion,
+        "disagreement_cases": [item for item in pair_comparisons if not item["agreement"]],
+        "disagreement_count": sum(not item["agreement"] for item in pair_comparisons),
+        "dimensions": dimensions,
+    }
 
 
 def _cohen_kappa(pairs: list[tuple[Any, Any]]) -> float | None:

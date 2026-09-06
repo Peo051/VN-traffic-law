@@ -5,18 +5,22 @@
   "description": "Two-stage pseudonymous human review record; no names or personal data.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["annotation_id", "review_case_id", "reviewer_id", "stage_a", "stage_b", "confidence", "workflow_state"],
+  "required": ["annotation_id", "review_case_id", "reviewer_id", "annotation_version", "submitted_at", "guideline_version", "stage_a", "stage_b", "confidence", "workflow_state"],
   "properties": {
     "annotation_id": {"type": "string", "pattern": "^ANN_[A-Z0-9_]+$"},
     "review_case_id": {"type": "string", "pattern": "^CASE_[A-Z0-9_]+$"},
     "reviewer_id": {"type": "string", "pattern": "^(R[0-9]{2}|ADJ[0-9]{2})$"},
+    "annotation_version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "guideline_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+$"},
     "stage_a": {
       "type": "object", "additionalProperties": false,
       "required": ["facts", "missing_facts", "ambiguous", "actor", "vehicle"],
       "properties": {
-        "facts": {"type": "object"}, "missing_facts": {"type": "array", "items": {"type": "string"}},
+        "facts": {"type": "object"}, "explicit_facts": {"type": "object"}, "inferred_facts": {"type": "object"}, "missing_facts": {"type": "array", "items": {"type": "string"}},
         "ambiguous": {"type": "boolean"}, "ambiguity_notes": {"type": ["string", "null"]},
-        "actor": {"type": ["string", "null"]}, "vehicle": {"type": ["string", "null"]}
+        "actor": {"type": ["string", "null"]}, "vehicle": {"type": ["string", "null"]},
+        "actor_type": {"type": ["string", "null"]}, "vehicle_type": {"type": ["string", "null"]}
       }
     },
     "stage_b": {
@@ -25,11 +29,12 @@
       "properties": {
         "status": {"enum": ["violation", "no_violation", "insufficient_facts", "multiple_violations"]},
         "violation_ids": {"type": "array", "items": {"type": "string"}},
-        "temporal_applicability": {"type": ["string", "object", "null"]},
+        "temporal_applicability": {"type": ["string", "null"], "enum": ["applicable", "not_yet_effective", "expired", "insufficient_temporal_information", null]},
         "normative_citations": {"type": "array", "items": {"$ref": "#/$defs/citation"}},
         "sanction_citations": {"type": "array", "items": {"$ref": "#/$defs/citation"}},
         "fine": {"oneOf": [{"$ref": "#/$defs/fine"}, {"type": "array", "items": {"$ref": "#/$defs/fine"}}]},
-        "license_points": {"oneOf": [{"type": ["integer", "null"], "minimum": 0, "maximum": 12}, {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 12}}]}
+        "license_points": {"oneOf": [{"type": ["integer", "null"], "minimum": 0, "maximum": 12}, {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 12}}]},
+        "needs_source_check": {"type": "boolean"}
       }
     },
     "confidence": {
@@ -37,6 +42,8 @@
       "properties": {"scenario": {"type": "integer", "minimum": 1, "maximum": 3}, "legal_decision": {"type": "integer", "minimum": 1, "maximum": 3}}
     },
     "workflow_state": {"enum": ["not_reviewed", "reviewer_a_complete", "reviewer_b_complete", "agreement", "needs_adjudication", "adjudicated", "human_gold"]},
+    "guideline_issue_categories": {"type": "array", "items": {"enum": ["unclear_fact_definition", "unclear_vehicle_scope", "citation_entry_difficult", "temporal_rule_confusing", "multiple_violation_unclear", "missing_fact_unclear", "scenario_ambiguous"]}},
+    "source_gold_human_disagreement": {"type": "boolean"},
     "disagreement_types": {"type": "array", "items": {"enum": ["FACT_EXTRACTION", "MISSING_FACT", "VIOLATION_CLASS", "TEMPORAL_APPLICABILITY", "NORMATIVE_CITATION", "SANCTION_CITATION", "FINE", "LICENSE_POINTS", "SCENARIO_AMBIGUITY", "MULTI_VIOLATION", "OTHER"]}},
     "notes": {"type": "string"}
   },

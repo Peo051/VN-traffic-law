@@ -1,0 +1,11 @@
+{
+  "status": "no_annotations",
+  "reviewer_a_count": 0,
+  "reviewer_b_count": 0,
+  "dimensions": {},
+  "PILOT_REVIEW_STARTED": false,
+  "PILOT_REVIEW_COMPLETED": false,
+  "READY_FOR_FULL_HUMAN_REVIEW": false,
+  "HUMAN_REVIEW_COMPLETED": false,
+  "FINAL_BENCHMARK_FROZEN": false
+}
