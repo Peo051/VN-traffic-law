@@ -68,3 +68,31 @@ Văn bản pháp luật giao thông có sự thay đổi theo thời gian:
 
 ### 4. Ghi nhận Đóng góp & Báo cáo Bất thường
 Nếu phát hiện kịch bản có dấu hiệu rò rỉ nhãn kỹ thuật (`VIO_...`, `RULE_...`), ngôn từ phi tự nhiên hoặc mâu thuẫn giữa lời văn và dữ kiện số, chuyên gia đánh dấu cờ `issue_type: "text_fact_contradiction"` hoặc `issue_type: "label_leakage"` để chuyển vào hàng đợi xem xét (`review_queue.jsonl`).
+
+### 5. Quy trình Phase 7.2 (đánh giá kép, không phải tư vấn pháp luật)
+
+Mục tiêu của đợt review là đo chất lượng benchmark và phân tích lỗi của mô hình,
+không phải tạo sản phẩm tư vấn pháp luật. Reviewer dùng mã giả danh `R01`, `R02`;
+không ghi tên thật, email, mã sinh viên hay thông tin liên hệ.
+
+Mỗi ca có hai stage độc lập:
+
+* **Stage A — diễn giải tình huống:** ghi facts nhìn thấy trong `scenario`, actor,
+  vehicle, facts còn thiếu/chưa biết và cờ mơ hồ. Không tự điền một fact chỉ vì nó
+  thường đúng trong đời thực. “False” là scenario nói rõ điều không xảy ra;
+  “unknown” là scenario không cung cấp dữ kiện.
+* **Stage B — quyết định pháp lý:** chọn status, concept vi phạm, hiệu lực tại
+  `event_date`, căn cứ quy phạm và căn cứ chế tài; ghi khung tiền phạt, điểm GPLX
+  và mức độ tự tin. Có thể abstain bằng `insufficient_facts` khi dữ kiện bắt buộc
+  không đủ.
+
+Luôn kiểm tra ngày sự kiện trước khi viện dẫn văn bản. Căn cứ nghĩa vụ (normative)
+và căn cứ xử phạt (sanction) phải được ghi tách biệt, chuẩn hoá thành
+`document_id/article/clause/point`; không so sánh chỉ bằng chuỗi văn bản. Không cộng
+gộp tiền phạt của các vi phạm độc lập.
+
+Thang tự tin chỉ có ba mức: `1` thấp, `2` vừa, `3` cao; đây không phải xác suất.
+Đánh dấu ambiguity khi câu chữ cho phép nhiều cách hiểu và giải thích ngắn gọn.
+Reviewer A và B làm độc lập, không xem nhãn máy, không xem kết quả của nhau. Bất
+đồng về fact, missing fact, concept, temporal, citation, fine hoặc points chuyển sang
+adjudication; trọng tài đọc source evidence và không mặc nhiên chọn Rule Engine.

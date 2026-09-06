@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Peo051/VN-traffic-law/main/metadata/vitrafficlaw_human_annotation.schema.json",
+  "title": "ViTrafficLawBench Human Annotation",
+  "description": "Two-stage pseudonymous human review record; no names or personal data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["annotation_id", "review_case_id", "reviewer_id", "stage_a", "stage_b", "confidence", "workflow_state"],
+  "properties": {
+    "annotation_id": {"type": "string", "pattern": "^ANN_[A-Z0-9_]+$"},
+    "review_case_id": {"type": "string", "pattern": "^CASE_[A-Z0-9_]+$"},
+    "reviewer_id": {"type": "string", "pattern": "^(R[0-9]{2}|ADJ[0-9]{2})$"},
+    "stage_a": {
+      "type": "object", "additionalProperties": false,
+      "required": ["facts", "missing_facts", "ambiguous", "actor", "vehicle"],
+      "properties": {
+        "facts": {"type": "object"}, "missing_facts": {"type": "array", "items": {"type": "string"}},
+        "ambiguous": {"type": "boolean"}, "ambiguity_notes": {"type": ["string", "null"]},
+        "actor": {"type": ["string", "null"]}, "vehicle": {"type": ["string", "null"]}
+      }
+    },
+    "stage_b": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "violation_ids", "normative_citations", "sanction_citations", "fine", "license_points"],
+      "properties": {
+        "status": {"enum": ["violation", "no_violation", "insufficient_facts", "multiple_violations"]},
+        "violation_ids": {"type": "array", "items": {"type": "string"}},
+        "temporal_applicability": {"type": ["string", "object", "null"]},
+        "normative_citations": {"type": "array", "items": {"$ref": "#/$defs/citation"}},
+        "sanction_citations": {"type": "array", "items": {"$ref": "#/$defs/citation"}},
+        "fine": {"oneOf": [{"$ref": "#/$defs/fine"}, {"type": "array", "items": {"$ref": "#/$defs/fine"}}]},
+        "license_points": {"oneOf": [{"type": ["integer", "null"], "minimum": 0, "maximum": 12}, {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 12}}]}
+      }
+    },
+    "confidence": {
+      "type": "object", "additionalProperties": false, "required": ["scenario", "legal_decision"],
+      "properties": {"scenario": {"type": "integer", "minimum": 1, "maximum": 3}, "legal_decision": {"type": "integer", "minimum": 1, "maximum": 3}}
+    },
+    "workflow_state": {"enum": ["not_reviewed", "reviewer_a_complete", "reviewer_b_complete", "agreement", "needs_adjudication", "adjudicated", "human_gold"]},
+    "disagreement_types": {"type": "array", "items": {"enum": ["FACT_EXTRACTION", "MISSING_FACT", "VIOLATION_CLASS", "TEMPORAL_APPLICABILITY", "NORMATIVE_CITATION", "SANCTION_CITATION", "FINE", "LICENSE_POINTS", "SCENARIO_AMBIGUITY", "MULTI_VIOLATION", "OTHER"]}},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "citation": {"type": "object", "additionalProperties": false, "required": ["document_id", "article", "clause", "point"], "properties": {"document_id": {"type": "string"}, "article": {"type": ["integer", "null"]}, "clause": {"type": ["integer", "null"]}, "point": {"type": ["string", "null"]}, "provision_id": {"type": "string"}}},
+    "fine": {"type": "object", "additionalProperties": false, "required": ["applicable", "min", "max", "warning_penalty"], "properties": {"applicable": {"type": "boolean"}, "min": {"type": ["integer", "null"], "minimum": 0}, "max": {"type": ["integer", "null"], "minimum": 0}, "warning_penalty": {"type": "boolean"}}}
+  }
+}

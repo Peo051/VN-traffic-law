@@ -570,9 +570,9 @@
     {
       "family": "safety_equipment",
       "concepts_count": 6,
-      "cases_count": 154,
+      "cases_count": 155,
       "source_gold_count": 11,
-      "diagnostic_cases_count": 154
+      "diagnostic_cases_count": 155
     },
     {
       "family": "driver_documents",
@@ -591,9 +591,9 @@
     {
       "family": "lane_and_direction",
       "concepts_count": 4,
-      "cases_count": 79,
+      "cases_count": 78,
       "source_gold_count": 4,
-      "diagnostic_cases_count": 79
+      "diagnostic_cases_count": 78
     },
     {
       "family": "speed",
@@ -714,8 +714,8 @@
       "temporal_pairs": {
         "count": 8,
         "status_counts": {
-          "no_violation": 2,
-          "violation": 6
+          "violation": 6,
+          "no_violation": 2
         },
         "missing": [],
         "unexpected": []

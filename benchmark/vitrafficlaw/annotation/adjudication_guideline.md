@@ -39,3 +39,20 @@ Khi có sự sai lệch giữa hai chuyên gia (discrepancy), trường hợp đ
 ### 4. Cam kết Tính Trung thực Dữ liệu
 - Tuyệt đối không tự động gán nhãn "đã qua chuyên gia thẩm định" (`human_reviewed_gold`) cho các trường hợp sinh tự động.
 - Chỉ những trường hợp đã trải qua đầy đủ quy trình đánh giá kép và phân xử theo tài liệu này mới được chuyển sang tầng `human_reviewed_gold`.
+
+### 5. Quy tắc Phase 7.2
+
+Adjudicator dùng mã `ADJ01` và chỉ nhận ca ở trạng thái `needs_adjudication`.
+Gói source-reference chỉ là các ứng viên căn cứ quy phạm/chế tài và bằng chứng ngày
+hiệu lực; nó không phải đáp án cuối của Rule Engine. Adjudicator phải đọc scenario,
+hai bản ghi Stage A/B và văn bản gốc trước khi quyết định.
+
+Các loại bất đồng chuẩn hoá: `FACT_EXTRACTION`, `MISSING_FACT`, `VIOLATION_CLASS`,
+`TEMPORAL_APPLICABILITY`, `NORMATIVE_CITATION`, `SANCTION_CITATION`, `FINE`,
+`LICENSE_POINTS`, `SCENARIO_AMBIGUITY`, `MULTI_VIOLATION`, `OTHER`.
+
+Chỉ được chuyển ca sang `human_gold` khi có đủ hai reviewer độc lập và họ đồng thuận
+tất cả chiều quan trọng, hoặc có bản ghi adjudicator giải quyết bất đồng. Một reviewer
+đơn lẻ, bản ghi adjudicated không có adjudicator, hoặc xung đột chưa phân xử đều bị
+validator từ chối. Tập `human_reviewed_gold.jsonl` vẫn để trống cho tới khi con người
+thực sự hoàn thành quy trình.

@@ -34,11 +34,12 @@ def main():
     train_cases = read_jsonl(splits_dir / "train.jsonl")
     dev_cases = read_jsonl(splits_dir / "dev.jsonl")
     test_cases = read_jsonl(splits_dir / "test_source_gold.jsonl")
+    quarantine_cases = read_jsonl(splits_dir / "quarantine.jsonl")
 
-    print(f"Loaded splits: train={len(train_cases)}, dev={len(dev_cases)}, test={len(test_cases)}")
+    print(f"Loaded splits: train={len(train_cases)}, dev={len(dev_cases)}, test={len(test_cases)}, quarantine={len(quarantine_cases)}")
 
     detector = LeakageDetector()
-    audit_report = detector.audit_splits(train_cases, dev_cases, test_cases)
+    audit_report = detector.audit_splits(train_cases, dev_cases, test_cases, quarantine_cases)
 
     # Write leakage audit report
     leakage_file = meta_dir / "vitrafficlaw_leakage_audit.json"

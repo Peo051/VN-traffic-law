@@ -44,6 +44,7 @@ benchmark/vitrafficlaw/
 │   ├── train.jsonl                   (Tập huấn luyện kiểm soát rò rỉ)
 │   ├── dev.jsonl                     (Tập phát triển)
 │   ├── test_source_gold.jsonl        (Tập kiểm thử chính thức từ Source-Derived Gold)
+│   ├── quarantine.jsonl               (Generated cases blocked by Source Gold contamination; not model-eligible)
 │   └── split_manifest.json           (Báo cáo phân bổ chi tiết các tập)
 ├── diagnostics/
 │   ├── temporal_pairs.jsonl          (Cặp tình huống cùng sự kiện, khác ngày hiệu lực)
@@ -70,5 +71,10 @@ python scripts/build_vitrafficlaw_gold.py
 python scripts/validate_vitrafficlaw_benchmark.py
 python scripts/audit_vitrafficlaw_benchmark.py
 python scripts/audit_vitrafficlaw_leakage.py
+python scripts/validate_vitrafficlaw_decontamination.py
 python scripts/reconcile_vitrafficlaw_benchmark.py
 ```
+
+`quarantine.jsonl` remains part of the 950-case research corpus, but is excluded
+from every model-eligible manifest. It is available only for contamination
+diagnostics, qualitative analysis and the separately blinded human-review package.

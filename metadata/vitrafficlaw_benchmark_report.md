@@ -23,10 +23,10 @@
 ## 4. Family Coverage (additive primary-family assignment)
 | Family | Concepts | Total Cases | Source Gold | Diagnostics |
 | :--- | ---: | ---: | ---: | ---: |
-| `safety_equipment` | 6 | 154 | 11 | 154 |
+| `safety_equipment` | 6 | 155 | 11 | 155 |
 | `driver_documents` | 3 | 60 | 3 | 60 |
 | `alcohol_and_substances` | 2 | 54 | 6 | 54 |
-| `lane_and_direction` | 4 | 79 | 4 | 79 |
+| `lane_and_direction` | 4 | 78 | 4 | 78 |
 | `speed` | 3 | 107 | 24 | 107 |
 | `intersection_and_right_of_way` | 4 | 76 | 4 | 76 |
 | `overtaking` | 2 | 38 | 2 | 38 |

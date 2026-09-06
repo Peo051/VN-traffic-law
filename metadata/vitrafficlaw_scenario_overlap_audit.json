@@ -1,0 +1,265 @@
+{
+  "status": "PASS",
+  "warnings_audited": 16,
+  "expected_warning_count": 16,
+  "entries": [
+    {
+      "scenario_family_id": "FAM_ALCOHOL",
+      "splits": {
+        "train": 33,
+        "dev": 15,
+        "test_source_gold": 6
+      },
+      "case_origins": {
+        "generated_candidate": 48,
+        "source_derived_gold": 6
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_DISTRACTION",
+      "splits": {
+        "train": 13,
+        "dev": 5,
+        "test_source_gold": 1
+      },
+      "case_origins": {
+        "generated_candidate": 18,
+        "source_derived_gold": 1
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_DRIVER_DOCS",
+      "splits": {
+        "train": 39,
+        "dev": 17,
+        "test_source_gold": 3
+      },
+      "case_origins": {
+        "generated_candidate": 57,
+        "source_derived_gold": 3
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_GENERAL",
+      "splits": {
+        "train": 86,
+        "test_source_gold": 3
+      },
+      "case_origins": {
+        "generated_candidate": 88,
+        "source_derived_gold": 3
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_INTERSECTION",
+      "splits": {
+        "train": 54,
+        "dev": 17,
+        "test_source_gold": 4
+      },
+      "case_origins": {
+        "generated_candidate": 72,
+        "source_derived_gold": 4
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_LANE_DIRECTION",
+      "splits": {
+        "train": 53,
+        "dev": 19,
+        "test_source_gold": 4
+      },
+      "case_origins": {
+        "generated_candidate": 74,
+        "source_derived_gold": 4
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_OVERTAKING",
+      "splits": {
+        "train": 26,
+        "dev": 9,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 36,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_PEDESTRIAN",
+      "splits": {
+        "train": 26,
+        "dev": 9,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 36,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_SAFETY_EQUIPMENT",
+      "splits": {
+        "train": 11,
+        "dev": 43,
+        "test_source_gold": 8
+      },
+      "case_origins": {
+        "generated_candidate": 54,
+        "source_derived_gold": 8
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_SIGN",
+      "splits": {
+        "train": 26,
+        "dev": 9,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 36,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_SPECIAL_MANEUVERS",
+      "splits": {
+        "train": 106,
+        "dev": 35,
+        "test_source_gold": 8
+      },
+      "case_origins": {
+        "generated_candidate": 144,
+        "source_derived_gold": 8
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_SPEED",
+      "splits": {
+        "train": 49,
+        "dev": 33,
+        "test_source_gold": 24
+      },
+      "case_origins": {
+        "generated_candidate": 82,
+        "source_derived_gold": 24
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_STOP_PARK",
+      "splits": {
+        "train": 27,
+        "dev": 10,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 38,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_TRAFFIC_SIGNAL",
+      "splits": {
+        "train": 27,
+        "dev": 9,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 36,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_VEHICLE_CONDITION",
+      "splits": {
+        "train": 27,
+        "dev": 9,
+        "test_source_gold": 2
+      },
+      "case_origins": {
+        "generated_candidate": 36,
+        "source_derived_gold": 2
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    },
+    {
+      "scenario_family_id": "FAM_VEHICLE_DOCS",
+      "splits": {
+        "train": 12,
+        "dev": 5,
+        "test_source_gold": 1
+      },
+      "case_origins": {
+        "generated_candidate": 18,
+        "source_derived_gold": 1
+      },
+      "source_gold_test_involved": true,
+      "train_to_source_test_normalized_duplicates": [],
+      "classification": "allowed_broad_family_overlap",
+      "rationale": "Family/template reuse supports coverage; no exact or normalized scenario duplicate was found, and rule overlap alone is not leakage."
+    }
+  ],
+  "train_to_source_test_blocking_findings": [],
+  "train_to_source_test_leakage_count": 0,
+  "notes": "All 16 Phase 7.1 warnings are audited explicitly; broad family overlap is retained for diagnostic coverage and does not change split membership."
+}
