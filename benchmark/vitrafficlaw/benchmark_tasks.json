@@ -1,0 +1,62 @@
+{
+  "benchmark_name": "ViTrafficLawBench",
+  "benchmark_version": "0.1",
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "Fact Extraction",
+      "input": ["scenario"],
+      "output": ["structured_facts"],
+      "description": "Extract structured legal facts from natural-language traffic scenario."
+    },
+    {
+      "task_id": "T2",
+      "name": "Violation Classification",
+      "input": ["scenario", "event_date"],
+      "output": ["violation_ids"],
+      "description": "Identify canonical violation concepts from scenario and event date."
+    },
+    {
+      "task_id": "T3",
+      "name": "Missing-Fact Detection",
+      "input": ["scenario", "event_date"],
+      "output": ["missing_facts", "status"],
+      "description": "Detect whether facts are insufficient to conclude violation or penalty tier and specify missing facts."
+    },
+    {
+      "task_id": "T4",
+      "name": "Temporal Legal Resolution",
+      "input": ["structured_facts", "violation_ids", "event_date"],
+      "output": ["rule_version_id", "legal_basis"],
+      "description": "Resolve active legal rule version and provisions applicable on the event date."
+    },
+    {
+      "task_id": "T5",
+      "name": "Penalty Prediction",
+      "input": ["scenario", "event_date", "structured_facts"],
+      "output": ["fine"],
+      "description": "Predict applicable fine range or warning penalty."
+    },
+    {
+      "task_id": "T6",
+      "name": "License-Point Prediction",
+      "input": ["scenario", "event_date", "structured_facts"],
+      "output": ["license_points"],
+      "description": "Predict statutory driving license point deduction."
+    },
+    {
+      "task_id": "T7",
+      "name": "Legal Citation",
+      "input": ["scenario", "event_date"],
+      "output": ["legal_basis"],
+      "description": "Identify normative law basis and administrative sanction decree provision."
+    },
+    {
+      "task_id": "T8",
+      "name": "Full Legal Decision",
+      "input": ["scenario", "event_date"],
+      "output": ["status", "violation_ids", "missing_facts", "sanctions"],
+      "description": "End-to-end legal reasoning from scenario to complete structured decision."
+    }
+  ]
+}

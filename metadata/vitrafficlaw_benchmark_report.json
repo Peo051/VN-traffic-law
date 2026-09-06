@@ -1,0 +1,144 @@
+{
+  "benchmark_name": "ViTrafficLawBench",
+  "benchmark_version": "0.1",
+  "total_cases": 950,
+  "origin_distribution": {
+    "generated_candidate": 876,
+    "source_derived_gold": 74
+  },
+  "status_distribution": {
+    "no_violation": 143,
+    "violation": 762,
+    "insufficient_facts": 42,
+    "multiple_violations": 3
+  },
+  "ontology_coverage": {
+    "total_canonical_concepts": 44,
+    "covered_concepts": 44,
+    "missing_concepts": [],
+    "coverage_pct": 100.0
+  },
+  "family_coverage": [
+    {
+      "family": "safety_equipment",
+      "concepts_count": 6,
+      "cases_count": 152,
+      "source_gold_count": 10,
+      "diagnostic_cases_count": 9
+    },
+    {
+      "family": "driver_documents",
+      "concepts_count": 3,
+      "cases_count": 60,
+      "source_gold_count": 3,
+      "diagnostic_cases_count": 3
+    },
+    {
+      "family": "alcohol_and_substances",
+      "concepts_count": 2,
+      "cases_count": 54,
+      "source_gold_count": 5,
+      "diagnostic_cases_count": 4
+    },
+    {
+      "family": "lane_and_direction",
+      "concepts_count": 4,
+      "cases_count": 79,
+      "source_gold_count": 4,
+      "diagnostic_cases_count": 3
+    },
+    {
+      "family": "speed",
+      "concepts_count": 3,
+      "cases_count": 106,
+      "source_gold_count": 22,
+      "diagnostic_cases_count": 16
+    },
+    {
+      "family": "intersection_and_right_of_way",
+      "concepts_count": 4,
+      "cases_count": 76,
+      "source_gold_count": 4,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "overtaking",
+      "concepts_count": 2,
+      "cases_count": 38,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "pedestrian_and_crossing",
+      "concepts_count": 2,
+      "cases_count": 38,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "special_maneuvers",
+      "concepts_count": 8,
+      "cases_count": 152,
+      "source_gold_count": 8,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "stopping_and_parking",
+      "concepts_count": 2,
+      "cases_count": 40,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 2
+    },
+    {
+      "family": "vehicle_condition",
+      "concepts_count": 2,
+      "cases_count": 38,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "driver_distraction",
+      "concepts_count": 1,
+      "cases_count": 20,
+      "source_gold_count": 1,
+      "diagnostic_cases_count": 1
+    },
+    {
+      "family": "vehicle_documents",
+      "concepts_count": 1,
+      "cases_count": 19,
+      "source_gold_count": 1,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "road_sign_compliance",
+      "concepts_count": 2,
+      "cases_count": 38,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 0
+    },
+    {
+      "family": "traffic_signal",
+      "concepts_count": 2,
+      "cases_count": 39,
+      "source_gold_count": 2,
+      "diagnostic_cases_count": 1
+    }
+  ],
+  "vehicle_coverage": {
+    "car": 436,
+    "motorcycle": 279,
+    "moped": 235
+  },
+  "diagnostic_summary": {
+    "temporal_cases": 8,
+    "threshold_cases": 16,
+    "missing_fact_cases": 42,
+    "negative_cases": 143,
+    "confusion_cases": 7,
+    "multi_violation_cases": 3
+  },
+  "source_derived_gold_count": 74,
+  "human_reviewed_gold_count": 0,
+  "review_queue_count": 0
+}

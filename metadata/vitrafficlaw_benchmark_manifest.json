@@ -1,0 +1,29 @@
+{
+  "benchmark_name": "ViTrafficLawBench",
+  "benchmark_version": "0.1",
+  "counts": {
+    "total_cases": 950,
+    "generated_candidates": 876,
+    "source_derived_gold": 74,
+    "human_reviewed_gold": 0,
+    "review_queue": 0
+  },
+  "coverage": {
+    "canonical_concepts": 44,
+    "covered_concepts": 44,
+    "coverage_pct": 100.0
+  },
+  "artifact_hashes": {
+    "generated_candidates": "c69b64964959275de22cd1914699673a4568714d49b63b2f4b8bb24d249240d7",
+    "source_derived_gold": "6f75e0613870cbebff317f7bd5c54d3f85262798787a5a5b8947010964190b76",
+    "human_reviewed_gold": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review_queue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "train_split": "052a6d9f14ab95bf6686f8ac64c89998a1660f82d9cd7c0d03a454e70f7ad994",
+    "dev_split": "869d4709a03c4ff591df37a5ac763db67f8cf843f818723d38f8cd4916b08eb6",
+    "test_split": "6f75e0613870cbebff317f7bd5c54d3f85262798787a5a5b8947010964190b76"
+  },
+  "readiness": {
+    "READY_FOR_BENCHMARK_HUMAN_REVIEW": true,
+    "FINAL_BENCHMARK_FROZEN": false
+  }
+}

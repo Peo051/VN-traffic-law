@@ -1,0 +1,49 @@
+{
+  "benchmark_name": "ViTrafficLawBench",
+  "benchmark_version": "0.1",
+  "metrics": {
+    "T1_fact_extraction": [
+      { "name": "Fact Precision", "metric_id": "fact_precision", "description": "True extracted facts / total extracted facts" },
+      { "name": "Fact Recall", "metric_id": "fact_recall", "description": "True extracted facts / total reference facts" },
+      { "name": "Fact F1", "metric_id": "fact_f1", "description": "Harmonic mean of fact precision and recall" }
+    ],
+    "T2_violation_classification": [
+      { "name": "Violation Accuracy", "metric_id": "violation_acc", "description": "Exact match of predicted violation set" },
+      { "name": "Macro-F1", "metric_id": "violation_macro_f1", "description": "Macro-averaged F1 across 44 canonical concepts" }
+    ],
+    "T3_missing_fact_detection": [
+      { "name": "Abstention Accuracy", "metric_id": "abstention_acc", "description": "Correct identification of insufficient_facts status" },
+      { "name": "Missing-Fact Precision", "metric_id": "missing_fact_precision", "description": "Correctly identified missing facts / total predicted missing facts" },
+      { "name": "Missing-Fact Recall", "metric_id": "missing_fact_recall", "description": "Correctly identified missing facts / reference missing facts" },
+      { "name": "Missing-Fact F1", "metric_id": "missing_fact_f1", "description": "Harmonic mean of missing fact precision and recall" }
+    ],
+    "T4_temporal_resolution": [
+      { "name": "Temporal Accuracy", "metric_id": "temporal_acc", "description": "Correct determination of provision temporal state on event date" },
+      { "name": "Rule Version Accuracy", "metric_id": "rule_version_acc", "description": "Exact match of active penalty rule version ID" }
+    ],
+    "T5_penalty_prediction": [
+      { "name": "Penalty Exact Accuracy", "metric_id": "penalty_exact_acc", "description": "Exact match on fine applicability, warning status, and min/max amounts" },
+      { "name": "Fine-Range Accuracy", "metric_id": "fine_range_acc", "description": "Match on min and max fine amounts" }
+    ],
+    "T6_license_point_prediction": [
+      { "name": "License-Point Accuracy", "metric_id": "point_acc", "description": "Exact match of point deduction value (0, 2, 4, 6, 10)" }
+    ],
+    "T7_legal_citation": [
+      { "name": "Citation Precision", "metric_id": "citation_precision", "description": "Valid cited provisions / total cited provisions" },
+      { "name": "Citation Recall", "metric_id": "citation_recall", "description": "Valid cited provisions / reference statutory provisions" },
+      { "name": "Citation F1", "metric_id": "citation_f1", "description": "Harmonic mean of citation precision and recall" }
+    ],
+    "T8_full_decision": [
+      { "name": "Full Decision Exact Match", "metric_id": "full_decision_em", "description": "Exact match across status, violations, missing facts, fines, points, and citations" },
+      { "name": "Component Accuracy", "metric_id": "component_acc", "description": "Average accuracy across all subcomponents" }
+    ],
+    "system_level_diagnostic": [
+      {
+        "name": "Legal Hallucination Rate",
+        "metric_id": "legal_hallucination_rate",
+        "formula": "unsupported_legal_claims / total_legal_claims",
+        "description": "Proportion of generated citations, rules, or sanction conclusions not grounded in valid statutory provisions"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "benchmark_name": "ViTrafficLawBench",
+  "benchmark_version": "0.1",
+  "split_strategy": "leakage_aware_grouped_stratification",
+  "counts": {
+    "total_cases": 950,
+    "train": 625,
+    "dev": 251,
+    "test_source_gold": 74,
+    "diagnostic_pairs_in_dev": 40
+  },
+  "status_distribution": {
+    "train": {
+      "no_violation": 104,
+      "violation": 491,
+      "insufficient_facts": 30
+    },
+    "dev": {
+      "no_violation": 35,
+      "violation": 201,
+      "insufficient_facts": 12,
+      "multiple_violations": 3
+    },
+    "test_source_gold": {
+      "no_violation": 4,
+      "violation": 70
+    }
+  },
+  "vehicle_distribution": {
+    "train": {
+      "car": 250,
+      "motorcycle": 199,
+      "moped": 176
+    },
+    "dev": {
+      "car": 124,
+      "motorcycle": 68,
+      "moped": 59
+    },
+    "test_source_gold": {
+      "car": 62,
+      "motorcycle": 12
+    }
+  },
+  "grouping_rules": [
+    "All minimal pair groups (temporal, threshold, missing-fact, confusion) routed to dev/diagnostic to prevent training leakage.",
+    "Multi-violation diagnostic cases kept in dev.",
+    "Regular candidates stratified by concept family with 75/25 train/dev ratio.",
+    "Test split reserved strictly for independent Source-Derived Gold (Layer B)."
+  ]
+}

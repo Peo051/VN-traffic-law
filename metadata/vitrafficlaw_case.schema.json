@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Peo051/VN-traffic-law/main/metadata/vitrafficlaw_case.schema.json",
+  "title": "ViTrafficLawCaseSchema",
+  "description": "Canonical schema for ViTrafficLawBench v0.1 benchmark cases (Draft 2020-12)",
+  "type": "object",
+  "required": [
+    "case_id",
+    "benchmark_version",
+    "case_origin",
+    "scenario",
+    "event_date",
+    "structured_facts",
+    "derived_facts",
+    "expected",
+    "diagnostic_tags",
+    "generation",
+    "review"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE_[A-Z0-9_]+$",
+      "description": "Deterministic canonical case identifier"
+    },
+    "benchmark_version": {
+      "type": "string",
+      "const": "0.1",
+      "description": "Benchmark release candidate version"
+    },
+    "case_origin": {
+      "type": "string",
+      "enum": [
+        "generated_candidate",
+        "source_derived_gold",
+        "human_reviewed_gold"
+      ],
+      "description": "Strict layer distinction of case origin"
+    },
+    "scenario": {
+      "type": "string",
+      "minLength": 10,
+      "description": "Natural-language Vietnamese traffic incident description without label leakage"
+    },
+    "event_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "ISO date of the incident event"
+    },
+    "structured_facts": {
+      "type": "object",
+      "description": "Structured factual inputs extracted or assigned"
+    },
+    "derived_facts": {
+      "type": "object",
+      "description": "Deterministically computed derived facts such as speed excess"
+    },
+    "expected": {
+      "type": "object",
+      "required": [
+        "status",
+        "violation_ids",
+        "missing_facts",
+        "sanctions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "violation",
+            "no_violation",
+            "insufficient_facts",
+            "multiple_violations"
+          ],
+          "description": "Legal determination status"
+        },
+        "violation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of matched canonical violation concept IDs"
+        },
+        "missing_facts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of required missing fact names when status is insufficient_facts"
+        },
+        "sanctions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "violation_id",
+              "fine",
+              "license_points",
+              "legal_basis"
+            ],
+            "properties": {
+              "violation_id": {
+                "type": "string"
+              },
+              "rule_id": {
+                "type": ["string", "null"]
+              },
+              "rule_version_id": {
+                "type": ["string", "null"]
+              },
+              "fine": {
+                "type": "object",
+                "required": [
+                  "applicable",
+                  "warning_penalty"
+                ],
+                "properties": {
+                  "applicable": {
+                    "type": "boolean"
+                  },
+                  "currency": {
+                    "type": ["string", "null"]
+                  },
+                  "min": {
+                    "type": ["integer", "null"],
+                    "minimum": 0
+                  },
+                  "max": {
+                    "type": ["integer", "null"],
+                    "minimum": 0
+                  },
+                  "warning_penalty": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "license_points": {
+                "type": "object",
+                "required": [
+                  "applicable",
+                  "deduct"
+                ],
+                "properties": {
+                  "applicable": {
+                    "type": "boolean"
+                  },
+                  "deduct": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 12
+                  },
+                  "rule_id": {
+                    "type": ["string", "null"]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "legal_basis": {
+                "type": "object",
+                "required": [
+                  "normative",
+                  "sanction"
+                ],
+                "properties": {
+                  "normative": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "sanction": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "diagnostic_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Diagnostic evaluation tags"
+    },
+    "minimal_pair_group_id": {
+      "type": ["string", "null"],
+      "description": "Identifier linking members of a minimal pair or triplet"
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "scenario_family_id",
+        "template_id"
+      ],
+      "properties": {
+        "scenario_family_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "lexical_variant_id": {
+          "type": ["string", "null"]
+        },
+        "rule_seed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "reviewer_ids",
+        "adjudicated"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_reviewed",
+            "review_required",
+            "reviewed"
+          ]
+        },
+        "reviewer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "adjudicated": {
+          "type": "boolean"
+        },
+        "review_notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

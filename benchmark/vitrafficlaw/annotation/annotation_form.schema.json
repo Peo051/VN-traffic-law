@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Peo051/VN-traffic-law/main/benchmark/vitrafficlaw/annotation/annotation_form.schema.json",
+  "title": "ViTrafficLawAnnotationFormSchema",
+  "description": "Schema for human legal expert evaluation and annotation of ViTrafficLaw benchmark cases",
+  "type": "object",
+  "required": [
+    "reviewer_id",
+    "case_id",
+    "status_decision",
+    "violation_decision",
+    "missing_facts_decision",
+    "fine_decision",
+    "points_decision",
+    "citation_decision",
+    "confidence"
+  ],
+  "properties": {
+    "reviewer_id": {
+      "type": "string",
+      "pattern": "^REV_[A-Z0-9_]+$",
+      "description": "Anonymized reviewer identifier"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^CASE_[A-Z0-9_]+$",
+      "description": "ID of the case being evaluated"
+    },
+    "status_decision": {
+      "type": "string",
+      "enum": ["violation", "no_violation", "insufficient_facts", "multiple_violations"]
+    },
+    "violation_decision": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "missing_facts_decision": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fact_corrections": {
+      "type": "object",
+      "description": "Any corrections made to structured facts extracted from scenario"
+    },
+    "fine_decision": {
+      "type": "object",
+      "properties": {
+        "applicable": { "type": "boolean" },
+        "min": { "type": ["integer", "null"] },
+        "max": { "type": ["integer", "null"] },
+        "warning_penalty": { "type": "boolean" }
+      }
+    },
+    "points_decision": {
+      "type": "object",
+      "properties": {
+        "applicable": { "type": "boolean" },
+        "deduct": { "type": "integer", "minimum": 0, "maximum": 12 }
+      }
+    },
+    "citation_decision": {
+      "type": "object",
+      "properties": {
+        "normative": { "type": "array", "items": { "type": "string" } },
+        "sanction": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Annotator confidence score"
+    },
+    "issue_type": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "natural_language_ambiguity",
+        "text_fact_contradiction",
+        "label_leakage",
+        "statutory_interpretation_conflict",
+        "unsupported_combination"
+      ]
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "Explanation or legal rationale from reviewer"
+    }
+  },
+  "additionalProperties": false
+}
