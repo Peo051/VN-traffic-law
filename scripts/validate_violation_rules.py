@@ -90,6 +90,66 @@ def main():
             icon = "✅ PASS" if v == "PASS" else "❌ FAIL"
             f.write(f"| `{k}` | {icon} |\n")
 
+        scope = report["license_point_scope"]
+        f.write("\n## License-point scope\n\n")
+        f.write(
+            "- **Whole-decree point provisions**: `not exhaustively enumerated in Phase C1.1`\n"
+        )
+        f.write(
+            f"- **Current Rule KB target provisions**: `{scope['current_rule_kb_target_provisions_count']}` distinct behavior provisions\n"
+        )
+        f.write(
+            f"- **Runtime point-rule records**: `{scope['runtime_point_rule_records']}`\n"
+        )
+        f.write(
+            f"- **Distinct point values in current Rule KB**: `{scope['distinct_point_values_current_rule_kb']}`\n"
+        )
+        f.write(
+            "\nThe current Rule KB is a scoped runtime subset; these figures must not be read as an exhaustive inventory of every point provision in NĐ 168/2024.\n"
+        )
+
+        f.write("\n## Speed sanction provenance\n\n")
+        f.write("| Rule | Vehicle | Numeric condition | Document | Provision | Point rule | Fine (VND) |\n")
+        f.write("| :--- | :--- | :--- | :--- | :--- | :--- | ---: |\n")
+        for row in report["speed_sanction_provenance"]:
+            fine = f"{row.get('fine_min')}–{row.get('fine_max')}"
+            f.write(
+                f"| `{row['rule_id']}` | `{row.get('vehicle', '')}` | `{row.get('numeric_condition', '')}` | "
+                f"`{row.get('document_id', '')}` | `{row.get('provision_id', '')}` | "
+                f"`{row.get('license_point_rule_id') or 'none'}` | {fine} |\n"
+            )
+
+        f.write("\n### Legacy report labels audited\n\n")
+        f.write("The following four labels are retained only as audit inputs; they are not canonical speed sources.\n\n")
+        f.write("| Mapping | Legacy report provision | Canonical provision | Status |\n")
+        f.write("| :--- | :--- | :--- | :--- |\n")
+        for row in report["legacy_speed_mapping_audit"]:
+            f.write(
+                f"| `{row['mapping']}` | `{row['legacy_report_provision_id']}` | "
+                f"`{row['canonical_provision_id']}` | `{row['status']}` |\n"
+            )
+
+        f.write("\n## Runtime license-point provenance\n\n")
+        f.write("Each row reports the statutory point clause, behavior source references, mapped runtime rules, and vehicle scope.\n\n")
+        f.write("| Point rule | Points | Source | Behavior source refs | Mapped concepts | Mapped rule IDs | Vehicle scope |\n")
+        f.write("| :--- | ---: | :--- | :--- | :--- | :--- | :--- |\n")
+        for row in report["license_point_provenance"]:
+            f.write(
+                f"| `{row['license_point_rule_id']}` | {row['points_deducted']} | `{row['document_id']}::{row['provision_id']}` | "
+                f"`{', '.join(row['source_behavior_provision_ids'])}` | `{', '.join(row['mapped_violation_ids']) or 'none'}` | "
+                f"`{', '.join(row['mapped_rule_ids']) or 'none'}` | "
+                f"`{', '.join(row['vehicle_scope'])}` |\n"
+            )
+
+        article_13 = report["article_13_clause_13_audit"]
+        f.write("\n## Article 13 Clause 13 scope audit\n\n")
+        f.write(f"- **Requested ID**: `{article_13['requested_rule_id']}` (present: `{article_13['requested_rule_present']}`)\n")
+        f.write(f"- **Runtime ID**: `{article_13['runtime_rule_id']}` (present: `{article_13['runtime_rule_present']}`)\n")
+        f.write(f"- **Runtime violation concepts**: `{article_13['runtime_violation_ids']}`\n")
+        f.write(f"- **Article title**: {article_13['article_title']}\n")
+        f.write(f"- **Runtime vehicle scope**: `{article_13['runtime_vehicle_scope']}`\n")
+        f.write(f"- **Assessment**: {article_13['assessment']}\n")
+
         if report["errors"]:
             f.write("\n## Errors\n\n")
             for err in report["errors"]:
@@ -137,7 +197,7 @@ def main():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
     print(f"\nValidation Result: {report['status']}")
-    print(f"Reports written to:")
+    print("Reports written to:")
     print(f"  - {report_json_path}")
     print(f"  - {report_md_path}")
     print(f"  - {manifest_path}")

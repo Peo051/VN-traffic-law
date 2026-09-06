@@ -10,7 +10,7 @@ Cơ sở tri thức quy tắc xử phạt vi phạm hành chính và trừ đi�
 | :--- | :--- | :--- |
 | `rules/violation_rules.jsonl` | JSON Lines | Thực thể khung quy tắc vi phạm (`ViolationRule`), liên kết 1-N tới các phiên bản thời gian. |
 | `rules/penalty_rule_versions.jsonl` | JSON Lines | Phiên bản xử phạt bất biến (`PenaltyRuleVersion`), lưu cây điều kiện DSL, mức phạt tiền (VND), căn cứ pháp lý và provenance. |
-| `rules/license_point_rules.jsonl` | JSON Lines | Quy tắc trừ điểm GPLX (`LicensePointRule`) theo Điều 6 Khoản 16 và Điều 7 Khoản 13 NĐ 168. |
+| `rules/license_point_rules.jsonl` | JSON Lines | 9 quy tắc trừ điểm GPLX runtime (`LicensePointRule`) theo phạm vi hiện hành của Điều 6 Khoản 16, Điều 7 Khoản 13 và Điều 13 Khoản 13 NĐ 168. Đây là tập con phục vụ Rule KB, không phải bảng kê toàn bộ điểm trong NĐ 168. |
 | `rules/rule_sets.json` | JSON | Phân nhóm quy tắc theo 15 họ vi phạm pháp luật (Rule Families). |
 | `rules/rule_operators.json` | JSON | Đặc tả DSL cho các toán tử điều kiện logic (`all`, `any`, `not`) và so sánh (`eq`, `gt`, `gte`, `lt`, `lte`, `between`, `in`...). |
 
@@ -31,8 +31,9 @@ Cơ sở tri thức quy tắc xử phạt vi phạm hành chính và trừ đi�
    - Hỗ trợ `TRUE`, `FALSE`, `UNKNOWN`.
    - Khi dữ kiện không đủ để xác định điều kiện, trạng thái trả về là `insufficient_facts` kèm danh sách `missing_facts`, ngăn chặn việc kết luận sai lệch khi thiếu thông tin.
 4. **Trừ điểm GPLX**:
-   - Tách biệt rõ ràng giữa hình thức phạt chính (phạt tiền, cảnh cáo) và trừ điểm GPLX (0 đến 12 điểm).
+   - Tách biệt rõ ràng giữa hình thức phạt chính (phạt tiền, cảnh cáo) và trừ điểm GPLX. Schema cho phép miền luật định 0–12 điểm; tập runtime hiện hành chỉ audit các giá trị `2, 4, 6, 10` trên 9 point-rule records và 53 target provisions.
    - Tự động liên kết qua `target_provisions`.
+   - Toàn bộ các point provision của NĐ 168 chưa được liệt kê đầy đủ trong Phase C1.1 (`not exhaustively enumerated in Phase C1.1`).
 
 ---
 

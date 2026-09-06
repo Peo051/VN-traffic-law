@@ -16,7 +16,6 @@ from .models import (
     PenaltyRuleVersion,
     LicensePointRule,
     EvaluationStatus,
-    ThreeValuedLogic,
 )
 from .conflict_detector import ConflictDetector
 from .rule_resolver import RuleResolver
@@ -24,6 +23,77 @@ from .rule_resolver import RuleResolver
 
 class RuleValidator:
     """Validates the complete Sanction Rule Knowledge Base."""
+
+    # Independent audit contract for the seven speed tiers.  This deliberately
+    # lives in the validator rather than being read from the runtime builder so
+    # a source mutation cannot silently redefine the expected mapping.
+    SPEED_PROVENANCE_EXPECTATIONS = {
+        "RULE_SPEED_CAR_TIER_01": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
+            "numeric_condition": "5 <= speed_excess < 10",
+            "vehicle": "car",
+        },
+        "RULE_SPEED_CAR_TIER_02": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+            "numeric_condition": "10 <= speed_excess <= 20",
+            "vehicle": "car",
+        },
+        "RULE_SPEED_CAR_TIER_03": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
+            "numeric_condition": "20 < speed_excess <= 35",
+            "vehicle": "car",
+        },
+        "RULE_SPEED_CAR_TIER_04": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+            "numeric_condition": "speed_excess > 35",
+            "vehicle": "car",
+        },
+        "RULE_SPEED_MOTO_TIER_01": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+            "numeric_condition": "5 <= speed_excess < 10",
+            "vehicle": "motorcycle",
+        },
+        "RULE_SPEED_MOTO_TIER_02": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
+            "numeric_condition": "10 <= speed_excess <= 20",
+            "vehicle": "motorcycle",
+        },
+        "RULE_SPEED_MOTO_TIER_03": {
+            "document_id": "ND_168_2024",
+            "provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+            "numeric_condition": "speed_excess > 20",
+            "vehicle": "motorcycle",
+        },
+    }
+
+    LEGACY_SPEED_MAPPING_AUDIT = {
+        "car_tier2": {
+            "legacy_report_provision_id": "ND_168_2024_ART_6_CL_5_PT_I",
+            "canonical_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+            "rule_id": "RULE_SPEED_CAR_TIER_02",
+        },
+        "car_tier4": {
+            "legacy_report_provision_id": "ND_168_2024_ART_9_CL_9_PT_A",
+            "canonical_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+            "rule_id": "RULE_SPEED_CAR_TIER_04",
+        },
+        "moto_tier1": {
+            "legacy_report_provision_id": "ND_168_2024_ART_7_CL_2_PT_A",
+            "canonical_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+            "rule_id": "RULE_SPEED_MOTO_TIER_01",
+        },
+        "moto_tier3": {
+            "legacy_report_provision_id": "ND_168_2024_ART_7_CL_7_PT_A",
+            "canonical_provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+            "rule_id": "RULE_SPEED_MOTO_TIER_03",
+        },
+    }
 
     def __init__(self, base_dir: str = "."):
         self.base_dir = Path(base_dir)
@@ -67,6 +137,7 @@ class RuleValidator:
 
         # Canonical provisions cache
         self.provision_ids: Set[str] = set()
+        self.provisions_by_id: Dict[str, Dict[str, Any]] = {}
         for p_file in (self.base_dir / "normalized" / "documents").glob("*.jsonl"):
             with open(p_file, "r", encoding="utf-8") as f:
                 for line in f:
@@ -75,6 +146,198 @@ class RuleValidator:
                         p_id = p.get("provision_id")
                         if p_id:
                             self.provision_ids.add(p_id)
+                            self.provisions_by_id[p_id] = p
+
+    def _speed_provenance_issues(
+        self, penalty_versions: List[PenaltyRuleVersion]
+    ) -> List[str]:
+        """Checks the statutory source of every speed tier independently."""
+        by_rule = {version.rule_id: version for version in penalty_versions}
+        issues: List[str] = []
+        for rule_id, expected in self.SPEED_PROVENANCE_EXPECTATIONS.items():
+            version = by_rule.get(rule_id)
+            if version is None:
+                issues.append(f"{rule_id}: missing penalty version")
+                continue
+            actual = version.legal_basis
+            if actual.document_id != expected["document_id"]:
+                issues.append(
+                    f"{rule_id}: document expected {expected['document_id']}, got {actual.document_id}"
+                )
+            if actual.provision_id != expected["provision_id"]:
+                issues.append(
+                    f"{rule_id}: provision expected {expected['provision_id']}, got {actual.provision_id}"
+                )
+        return issues
+
+    def _license_point_provenance_issues(
+        self,
+        penalty_versions: List[PenaltyRuleVersion],
+        license_point_rules: List[LicensePointRule],
+    ) -> List[str]:
+        """Checks point-rule anchors and exact behavior-to-point relationships."""
+        point_by_id = {rule.license_point_rule_id: rule for rule in license_point_rules}
+        issues: List[str] = []
+
+        for point_rule in license_point_rules:
+            if point_rule.provision_id not in self.provision_ids:
+                issues.append(
+                    f"{point_rule.license_point_rule_id}: source provision {point_rule.provision_id} is missing"
+                )
+            missing_targets = [
+                target for target in point_rule.target_provisions if target not in self.provision_ids
+            ]
+            if missing_targets:
+                issues.append(
+                    f"{point_rule.license_point_rule_id}: missing target provisions {missing_targets}"
+                )
+
+        for version in penalty_versions:
+            point_rule_id = version.sanction.license_points.rule_id
+            if not point_rule_id:
+                continue
+            point_rule = point_by_id.get(point_rule_id)
+            if point_rule is None:
+                issues.append(f"{version.rule_version_id}: unknown point rule {point_rule_id}")
+                continue
+            if version.legal_basis.provision_id not in point_rule.target_provisions:
+                issues.append(
+                    f"{version.rule_version_id}: behavior source {version.legal_basis.provision_id} "
+                    f"is not targeted by {point_rule_id}"
+                )
+            if version.legal_basis.document_id != point_rule.document_id:
+                issues.append(
+                    f"{version.rule_version_id}: document {version.legal_basis.document_id} "
+                    f"does not match {point_rule_id} document {point_rule.document_id}"
+                )
+        return issues
+
+    def _license_point_scope_report(
+        self, license_point_rules: List[LicensePointRule]
+    ) -> Dict[str, Any]:
+        target_provisions = sorted({
+            target for rule in license_point_rules for target in rule.target_provisions
+        })
+        return {
+            "whole_decree_point_provisions": "not exhaustively enumerated in Phase C1.1",
+            "current_rule_kb_target_provisions_count": len(target_provisions),
+            "runtime_point_rule_records": len(license_point_rules),
+            "distinct_point_values_current_rule_kb": sorted({
+                rule.points_deducted for rule in license_point_rules
+            }),
+            "target_provision_ids": target_provisions,
+        }
+
+    def _speed_provenance_report(
+        self, penalty_versions: List[PenaltyRuleVersion]
+    ) -> List[Dict[str, Any]]:
+        rows = []
+        for rule_id, expected in self.SPEED_PROVENANCE_EXPECTATIONS.items():
+            version = next((v for v in penalty_versions if v.rule_id == rule_id), None)
+            if version is None:
+                rows.append({"rule_id": rule_id, "status": "MISSING"})
+                continue
+            fine = version.sanction.fine
+            rows.append({
+                "rule_id": rule_id,
+                "rule_version_id": version.rule_version_id,
+                "vehicle": expected["vehicle"],
+                "numeric_condition": expected["numeric_condition"],
+                "document_id": version.legal_basis.document_id,
+                "provision_id": version.legal_basis.provision_id,
+                "expected_document_id": expected["document_id"],
+                "expected_provision_id": expected["provision_id"],
+                "fine_min": fine.min,
+                "fine_max": fine.max,
+                "license_point_rule_id": version.sanction.license_points.rule_id,
+                "status": "PASS" if (
+                    version.legal_basis.document_id == expected["document_id"]
+                    and version.legal_basis.provision_id == expected["provision_id"]
+                ) else "FAIL",
+            })
+        return rows
+
+    def _legacy_speed_mapping_report(self) -> List[Dict[str, Any]]:
+        return [
+            {
+                "mapping": mapping_name,
+                **mapping,
+                "status": "report_only_mismatch",
+                "note": "Legacy label is not the canonical source of this speed tier.",
+            }
+            for mapping_name, mapping in self.LEGACY_SPEED_MAPPING_AUDIT.items()
+        ]
+
+    def _license_point_provenance_report(
+        self,
+        penalty_versions: List[PenaltyRuleVersion],
+        license_point_rules: List[LicensePointRule],
+    ) -> List[Dict[str, Any]]:
+        rows = []
+        for point_rule in license_point_rules:
+            mapped_rule_ids = sorted({
+                version.rule_id
+                for version in penalty_versions
+                if version.sanction.license_points.rule_id == point_rule.license_point_rule_id
+            })
+            mapped_violation_ids = sorted({
+                version.violation_id
+                for version in penalty_versions
+                if version.sanction.license_points.rule_id == point_rule.license_point_rule_id
+            })
+            rows.append({
+                "license_point_rule_id": point_rule.license_point_rule_id,
+                "points_deducted": point_rule.points_deducted,
+                "document_id": point_rule.document_id,
+                "provision_id": point_rule.provision_id,
+                "source_behavior_provision_ids": list(point_rule.target_provisions),
+                "mapped_rule_ids": mapped_rule_ids,
+                "mapped_violation_ids": mapped_violation_ids,
+                "vehicle_scope": list(point_rule.vehicle_scope),
+            })
+        return rows
+
+    def _article_13_clause_13_audit(
+        self,
+        penalty_versions: List[PenaltyRuleVersion],
+        license_point_rules: List[LicensePointRule],
+    ) -> Dict[str, Any]:
+        runtime_rule_id = "RULE_PT_ND168_ART13_CL13_PT_B"
+        runtime_rule = next(
+            (rule for rule in license_point_rules if rule.license_point_rule_id == runtime_rule_id),
+            None,
+        )
+        article = self.provisions_by_id.get("ND_168_2024_ART_13", {})
+        clause_a = self.provisions_by_id.get("ND_168_2024_ART_13_CL_13_PT_A", {})
+        clause_b = self.provisions_by_id.get("ND_168_2024_ART_13_CL_13_PT_B", {})
+        runtime_violation_ids = sorted({
+            version.violation_id
+            for version in penalty_versions
+            if version.sanction.license_points.rule_id == runtime_rule_id
+        })
+        return {
+            "requested_rule_id": "RULE_PT_ND168_ART13_CL13_PT_A",
+            "requested_rule_present": any(
+                rule.license_point_rule_id == "RULE_PT_ND168_ART13_CL13_PT_A"
+                for rule in license_point_rules
+            ),
+            "runtime_rule_id": runtime_rule_id if runtime_rule else None,
+            "runtime_rule_present": runtime_rule is not None,
+            "runtime_points_deducted": runtime_rule.points_deducted if runtime_rule else None,
+            "runtime_violation_ids": runtime_violation_ids,
+            "article_title": article.get("title"),
+            "runtime_vehicle_scope": list(runtime_rule.vehicle_scope) if runtime_rule else [],
+            "runtime_source_behavior_provision_ids": (
+                list(runtime_rule.target_provisions) if runtime_rule else []
+            ),
+            "clause_13_point_a_source_text": clause_a.get("text"),
+            "clause_13_point_b_source_text": clause_b.get("text"),
+            "assessment": (
+                "Runtime uses Article 13 Clause 13(b) for the car-scoped Article 13 Clause 8(b) "
+                "behavior. The requested Clause 13(a) runtime ID is not present; no broader "
+                "máy kéo/xe máy chuyên dùng classification is asserted."
+            ),
+        }
 
     def validate_rules(
         self,
@@ -98,6 +361,15 @@ class RuleValidator:
             "errors": [],
             "warnings": [],
         }
+        report["license_point_scope"] = self._license_point_scope_report(license_point_rules)
+        report["speed_sanction_provenance"] = self._speed_provenance_report(penalty_versions)
+        report["legacy_speed_mapping_audit"] = self._legacy_speed_mapping_report()
+        report["license_point_provenance"] = self._license_point_provenance_report(
+            penalty_versions, license_point_rules
+        )
+        report["article_13_clause_13_audit"] = self._article_13_clause_13_audit(
+            penalty_versions, license_point_rules
+        )
 
         def record_check(name: str, passed: bool, error_msg: Optional[str] = None):
             report["checks"][name] = "PASS" if passed else "FAIL"
@@ -256,7 +528,23 @@ class RuleValidator:
                 bad_docs.append(f"{lp.license_point_rule_id}: unknown doc {lp.document_id}")
         record_check("provenance_anchors_exist", len(bad_docs) == 0, "; ".join(bad_docs[:3]))
 
-        # 18. Evaluator resilience check
+        # 18. Exact statutory provenance and behavior-to-point relationships
+        speed_provenance_issues = self._speed_provenance_issues(penalty_versions)
+        record_check(
+            "speed_sanction_provenance_exact",
+            len(speed_provenance_issues) == 0,
+            "; ".join(speed_provenance_issues[:3]),
+        )
+        point_provenance_issues = self._license_point_provenance_issues(
+            penalty_versions, license_point_rules
+        )
+        record_check(
+            "license_point_behavior_provenance",
+            len(point_provenance_issues) == 0,
+            "; ".join(point_provenance_issues[:3]),
+        )
+
+        # 19. Evaluator resilience check
         eval_errs = []
         resolver = RuleResolver(rules, penalty_versions, license_point_rules)
         try:
@@ -275,11 +563,11 @@ class RuleValidator:
             eval_errs.append(f"Resolver crash: {e}")
         record_check("evaluator_resilience", len(eval_errs) == 0, "; ".join(eval_errs))
 
-        # 19. Coverage completeness (rules map to covered concepts)
+        # 20. Coverage completeness (rules map to covered concepts)
         covered_concepts = {r.violation_id for r in rules}
         record_check("coverage_completeness", len(covered_concepts) >= 40, f"Covered concepts: {len(covered_concepts)}/44")
 
-        # 20. Gold benchmark consistency
+        # 21. Gold benchmark consistency
         if gold_cases:
             gold_fails = []
             for idx, case in enumerate(gold_cases):
@@ -318,6 +606,18 @@ class RuleValidator:
                     expected_prov = case.get("expected_provision_id")
                     if expected_prov and m.legal_basis and m.legal_basis.provision_id != expected_prov:
                         gold_fails.append(f"{cid}: Provision expected {expected_prov}, got {m.legal_basis.provision_id}")
+                    if "expected_document_id" in case:
+                        actual_document = m.legal_basis.document_id if m.legal_basis else None
+                        if actual_document != case["expected_document_id"]:
+                            gold_fails.append(
+                                f"{cid}: Document expected {case['expected_document_id']}, got {actual_document}"
+                            )
+                    if "expected_point_rule_source" in case:
+                        if m.license_point_rule_id != case["expected_point_rule_source"]:
+                            gold_fails.append(
+                                f"{cid}: Point rule expected {case['expected_point_rule_source']}, "
+                                f"got {m.license_point_rule_id}"
+                            )
                 elif expected_status == "INSUFFICIENT_FACTS":
                     unknowns = [r for r in res_list if r.status == EvaluationStatus.INSUFFICIENT_FACTS]
                     if not unknowns:
@@ -330,7 +630,7 @@ class RuleValidator:
         else:
             record_check("gold_benchmark_consistency", True, None)
 
-        # 21. Mutation detection checks (7 required mutation tests)
+        # 22. Mutation detection checks (12 required mutation tests)
         mutation_results = self.run_mutation_detection_suite(rules, penalty_versions, license_point_rules)
         all_detected = all(mutation_results.values())
         failed_mutations = [m for m, detected in mutation_results.items() if not detected]
@@ -348,7 +648,7 @@ class RuleValidator:
         penalty_versions: List[PenaltyRuleVersion],
         license_point_rules: List[LicensePointRule],
     ) -> Dict[str, bool]:
-        """Runs the 7 mandatory mutation tests to verify test suite robustness."""
+        """Runs the mandatory semantic and provenance mutations."""
         import copy
         results: Dict[str, bool] = {}
 
@@ -435,5 +735,46 @@ class RuleValidator:
             if p.license_point_rule_id == "RULE_PT_ND168_ART6_CL16_PT_A":
                 p.provision_id = "ND_168_2024_ART_6_CL_99"
         results["wrong_point_source_mutation"] = any(p.provision_id not in self.provision_ids for p in mut_pts)
+
+        # 8. Car tier 2 sanction source mutation (đ -> i)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_CAR_TIER_02":
+                v.legal_basis.provision_id = "ND_168_2024_ART_6_CL_5_PT_I"
+        results["car_tier2_source_mutation"] = bool(self._speed_provenance_issues(mut_versions))
+
+        # 9. Car tier 4 sanction source mutation (Art 6 Cl 7(a) -> Art 6 Cl 9(a))
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_CAR_TIER_04":
+                v.legal_basis.provision_id = "ND_168_2024_ART_9_CL_9_PT_A"
+        results["car_tier4_source_mutation"] = bool(self._speed_provenance_issues(mut_versions))
+
+        # 10. Motorcycle tier 1 sanction source mutation (b -> a)
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_MOTO_TIER_01":
+                v.legal_basis.provision_id = "ND_168_2024_ART_7_CL_2_PT_A"
+        results["moto_tier1_source_mutation"] = bool(self._speed_provenance_issues(mut_versions))
+
+        # 11. Motorcycle tier 3 sanction source mutation (Art 7 Cl 8(a) -> Cl 7(a))
+        mut_versions = copy.deepcopy(penalty_versions)
+        for v in mut_versions:
+            if v.rule_id == "RULE_SPEED_MOTO_TIER_03":
+                v.legal_basis.provision_id = "ND_168_2024_ART_7_CL_7_PT_A"
+        results["moto_tier3_source_mutation"] = bool(self._speed_provenance_issues(mut_versions))
+
+        # 12. Point behavior reference mutation: remove the car 10-20 km/h source
+        # from the two-point rule.  The linked penalty version must now fail.
+        mut_pts = copy.deepcopy(license_point_rules)
+        for point_rule in mut_pts:
+            if point_rule.license_point_rule_id == "RULE_PT_ND168_ART6_CL16_PT_A":
+                point_rule.target_provisions = [
+                    target for target in point_rule.target_provisions
+                    if target != "ND_168_2024_ART_6_CL_5_PT_DD"
+                ]
+        results["point_behavior_source_mutation"] = bool(
+            self._license_point_provenance_issues(penalty_versions, mut_pts)
+        )
 
         return results

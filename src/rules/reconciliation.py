@@ -6,7 +6,7 @@ Cross-checks violation rules against:
 3. Temporal Graph & Document Registry (effective dates, amendment relations).
 """
 
-from typing import Dict, Any, List, Optional, Set
+from typing import Dict, Any, List
 import json
 from pathlib import Path
 from datetime import datetime, timezone
@@ -72,11 +72,14 @@ class RuleReconciler:
                 "total_license_point_rules": len(license_point_rules),
                 "provenance_matched_count": 0,
                 "provenance_missing_count": 0,
+                "point_target_missing_count": 0,
+                "point_behavior_mismatch_count": 0,
                 "temporal_aligned_count": 0,
                 "temporal_unaligned_count": 0,
             },
             "concept_coverage": {},
             "provenance_audit": [],
+            "license_point_provenance_audit": [],
             "temporal_audit": [],
         }
 
@@ -135,6 +138,39 @@ class RuleReconciler:
 
             report["provenance_audit"].append(p_audit)
 
+        # License-point provenance: every target is a canonical behavior
+        # provision, and every runtime penalty linked to a point rule must be
+        # one of that rule's exact target provisions.
+        for point_rule in license_point_rules:
+            missing_targets = [
+                target for target in point_rule.target_provisions
+                if target not in self.provisions_by_id
+            ]
+            if missing_targets:
+                report["summary"]["point_target_missing_count"] += len(missing_targets)
+
+            mapped_versions = [
+                version for version in penalty_versions
+                if version.sanction.license_points.rule_id == point_rule.license_point_rule_id
+            ]
+            mismatched_versions = [
+                version.rule_version_id
+                for version in mapped_versions
+                if version.legal_basis.provision_id not in point_rule.target_provisions
+            ]
+            report["summary"]["point_behavior_mismatch_count"] += len(mismatched_versions)
+            report["license_point_provenance_audit"].append({
+                "license_point_rule_id": point_rule.license_point_rule_id,
+                "document_id": point_rule.document_id,
+                "provision_id": point_rule.provision_id,
+                "points_deducted": point_rule.points_deducted,
+                "vehicle_scope": list(point_rule.vehicle_scope),
+                "target_provisions": list(point_rule.target_provisions),
+                "missing_target_provisions": missing_targets,
+                "mapped_rule_ids": sorted({version.rule_id for version in mapped_versions}),
+                "mismatched_penalty_versions": mismatched_versions,
+            })
+
         # Temporal alignment verification
         for v in penalty_versions:
             doc_meta = self.doc_registry.get(v.legal_basis.document_id)
@@ -158,7 +194,12 @@ class RuleReconciler:
                 "reason": mismatch_reason,
             })
 
-        if report["summary"]["provenance_missing_count"] > 0 or report["summary"]["temporal_unaligned_count"] > 0:
+        if (
+            report["summary"]["provenance_missing_count"] > 0
+            or report["summary"]["point_target_missing_count"] > 0
+            or report["summary"]["point_behavior_mismatch_count"] > 0
+            or report["summary"]["temporal_unaligned_count"] > 0
+        ):
             report["status"] = "FAIL"
 
         return report

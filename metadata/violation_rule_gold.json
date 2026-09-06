@@ -30,7 +30,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_CAR_T1_JUST_ABOVE_MIN",
@@ -47,7 +51,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_CAR_T1_JUST_BELOW_T2",
@@ -64,7 +72,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_CAR_T2_EXACT_10",
@@ -81,7 +93,11 @@
       "expected_fine_max": 6000000,
       "expected_license_points": 2,
       "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_A"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T2_JUST_ABOVE_10",
@@ -98,7 +114,11 @@
       "expected_fine_max": 6000000,
       "expected_license_points": 2,
       "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_A"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T2_JUST_BELOW_20",
@@ -115,7 +135,11 @@
       "expected_fine_max": 6000000,
       "expected_license_points": 2,
       "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_A"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T2_EXACT_20",
@@ -132,7 +156,11 @@
       "expected_fine_max": 6000000,
       "expected_license_points": 2,
       "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_A"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T3_JUST_ABOVE_20",
@@ -149,7 +177,11 @@
       "expected_fine_max": 8000000,
       "expected_license_points": 4,
       "expected_provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
-      "source_phrase": "trên 20 km/h đến 35 km/h"
+      "source_phrase": "trên 20 km/h đến 35 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "20 < speed_excess <= 35",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_B"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T3_JUST_BELOW_35",
@@ -166,7 +198,11 @@
       "expected_fine_max": 8000000,
       "expected_license_points": 4,
       "expected_provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
-      "source_phrase": "trên 20 km/h đến 35 km/h"
+      "source_phrase": "trên 20 km/h đến 35 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "20 < speed_excess <= 35",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_B"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T3_EXACT_35",
@@ -183,7 +219,11 @@
       "expected_fine_max": 8000000,
       "expected_license_points": 4,
       "expected_provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
-      "source_phrase": "trên 20 km/h đến 35 km/h"
+      "source_phrase": "trên 20 km/h đến 35 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "20 < speed_excess <= 35",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_B"
     },
     {
       "case_id": "GOLD_SPEED_CAR_T4_JUST_ABOVE_35",
@@ -200,7 +240,11 @@
       "expected_fine_max": 14000000,
       "expected_license_points": 6,
       "expected_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
-      "source_phrase": "trên 35 km/h"
+      "source_phrase": "trên 35 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "speed_excess > 35",
+      "expected_vehicle": "car",
+      "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_C"
     },
     {
       "case_id": "GOLD_SPEED_MOTO_BELOW_TIER1",
@@ -229,7 +273,11 @@
       "expected_fine_max": 600000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T1_JUST_ABOVE_MIN",
@@ -246,7 +294,11 @@
       "expected_fine_max": 600000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T1_JUST_BELOW_10",
@@ -263,7 +315,11 @@
       "expected_fine_max": 600000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
-      "source_phrase": "từ 05 km/h đến dưới 10 km/h"
+      "source_phrase": "từ 05 km/h đến dưới 10 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "5 <= speed_excess < 10",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T2_EXACT_10",
@@ -280,7 +336,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
-      "source_phrase": "từ 10 km/h đến 20 km/h (không trừ điểm GPLX)"
+      "source_phrase": "từ 10 km/h đến 20 km/h (không trừ điểm GPLX)",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T2_JUST_ABOVE_10",
@@ -297,7 +357,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T2_JUST_BELOW_20",
@@ -314,7 +378,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T2_EXACT_20",
@@ -331,7 +399,11 @@
       "expected_fine_max": 1000000,
       "expected_license_points": 0,
       "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
-      "source_phrase": "từ 10 km/h đến 20 km/h"
+      "source_phrase": "từ 10 km/h đến 20 km/h",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "10 <= speed_excess <= 20",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": null
     },
     {
       "case_id": "GOLD_SPEED_MOTO_T3_JUST_ABOVE_20",
@@ -348,7 +420,11 @@
       "expected_fine_max": 8000000,
       "expected_license_points": 4,
       "expected_provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
-      "source_phrase": "trên 20 km/h (trừ 4 điểm GPLX)"
+      "source_phrase": "trên 20 km/h (trừ 4 điểm GPLX)",
+      "expected_document_id": "ND_168_2024",
+      "expected_numeric_condition": "speed_excess > 20",
+      "expected_vehicle": "motorcycle",
+      "expected_point_rule_source": "RULE_PT_ND168_ART7_CL13_PT_B"
     },
     {
       "case_id": "GOLD_ALCOHOL_BREATH_ZERO",

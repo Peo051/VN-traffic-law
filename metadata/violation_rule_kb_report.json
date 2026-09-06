@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "timestamp": "2026-09-06T04:33:40.831545+00:00",
+  "timestamp": "2026-09-06T05:01:43.976340+00:00",
   "checks": {
     "rule_schema_valid": "PASS",
     "penalty_version_schema_valid": "PASS",
@@ -19,6 +19,8 @@
     "no_temporal_overlaps": "PASS",
     "no_condition_overlaps": "PASS",
     "provenance_anchors_exist": "PASS",
+    "speed_sanction_provenance_exact": "PASS",
+    "license_point_behavior_provenance": "PASS",
     "evaluator_resilience": "PASS",
     "coverage_completeness": "PASS",
     "gold_benchmark_consistency": "PASS",
@@ -32,5 +34,493 @@
     "warnings_count": 0
   },
   "errors": [],
-  "warnings": []
+  "warnings": [],
+  "license_point_scope": {
+    "whole_decree_point_provisions": "not exhaustively enumerated in Phase C1.1",
+    "current_rule_kb_target_provisions_count": 53,
+    "runtime_point_rule_records": 9,
+    "distinct_point_values_current_rule_kb": [
+      2,
+      4,
+      6,
+      10
+    ],
+    "target_provision_ids": [
+      "ND_168_2024_ART_13_CL_8_PT_B",
+      "ND_168_2024_ART_6_CL_10_PT_A",
+      "ND_168_2024_ART_6_CL_11_PT_DD",
+      "ND_168_2024_ART_6_CL_3_PT_H",
+      "ND_168_2024_ART_6_CL_3_PT_I",
+      "ND_168_2024_ART_6_CL_4_PT_A",
+      "ND_168_2024_ART_6_CL_4_PT_B",
+      "ND_168_2024_ART_6_CL_4_PT_C",
+      "ND_168_2024_ART_6_CL_4_PT_D",
+      "ND_168_2024_ART_6_CL_4_PT_DD",
+      "ND_168_2024_ART_6_CL_4_PT_E",
+      "ND_168_2024_ART_6_CL_5_PT_A",
+      "ND_168_2024_ART_6_CL_5_PT_B",
+      "ND_168_2024_ART_6_CL_5_PT_C",
+      "ND_168_2024_ART_6_CL_5_PT_D",
+      "ND_168_2024_ART_6_CL_5_PT_DD",
+      "ND_168_2024_ART_6_CL_5_PT_E",
+      "ND_168_2024_ART_6_CL_5_PT_G",
+      "ND_168_2024_ART_6_CL_5_PT_H",
+      "ND_168_2024_ART_6_CL_5_PT_I",
+      "ND_168_2024_ART_6_CL_5_PT_K",
+      "ND_168_2024_ART_6_CL_5_PT_N",
+      "ND_168_2024_ART_6_CL_5_PT_O",
+      "ND_168_2024_ART_6_CL_5_PT_P",
+      "ND_168_2024_ART_6_CL_6_PT_A",
+      "ND_168_2024_ART_6_CL_6_PT_B",
+      "ND_168_2024_ART_6_CL_6_PT_C",
+      "ND_168_2024_ART_6_CL_7_PT_A",
+      "ND_168_2024_ART_6_CL_7_PT_B",
+      "ND_168_2024_ART_6_CL_7_PT_C",
+      "ND_168_2024_ART_6_CL_8",
+      "ND_168_2024_ART_6_CL_9_PT_A",
+      "ND_168_2024_ART_6_CL_9_PT_B",
+      "ND_168_2024_ART_6_CL_9_PT_C",
+      "ND_168_2024_ART_6_CL_9_PT_D",
+      "ND_168_2024_ART_7_CL_10",
+      "ND_168_2024_ART_7_CL_3_PT_B",
+      "ND_168_2024_ART_7_CL_4_PT_DD",
+      "ND_168_2024_ART_7_CL_5_PT_A",
+      "ND_168_2024_ART_7_CL_5_PT_C",
+      "ND_168_2024_ART_7_CL_6_PT_A",
+      "ND_168_2024_ART_7_CL_6_PT_B",
+      "ND_168_2024_ART_7_CL_6_PT_C",
+      "ND_168_2024_ART_7_CL_6_PT_D",
+      "ND_168_2024_ART_7_CL_7_PT_A",
+      "ND_168_2024_ART_7_CL_7_PT_B",
+      "ND_168_2024_ART_7_CL_7_PT_C",
+      "ND_168_2024_ART_7_CL_7_PT_D",
+      "ND_168_2024_ART_7_CL_7_PT_DD",
+      "ND_168_2024_ART_7_CL_8_PT_A",
+      "ND_168_2024_ART_7_CL_8_PT_B",
+      "ND_168_2024_ART_7_CL_9_PT_A",
+      "ND_168_2024_ART_7_CL_9_PT_C"
+    ]
+  },
+  "speed_sanction_provenance": [
+    {
+      "rule_id": "RULE_SPEED_CAR_TIER_01",
+      "rule_version_id": "RULE_SPEED_CAR_TIER_01_V1",
+      "vehicle": "car",
+      "numeric_condition": "5 <= speed_excess < 10",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
+      "fine_min": 800000,
+      "fine_max": 1000000,
+      "license_point_rule_id": null,
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_CAR_TIER_02",
+      "rule_version_id": "RULE_SPEED_CAR_TIER_02_V1",
+      "vehicle": "car",
+      "numeric_condition": "10 <= speed_excess <= 20",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+      "fine_min": 4000000,
+      "fine_max": 6000000,
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_CAR_TIER_03",
+      "rule_version_id": "RULE_SPEED_CAR_TIER_03_V1",
+      "vehicle": "car",
+      "numeric_condition": "20 < speed_excess <= 35",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
+      "fine_min": 6000000,
+      "fine_max": 8000000,
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_CAR_TIER_04",
+      "rule_version_id": "RULE_SPEED_CAR_TIER_04_V1",
+      "vehicle": "car",
+      "numeric_condition": "speed_excess > 35",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+      "fine_min": 12000000,
+      "fine_max": 14000000,
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_MOTO_TIER_01",
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_01_V1",
+      "vehicle": "motorcycle",
+      "numeric_condition": "5 <= speed_excess < 10",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+      "fine_min": 400000,
+      "fine_max": 600000,
+      "license_point_rule_id": null,
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_MOTO_TIER_02",
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_02_V1",
+      "vehicle": "motorcycle",
+      "numeric_condition": "10 <= speed_excess <= 20",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
+      "fine_min": 800000,
+      "fine_max": 1000000,
+      "license_point_rule_id": null,
+      "status": "PASS"
+    },
+    {
+      "rule_id": "RULE_SPEED_MOTO_TIER_03",
+      "rule_version_id": "RULE_SPEED_MOTO_TIER_03_V1",
+      "vehicle": "motorcycle",
+      "numeric_condition": "speed_excess > 20",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+      "expected_document_id": "ND_168_2024",
+      "expected_provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+      "fine_min": 6000000,
+      "fine_max": 8000000,
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+      "status": "PASS"
+    }
+  ],
+  "legacy_speed_mapping_audit": [
+    {
+      "mapping": "car_tier2",
+      "legacy_report_provision_id": "ND_168_2024_ART_6_CL_5_PT_I",
+      "canonical_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+      "rule_id": "RULE_SPEED_CAR_TIER_02",
+      "status": "report_only_mismatch",
+      "note": "Legacy label is not the canonical source of this speed tier."
+    },
+    {
+      "mapping": "car_tier4",
+      "legacy_report_provision_id": "ND_168_2024_ART_9_CL_9_PT_A",
+      "canonical_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+      "rule_id": "RULE_SPEED_CAR_TIER_04",
+      "status": "report_only_mismatch",
+      "note": "Legacy label is not the canonical source of this speed tier."
+    },
+    {
+      "mapping": "moto_tier1",
+      "legacy_report_provision_id": "ND_168_2024_ART_7_CL_2_PT_A",
+      "canonical_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+      "rule_id": "RULE_SPEED_MOTO_TIER_01",
+      "status": "report_only_mismatch",
+      "note": "Legacy label is not the canonical source of this speed tier."
+    },
+    {
+      "mapping": "moto_tier3",
+      "legacy_report_provision_id": "ND_168_2024_ART_7_CL_7_PT_A",
+      "canonical_provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+      "rule_id": "RULE_SPEED_MOTO_TIER_03",
+      "status": "report_only_mismatch",
+      "note": "Legacy label is not the canonical source of this speed tier."
+    }
+  ],
+  "license_point_provenance": [
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+      "points_deducted": 2,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_A",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_6_CL_3_PT_H",
+        "ND_168_2024_ART_6_CL_3_PT_I",
+        "ND_168_2024_ART_6_CL_4_PT_A",
+        "ND_168_2024_ART_6_CL_4_PT_B",
+        "ND_168_2024_ART_6_CL_4_PT_C",
+        "ND_168_2024_ART_6_CL_4_PT_D",
+        "ND_168_2024_ART_6_CL_4_PT_DD",
+        "ND_168_2024_ART_6_CL_4_PT_E",
+        "ND_168_2024_ART_6_CL_5_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_B",
+        "ND_168_2024_ART_6_CL_5_PT_C",
+        "ND_168_2024_ART_6_CL_5_PT_D",
+        "ND_168_2024_ART_6_CL_5_PT_DD",
+        "ND_168_2024_ART_6_CL_5_PT_E",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_6_CL_5_PT_I",
+        "ND_168_2024_ART_6_CL_5_PT_K",
+        "ND_168_2024_ART_6_CL_5_PT_N",
+        "ND_168_2024_ART_6_CL_5_PT_O"
+      ],
+      "mapped_rule_ids": [
+        "RULE_EMERGENCY_LANE_CAR",
+        "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+        "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+        "RULE_OVERTAKE_CAR",
+        "RULE_SPEED_CAR_TIER_02",
+        "RULE_WRONG_LANE_CAR",
+        "RULE_YIELD_PRIORITY_CAR"
+      ],
+      "mapped_violation_ids": [
+        "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+        "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+        "VIO_ILLEGAL_OVERTAKE",
+        "VIO_SPEED_EXCEED_LIMIT",
+        "VIO_UNSAFE_FOLLOWING_DISTANCE",
+        "VIO_UNSAFE_LANE_CHANGE",
+        "VIO_WRONG_LANE"
+      ],
+      "vehicle_scope": [
+        "car"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+      "points_deducted": 4,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_B",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_6_CL_5_PT_H",
+        "ND_168_2024_ART_6_CL_6_PT_A",
+        "ND_168_2024_ART_6_CL_6_PT_B",
+        "ND_168_2024_ART_6_CL_6_PT_C",
+        "ND_168_2024_ART_6_CL_7_PT_B",
+        "ND_168_2024_ART_6_CL_9_PT_B",
+        "ND_168_2024_ART_6_CL_9_PT_C",
+        "ND_168_2024_ART_6_CL_9_PT_D"
+      ],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+        "RULE_CONTROLLER_CAR",
+        "RULE_PHONE_USE_CAR",
+        "RULE_RAIL_CROSSING_CAR",
+        "RULE_RED_SIGNAL_CAR",
+        "RULE_SPEED_CAR_TIER_03"
+      ],
+      "mapped_violation_ids": [
+        "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+        "VIO_PHONE_USE_WHILE_DRIVING",
+        "VIO_RAIL_CROSSING_NONCOMPLIANCE",
+        "VIO_SPEED_EXCEED_LIMIT",
+        "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE",
+        "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE"
+      ],
+      "vehicle_scope": [
+        "car"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+      "points_deducted": 6,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_C",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_6_CL_5_PT_P",
+        "ND_168_2024_ART_6_CL_7_PT_A",
+        "ND_168_2024_ART_6_CL_7_PT_C",
+        "ND_168_2024_ART_6_CL_8"
+      ],
+      "mapped_rule_ids": [
+        "RULE_PARKING_CAR_EXPRESSWAY",
+        "RULE_SPEED_CAR_TIER_04",
+        "RULE_STOPPING_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_CAR_NORMAL"
+      ],
+      "mapped_violation_ids": [
+        "VIO_ILLEGAL_PARKING",
+        "VIO_ILLEGAL_STOPPING",
+        "VIO_SPEED_EXCEED_LIMIT",
+        "VIO_WRONG_DIRECTION"
+      ],
+      "vehicle_scope": [
+        "car"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_D",
+      "points_deducted": 10,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_D",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_6_CL_9_PT_A",
+        "ND_168_2024_ART_6_CL_10_PT_A",
+        "ND_168_2024_ART_6_CL_11_PT_DD"
+      ],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+        "RULE_REVERSING_CAR_EXPRESSWAY",
+        "RULE_U_TURN_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY"
+      ],
+      "mapped_violation_ids": [
+        "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+        "VIO_ILLEGAL_U_TURN",
+        "VIO_REVERSING_IN_PROHIBITED_LOCATION",
+        "VIO_WRONG_DIRECTION"
+      ],
+      "vehicle_scope": [
+        "car"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_A",
+      "points_deducted": 2,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_A",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_7_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_5_PT_A",
+        "ND_168_2024_ART_7_CL_5_PT_C",
+        "ND_168_2024_ART_7_CL_6_PT_B",
+        "ND_168_2024_ART_7_CL_6_PT_C",
+        "ND_168_2024_ART_7_CL_6_PT_D",
+        "ND_168_2024_ART_7_CL_7_PT_A"
+      ],
+      "mapped_rule_ids": [
+        "RULE_CONTROLLER_MOTO",
+        "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS",
+        "RULE_YIELD_PRIORITY_MOTO"
+      ],
+      "mapped_violation_ids": [
+        "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE",
+        "VIO_MOTORCYCLE_EXCESS_PASSENGERS",
+        "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+      "points_deducted": 4,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_B",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_7_CL_4_PT_DD",
+        "ND_168_2024_ART_7_CL_6_PT_A",
+        "ND_168_2024_ART_7_CL_7_PT_C",
+        "ND_168_2024_ART_7_CL_7_PT_D",
+        "ND_168_2024_ART_7_CL_7_PT_DD",
+        "ND_168_2024_ART_7_CL_8_PT_A"
+      ],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+        "RULE_PHONE_USE_MOTO",
+        "RULE_RED_SIGNAL_MOTO",
+        "RULE_SPEED_MOTO_TIER_03",
+        "RULE_WRONG_DIRECTION_MOTO"
+      ],
+      "mapped_violation_ids": [
+        "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+        "VIO_PHONE_USE_WHILE_DRIVING",
+        "VIO_SPEED_EXCEED_LIMIT",
+        "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE",
+        "VIO_WRONG_DIRECTION"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_C",
+      "points_deducted": 6,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_C",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_7_CL_7_PT_B",
+        "ND_168_2024_ART_7_CL_9_PT_A",
+        "ND_168_2024_ART_7_CL_9_PT_C"
+      ],
+      "mapped_rule_ids": [
+        "RULE_RAIL_CROSSING_MOTO",
+        "RULE_STUNT_RIDING_MOTO"
+      ],
+      "mapped_violation_ids": [
+        "VIO_MOTORCYCLE_STUNT_RIDING",
+        "VIO_RAIL_CROSSING_NONCOMPLIANCE"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_D",
+      "points_deducted": 10,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_D",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_7_CL_8_PT_B",
+        "ND_168_2024_ART_7_CL_10"
+      ],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_03",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_03"
+      ],
+      "mapped_violation_ids": [
+        "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+      ],
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ]
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART13_CL13_PT_B",
+      "points_deducted": 6,
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_13_CL_13_PT_B",
+      "source_behavior_provision_ids": [
+        "ND_168_2024_ART_13_CL_8_PT_B"
+      ],
+      "mapped_rule_ids": [
+        "RULE_LICENSE_PLATE_OBSCURED_CAR"
+      ],
+      "mapped_violation_ids": [
+        "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED"
+      ],
+      "vehicle_scope": [
+        "car"
+      ]
+    }
+  ],
+  "article_13_clause_13_audit": {
+    "requested_rule_id": "RULE_PT_ND168_ART13_CL13_PT_A",
+    "requested_rule_present": false,
+    "runtime_rule_id": "RULE_PT_ND168_ART13_CL13_PT_B",
+    "runtime_rule_present": true,
+    "runtime_points_deducted": 6,
+    "runtime_violation_ids": [
+      "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED"
+    ],
+    "article_title": "Xử phạt, trừ điểm giấy phép lái xe của người điều khiển xe ô tô",
+    "runtime_vehicle_scope": [
+      "car"
+    ],
+    "runtime_source_behavior_provision_ids": [
+      "ND_168_2024_ART_13_CL_8_PT_B"
+    ],
+    "clause_13_point_a_source_text": "a) Thực hiện hành vi quy định tại điểm a, điểm b khoản 3; khoản 4; khoản 5;\nkhoản 6; điểm a khoản 7 Điều này bị trừ điểm giấy phép lái xe 02 điểm;",
+    "clause_13_point_b_source_text": "b) Thực hiện hành vi quy định tại điểm b khoản 7, điểm b khoản 8 Điều này\nbị trừ điểm giấy phép lái xe 06 điểm;",
+    "assessment": "Runtime uses Article 13 Clause 13(b) for the car-scoped Article 13 Clause 8(b) behavior. The requested Clause 13(a) runtime ID is not present; no broader máy kéo/xe máy chuyên dùng classification is asserted."
+  }
 }

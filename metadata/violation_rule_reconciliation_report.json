@@ -1,6 +1,6 @@
 {
   "reconciliation_version": "0.1",
-  "timestamp": "2026-09-06T04:33:58.158797+00:00",
+  "timestamp": "2026-09-06T05:01:54.572353+00:00",
   "status": "PASS",
   "summary": {
     "total_ontology_concepts": 44,
@@ -14,6 +14,8 @@
     "total_license_point_rules": 9,
     "provenance_matched_count": 106,
     "provenance_missing_count": 0,
+    "point_target_missing_count": 0,
+    "point_behavior_mismatch_count": 0,
     "temporal_aligned_count": 106,
     "temporal_unaligned_count": 0
   },
@@ -1261,6 +1263,241 @@
       "provision_id": "ND_168_2024_ART_18_CL_2_PT_A",
       "document_id": "ND_168_2024",
       "provision_found": true
+    }
+  ],
+  "license_point_provenance_audit": [
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_A",
+      "points_deducted": 2,
+      "vehicle_scope": [
+        "car"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_6_CL_3_PT_H",
+        "ND_168_2024_ART_6_CL_3_PT_I",
+        "ND_168_2024_ART_6_CL_4_PT_A",
+        "ND_168_2024_ART_6_CL_4_PT_B",
+        "ND_168_2024_ART_6_CL_4_PT_C",
+        "ND_168_2024_ART_6_CL_4_PT_D",
+        "ND_168_2024_ART_6_CL_4_PT_DD",
+        "ND_168_2024_ART_6_CL_4_PT_E",
+        "ND_168_2024_ART_6_CL_5_PT_A",
+        "ND_168_2024_ART_6_CL_5_PT_B",
+        "ND_168_2024_ART_6_CL_5_PT_C",
+        "ND_168_2024_ART_6_CL_5_PT_D",
+        "ND_168_2024_ART_6_CL_5_PT_DD",
+        "ND_168_2024_ART_6_CL_5_PT_E",
+        "ND_168_2024_ART_6_CL_5_PT_G",
+        "ND_168_2024_ART_6_CL_5_PT_I",
+        "ND_168_2024_ART_6_CL_5_PT_K",
+        "ND_168_2024_ART_6_CL_5_PT_N",
+        "ND_168_2024_ART_6_CL_5_PT_O"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_EMERGENCY_LANE_CAR",
+        "RULE_FOLLOWING_DISTANCE_CAR_EXPRESSWAY",
+        "RULE_LANE_CHANGE_CAR_EXPRESSWAY",
+        "RULE_OVERTAKE_CAR",
+        "RULE_SPEED_CAR_TIER_02",
+        "RULE_WRONG_LANE_CAR",
+        "RULE_YIELD_PRIORITY_CAR"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_B",
+      "points_deducted": 4,
+      "vehicle_scope": [
+        "car"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_H",
+        "ND_168_2024_ART_6_CL_6_PT_A",
+        "ND_168_2024_ART_6_CL_6_PT_B",
+        "ND_168_2024_ART_6_CL_6_PT_C",
+        "ND_168_2024_ART_6_CL_7_PT_B",
+        "ND_168_2024_ART_6_CL_9_PT_B",
+        "ND_168_2024_ART_6_CL_9_PT_C",
+        "ND_168_2024_ART_6_CL_9_PT_D"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_01",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_01",
+        "RULE_CONTROLLER_CAR",
+        "RULE_PHONE_USE_CAR",
+        "RULE_RAIL_CROSSING_CAR",
+        "RULE_RED_SIGNAL_CAR",
+        "RULE_SPEED_CAR_TIER_03"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_C",
+      "points_deducted": 6,
+      "vehicle_scope": [
+        "car"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_6_CL_5_PT_P",
+        "ND_168_2024_ART_6_CL_7_PT_A",
+        "ND_168_2024_ART_6_CL_7_PT_C",
+        "ND_168_2024_ART_6_CL_8"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_PARKING_CAR_EXPRESSWAY",
+        "RULE_SPEED_CAR_TIER_04",
+        "RULE_STOPPING_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_CAR_NORMAL"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_6_CL_16_PT_D",
+      "points_deducted": 10,
+      "vehicle_scope": [
+        "car"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_6_CL_9_PT_A",
+        "ND_168_2024_ART_6_CL_10_PT_A",
+        "ND_168_2024_ART_6_CL_11_PT_DD"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_02",
+        "RULE_ALCOHOL_BLOOD_CAR_TIER_03",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_02",
+        "RULE_ALCOHOL_BREATH_CAR_TIER_03",
+        "RULE_REVERSING_CAR_EXPRESSWAY",
+        "RULE_U_TURN_CAR_EXPRESSWAY",
+        "RULE_WRONG_DIRECTION_CAR_EXPRESSWAY"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_A",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_A",
+      "points_deducted": 2,
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_7_CL_3_PT_B",
+        "ND_168_2024_ART_7_CL_5_PT_A",
+        "ND_168_2024_ART_7_CL_5_PT_C",
+        "ND_168_2024_ART_7_CL_6_PT_B",
+        "ND_168_2024_ART_7_CL_6_PT_C",
+        "ND_168_2024_ART_7_CL_6_PT_D",
+        "ND_168_2024_ART_7_CL_7_PT_A"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_CONTROLLER_MOTO",
+        "RULE_EXCESS_PASSENGERS_MOTO_03_PLUS",
+        "RULE_YIELD_PRIORITY_MOTO"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_B",
+      "points_deducted": 4,
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_7_CL_4_PT_DD",
+        "ND_168_2024_ART_7_CL_6_PT_A",
+        "ND_168_2024_ART_7_CL_7_PT_C",
+        "ND_168_2024_ART_7_CL_7_PT_D",
+        "ND_168_2024_ART_7_CL_7_PT_DD",
+        "ND_168_2024_ART_7_CL_8_PT_A"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_01",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_01",
+        "RULE_PHONE_USE_MOTO",
+        "RULE_RED_SIGNAL_MOTO",
+        "RULE_SPEED_MOTO_TIER_03",
+        "RULE_WRONG_DIRECTION_MOTO"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_C",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_C",
+      "points_deducted": 6,
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_7_CL_7_PT_B",
+        "ND_168_2024_ART_7_CL_9_PT_A",
+        "ND_168_2024_ART_7_CL_9_PT_C"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_RAIL_CROSSING_MOTO",
+        "RULE_STUNT_RIDING_MOTO"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_D",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_7_CL_13_PT_D",
+      "points_deducted": 10,
+      "vehicle_scope": [
+        "motorcycle",
+        "moped"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_7_CL_8_PT_B",
+        "ND_168_2024_ART_7_CL_10"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_02",
+        "RULE_ALCOHOL_BLOOD_MOTO_TIER_03",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_02",
+        "RULE_ALCOHOL_BREATH_MOTO_TIER_03"
+      ],
+      "mismatched_penalty_versions": []
+    },
+    {
+      "license_point_rule_id": "RULE_PT_ND168_ART13_CL13_PT_B",
+      "document_id": "ND_168_2024",
+      "provision_id": "ND_168_2024_ART_13_CL_13_PT_B",
+      "points_deducted": 6,
+      "vehicle_scope": [
+        "car"
+      ],
+      "target_provisions": [
+        "ND_168_2024_ART_13_CL_8_PT_B"
+      ],
+      "missing_target_provisions": [],
+      "mapped_rule_ids": [
+        "RULE_LICENSE_PLATE_OBSCURED_CAR"
+      ],
+      "mismatched_penalty_versions": []
     }
   ],
   "temporal_audit": [

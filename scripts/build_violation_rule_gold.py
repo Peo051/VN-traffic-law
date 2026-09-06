@@ -12,6 +12,61 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Independent statutory contract for the seven speed tiers.  The generated
+# cases carry these fields so Gold checks document/provision provenance and the
+# point-rule relationship without importing runtime builders or resolvers.
+SPEED_TIER_PROVENANCE = {
+    "RULE_SPEED_CAR_TIER_01": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_6_CL_3_PT_A",
+        "expected_numeric_condition": "5 <= speed_excess < 10",
+        "expected_vehicle": "car",
+        "expected_point_rule_source": None,
+    },
+    "RULE_SPEED_CAR_TIER_02": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_6_CL_5_PT_DD",
+        "expected_numeric_condition": "10 <= speed_excess <= 20",
+        "expected_vehicle": "car",
+        "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_A",
+    },
+    "RULE_SPEED_CAR_TIER_03": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_6_CL_6_PT_A",
+        "expected_numeric_condition": "20 < speed_excess <= 35",
+        "expected_vehicle": "car",
+        "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_B",
+    },
+    "RULE_SPEED_CAR_TIER_04": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_6_CL_7_PT_A",
+        "expected_numeric_condition": "speed_excess > 35",
+        "expected_vehicle": "car",
+        "expected_point_rule_source": "RULE_PT_ND168_ART6_CL16_PT_C",
+    },
+    "RULE_SPEED_MOTO_TIER_01": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_7_CL_2_PT_B",
+        "expected_numeric_condition": "5 <= speed_excess < 10",
+        "expected_vehicle": "motorcycle",
+        "expected_point_rule_source": None,
+    },
+    "RULE_SPEED_MOTO_TIER_02": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_7_CL_4_PT_A",
+        "expected_numeric_condition": "10 <= speed_excess <= 20",
+        "expected_vehicle": "motorcycle",
+        "expected_point_rule_source": None,
+    },
+    "RULE_SPEED_MOTO_TIER_03": {
+        "expected_document_id": "ND_168_2024",
+        "expected_provision_id": "ND_168_2024_ART_7_CL_8_PT_A",
+        "expected_numeric_condition": "speed_excess > 20",
+        "expected_vehicle": "motorcycle",
+        "expected_point_rule_source": "RULE_PT_ND168_ART7_CL13_PT_B",
+    },
+}
+
 GOLD_CASES = [
     # =========================================================================
     # 1. CAR SPEED EXACT BOUNDARIES (ND 168 Art 6 Cl 3, 5, 6, 7)
@@ -607,6 +662,12 @@ GOLD_CASES = [
         "expected_status": "INSUFFICIENT_FACTS"
     }
 ]
+
+
+for _case in GOLD_CASES:
+    _expected = SPEED_TIER_PROVENANCE.get(_case.get("expected_rule_id"))
+    if _expected:
+        _case.update(_expected)
 
 
 def main():

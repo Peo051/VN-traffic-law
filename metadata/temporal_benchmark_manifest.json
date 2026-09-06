@@ -91,7 +91,7 @@
     },
     "temporal_benchmark_report.json": {
       "records": null,
-      "sha256": "2764fcfacb278c4b05e15e6b6d14291c33fd375df7eda9d8a80b2b548423a080"
+      "sha256": "daa53cfb71c43821d65765e389b3c35b4b8a7712e4c2283c6387f6915db3334d"
     },
     "temporal_boundary_sweep_report.json": {
       "records": null,
@@ -99,7 +99,7 @@
     }
   },
   "status": "PASS",
-  "evaluated_at": "2026-09-06T04:33:26.041678+00:00",
+  "evaluated_at": "2026-09-06T04:59:35.155356+00:00",
   "metrics": {
     "cases": 215,
     "status_accuracy": 1.0,

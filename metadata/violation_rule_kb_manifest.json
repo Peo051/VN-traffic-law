@@ -1,6 +1,6 @@
 {
   "manifest_version": "0.1",
-  "generated_at": "2026-09-06T04:33:40.831545+00:00",
+  "generated_at": "2026-09-06T05:01:43.976340+00:00",
   "status": "PASS",
   "files": {
     "rules/violation_rules.jsonl": {
@@ -25,7 +25,7 @@
     },
     "metadata/violation_rule_gold.json": {
       "records": 40,
-      "sha256": "051c61ad1f738e0b282ebbc11b0d8b8902dde627a3b8e4cc13ff76a241ed8098"
+      "sha256": "c3c1dcdd47faeb4b27db95daa596286942476e2d79773eef803a23f26b898d34"
     }
   }
 }
