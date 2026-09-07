@@ -124,12 +124,26 @@ def _validate_reviewer_input(downloads: Path, reviewer: str) -> tuple[list[dict[
             raise ValueError("R01 supplied freeze manifest has a reviewer/count/guideline discrepancy")
         if manifest.get("review_ids") != expected_ids:
             raise ValueError("R01 supplied freeze manifest opaque IDs differ")
+        if manifest.get("first_pass_file") and Path(str(manifest["first_pass_file"])).name != jsonl_name:
+            raise ValueError("R01 supplied freeze manifest first-pass filename differs")
+        if manifest.get("first_pass_sha256") and str(manifest["first_pass_sha256"]).lower() != actual_hash:
+            raise RawEvidenceHashMismatch("RAW_EVIDENCE_HASH_MISMATCH: R01 freeze manifest first-pass hash differs")
         declared_path = downloads / "R01_pilot_v0.2_first_pass.sha256"
     else:
         manifest_path = downloads / "R02_pilot_v0.2_manifest.json"
         manifest = _json(manifest_path) if manifest_path.exists() else {}
         if manifest and (manifest.get("reviewer") != "R02" or str(manifest.get("guideline_version")) != GUIDELINE_VERSION):
             raise ValueError("R02 supplied manifest has a reviewer/guideline discrepancy")
+        if manifest:
+            for item in manifest.get("files", []):
+                if not isinstance(item, Mapping) or not item.get("path") or not item.get("sha256"):
+                    raise ValueError("R02 supplied manifest contains an invalid file entry")
+                declared_file = downloads / Path(str(item["path"])).name
+                if not declared_file.exists():
+                    raise FileNotFoundError(declared_file)
+                declared_actual = sha256_file(declared_file)
+                if declared_actual != str(item["sha256"]).lower():
+                    raise RawEvidenceHashMismatch(f"RAW_EVIDENCE_HASH_MISMATCH: R02 manifest hash for {declared_file.name}")
         declared_path = downloads / "R02_pilot_v0.2_SHA256SUMS.txt"
     declared = _declared_hashes(declared_path) if declared_path.exists() else {}
     if declared.get(jsonl_name) != expected_hash:
