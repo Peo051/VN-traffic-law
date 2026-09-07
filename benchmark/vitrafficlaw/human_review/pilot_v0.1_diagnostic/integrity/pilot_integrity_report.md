@@ -19,3 +19,12 @@ Raw evidence import completed without normalization or agreement calculation.
 6. `LEGAL_SOURCE_REVIEW_REQUIRED` — source/citation decisions require a later integrity phase.
 
 Agreement, normalization, adjudication, Human Gold promotion, and Phase 8 are intentionally not started.
+
+## Phase 7.3a classification
+
+`PILOT_V0_1_STATUS = diagnostic_completed` (not final validation). The
+diagnostic evidence exposed semantic case-ID leakage, scenario-generation
+defects, task-scope ambiguity, an unresolved R02 artifact conflict, schema
+normalization differences, and legal-source review items. Normalized outputs
+are stored separately under `normalized_annotations/`; the raw evidence above
+remains immutable and Human Gold remains zero.

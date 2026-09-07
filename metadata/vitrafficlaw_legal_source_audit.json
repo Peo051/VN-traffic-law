@@ -1,0 +1,84 @@
+{
+  "queue_count": 22,
+  "queue_case_ids": [
+    "CASE_CONF_ILLEGAL_PARKING",
+    "CASE_CONF_ILLEGAL_STOPPING",
+    "CASE_CONF_NO_DRIVER_LICENSE",
+    "CASE_CONF_WRONG_CLASS_LICENSE",
+    "CASE_CONF_WRONG_DIRECTION",
+    "CASE_CONF_WRONG_LANE",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_03",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_07",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_12",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_16",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_19",
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_20",
+    "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_02",
+    "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02",
+    "CASE_MISSING_ALCOHOL_COMPLETE",
+    "CASE_MULTI_CAR_LANE_AND_SEATBELT",
+    "CASE_SRC_GOLD_GOLD_INSUFFICIENT_FACTS_SPEED",
+    "CASE_TEMP_CHILD_FRONT_2025",
+    "CASE_THRESH_ALCOHOL_BREATH_0_40",
+    "CASE_THRESH_ALCOHOL_BREATH_0_401"
+  ],
+  "pedestrian_case": {
+    "case_id": "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02",
+    "classification": "A",
+    "classification_label": "exact sanction exists and current Rule KB mapping is correct",
+    "scenario_facts": {
+      "vehicle_type": "motorcycle",
+      "actor_type": "driver",
+      "concept_hint": "vio_fail_yield_to_pedestrian"
+    },
+    "scenario_text_evidence": "Vào ngày 2025-08-25, trên đường Phạm Văn Đồng, quận Cầu Giấy, thành phố Hà Nội, người điều khiển xe mô tô tay ga không giảm tốc độ và không nhường đường cho người đi bộ đang qua đường tại nơi có vạch kẻ đường dành cho người đi bộ qua đường. Biến thể dữ liệu hiện trường 12-2.",
+    "normative_provisions": [
+      "LAW_36_2024_ART_11_CL_4_PT_A",
+      "LAW_36_2024_ART_12_CL_3_PT_A"
+    ],
+    "sanction_provisions_checked": [
+      "ND_168_2024_ART_7_CL_1"
+    ],
+    "rule_ids_checked": [
+      "RULE_YIELD_PEDESTRIAN_CAR",
+      "RULE_YIELD_PEDESTRIAN_MOTO"
+    ],
+    "source_files": [
+      "raw/laws/36-2024-qh15.pdf",
+      "raw/decrees/168-nd-cp.signed.pdf"
+    ],
+    "finding": "The scenario states a motorcycle, a pedestrian crossing at a marked crossing, and failure to slow/yield. The motorcycle sanction rule is an exact vehicle-scope match (VIO_FAIL_YIELD_TO_PEDESTRIAN, ND_168_2024_ART_7_CL_1, 200000–400000 VND). The raw case omitted normative citations, which is a citation-completeness issue, not a sanction Rule KB defect.",
+    "upstream_defect": false,
+    "resolution": "resolved_for_queue; retain citation-enrichment follow-up"
+  },
+  "other_reviewed_cases": {
+    "CASE_MULTI_CAR_LANE_AND_SEATBELT": {
+      "classification": "guideline_issue",
+      "resolution": "per-violation fine/points retained; no aggregate canonical score"
+    },
+    "CASE_CONF_ILLEGAL_STOPPING": {
+      "classification": "scenario_issue",
+      "resolution": "cản trở is not treated as ùn tắc without explicit fact"
+    },
+    "CASE_CONF_NO_DRIVER_LICENSE": {
+      "classification": "resolved",
+      "resolution": "scenario explicitly says never licensed; keep license-state distinction"
+    },
+    "CASE_CONF_WRONG_CLASS_LICENSE": {
+      "classification": "resolved",
+      "resolution": "scenario states mismatch; preserve required license-class fields"
+    },
+    "CASE_TEMP_CHILD_FRONT_2025": {
+      "classification": "temporal_source_review",
+      "resolution": "pre-effective date; keep as temporal diagnostic, do not rewrite"
+    }
+  },
+  "upstream_rule_kb_defects": [],
+  "temporal_defects": [],
+  "ontology_defects": [],
+  "source_gold_modified": false,
+  "human_gold_modified": false,
+  "method": "independent source/rule inspection; no majority-vote resolution"
+}

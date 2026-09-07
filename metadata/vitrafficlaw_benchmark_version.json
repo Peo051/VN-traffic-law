@@ -1,0 +1,9 @@
+{
+  "previous_version": "0.1-diagnostic",
+  "current_candidate_version": "0.2-candidate",
+  "canonical_cases_changed": false,
+  "source_gold_protected": true,
+  "human_gold_count": 0,
+  "final_benchmark_frozen": false,
+  "readiness": "blocked_pending_upstream_semantic_defect_resolution"
+}

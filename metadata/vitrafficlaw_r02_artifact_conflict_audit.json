@@ -1,0 +1,2954 @@
+{
+  "artifact_scope": "R02 candidate JSONL vs preserved alternate artifact",
+  "cases_compared": 25,
+  "aligned_case_count": 25,
+  "missing_case_ids": [],
+  "identical_case_count": 0,
+  "differing_case_count": 25,
+  "field_counts": {
+    "different:actor": 25,
+    "different:ambiguity": 19,
+    "different:confidence": 13,
+    "different:facts": 25,
+    "different:fine": 25,
+    "different:license_points": 14,
+    "different:missing_facts": 15,
+    "different:normative_citations": 25,
+    "different:reviewer_notes": 25,
+    "different:sanction_citations": 22,
+    "different:status": 1,
+    "different:vehicle": 25,
+    "different:violation_decision": 12,
+    "identical:ambiguity": 6,
+    "identical:confidence": 12,
+    "identical:license_points": 11,
+    "identical:missing_facts": 10,
+    "identical:sanction_citations": 3,
+    "identical:status": 24,
+    "identical:temporal_applicability": 25,
+    "identical:violation_decision": 13
+  },
+  "semantic_difference_counts": {
+    "actor": 25,
+    "ambiguity": 19,
+    "confidence": 13,
+    "facts": 25,
+    "fine": 25,
+    "license_points": 8,
+    "missing_facts": 15,
+    "normative_citations": 25,
+    "reviewer_notes": 25,
+    "sanction_citations": 22,
+    "status": 1,
+    "vehicle": 7,
+    "violation_decision": 12
+  },
+  "format_only_difference_counts": {
+    "license_points": 6,
+    "vehicle": 18
+  },
+  "authority": {
+    "R02_AUTHORITY_STATUS": "unresolved",
+    "MANUAL_PROVENANCE_DECISION_REQUIRED": true,
+    "provenance_evidence": {
+      "repository_history": "b61e468 records the import of both artifacts but does not identify an authoritative R02 export",
+      "file_creation_metadata": "not available in the exported evidence",
+      "reviewer_export_metadata": "absent",
+      "annotation_ids": "absent",
+      "timestamps_or_versions": "absent"
+    },
+    "basis": [
+      "Both artifacts are preserved raw evidence with distinct SHA256 values.",
+      "No reviewer export metadata, annotation version, timestamp, or repository history conclusively identifies authority.",
+      "Authority was not selected using agreement, legal correctness, confidence, or detail."
+    ],
+    "agreement_status": "NOT_COMPUTED_PENDING_R02_PROVENANCE"
+  },
+  "cases": [
+    {
+      "review_case_id": "CASE_CONF_ILLEGAL_PARKING",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "đỗ xe nơi có biển 'Cấm đỗ xe' (P.131)",
+            "tai_xe_roi_vi_tri_lai": true,
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "driver_left_driving_position": true,
+            "event_date": "2025-06-10",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "sign": "P.131 Cấm đỗ xe",
+            "vehicle_parked": true
+          }
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "illegal_parking_no_parking_sign"
+          ],
+          "alternate": [
+            "Đỗ xe tại nơi có biển P.131 Cấm đỗ xe"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (biển P.131 'Cấm đỗ xe')"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "11",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: e"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "3",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "e"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 800000,
+            "max": 1000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 1000000,
+            "min": 800000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": "Không trừ điểm (điểm e khoản 3 không nằm trong danh mục trừ điểm tại khoản 16)",
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": "Sự việc tài xế rời khỏi vị trí lái thoả mãn yếu tố cấu thành 'đỗ xe' theo Luật 36. Vi phạm cấm đỗ xe rõ ràng. Không có tình tiết ngoại lệ."
+        }
+      ],
+      "semantic_difference_count": 8,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_CONF_ILLEGAL_STOPPING",
+      "identical_fields": [
+        "status",
+        "temporal_applicability"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "dừng xe nơi có biển 'Cấm dừng xe và đỗ xe' (P.130)",
+            "hau_qua": "gây cản trở dòng phương tiện lưu thông",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "event_date": "2025-06-10",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "obstructed_traffic_flow": true,
+            "sign": "P.130 Cấm dừng xe và đỗ xe",
+            "vehicle_stopped": true
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Mức độ cản trở có đạt ngưỡng 'gây ùn tắc giao thông' hay chỉ là cản trở đơn thuần"
+          ],
+          "alternate": [
+            "hành vi có đạt mức độ gây ùn tắc giao thông hay không"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Nếu chỉ là dừng xe sai quy định thông thường: Điều 6 khoản 3 điểm đ (800.000-1.000.000đ). Nhưng nếu 'gây cản trở dòng phương tiện' được hiểu tương đương 'gây ùn tắc giao thông' thì rơi vào khung nặng hơn: Điều 6 khoản 5 điểm k (4.000.000-6.000.000đ). Ngôn ngữ kịch bản không đủ rõ để phân biệt hai mức này."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "illegal_stopping_no_stopping_sign"
+          ],
+          "alternate": [
+            "Dừng xe tại nơi có biển P.130 Cấm dừng xe và đỗ xe"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (biển P.130 'Cấm dừng xe và đỗ xe')"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "11",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: đ (phương án chính)",
+            "Phương án thay thế nếu đạt mức 'ùn tắc': Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 5; Điểm: k"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "2",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "đ"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 800000,
+            "max": 1000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 800000,
+            "min": 600000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": "Không trừ điểm (phương án chính)",
+          "alternate": 0
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 2,
+            "scenario": 3
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 3
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Đề xuất adjudicator xác nhận mức độ 'cản trở' trước khi chốt khung phạt.",
+          "alternate": "Dừng xe tại biển P.130 cấu thành vi phạm tại Điểm đ Khoản 2 Điều 6 NĐ 168. Tình tiết 'gây cản trở' không đồng nghĩa với 'gây ùn tắc' để nâng khung lên phạt 2-3 triệu."
+        }
+      ],
+      "semantic_difference_count": 11,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_CONF_INVALID_DRIVER_LICENSE",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "không xuất trình được giấy phép lái xe hợp lệ khi kiểm tra",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "could_not_present_valid_driver_license": true,
+            "event_date": "2025-06-10",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Lý do không xuất trình được: hoàn toàn không có GPLX / GPLX hết hạn / GPLX bị tẩy xóa, không do cơ quan thẩm quyền cấp / chỉ đơn giản quên mang theo"
+          ],
+          "alternate": [
+            "tình trạng thực tế của GPLX (không mang, không có, hết hạn, hay sai hạng)"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "'Không xuất trình được giấy phép lái xe hợp lệ' có thể là (a) không có GPLX/GPLX vô hiệu — thuộc Điều 18 khoản 9 điểm b (18-20 triệu), hoặc (b) có GPLX hợp lệ nhưng quên mang theo — trường hợp này ND 168/2024 (theo phạm vi tôi tra cứu được) không quy định một mức phạt riêng nhẹ hơn cho việc 'quên mang theo bằng lái' (khác với xe/bảo hiểm/đăng kiểm là có mức phạt riêng cho 'không mang theo'). Do đó không đủ căn cứ chọn 1 phương án chắc chắn."
+          ],
+          "alternate": [
+            true,
+            "'Không xuất trình được GPLX hợp lệ' không chỉ rõ tình trạng thực tế của giấy phép."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [],
+          "alternate": [
+            {
+              "article": "56",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu xác nhận không có GPLX hợp lệ: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 18; Khoản: 9; Điểm: b"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 2
+          },
+          "alternate": {
+            "legal_decision": 2,
+            "scenario": 2
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Case_id có tiền tố 'CONF' (có thể = confusable/conflict) — nghi đây là case cố ý thiết kế để kiểm tra việc reviewer có phân biệt được 'không có bằng' và 'không mang theo bằng' hay không, thay vì mặc định quy về vi phạm nặng nhất.",
+          "alternate": "'Không xuất trình được' có biên độ hiểu quá rộng (do quên mang, do chưa thi, do bị tước, hay do bằng hết hạn). Cần phân tách rõ để áp dụng đúng hình thức phạt vi phạm thủ tục hay vi phạm điều kiện người lái."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_CONF_NO_DRIVER_LICENSE",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "thừa nhận chưa từng được cấp giấy phép lái xe",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "driver_admits_never_issued_license": true,
+            "event_date": "2025-06-10",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình"
+          }
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Khác biệt rõ với CASE_CONF_INVALID_DRIVER_LICENSE: ở đây tài xế TỰ THỪA NHẬN chưa từng được cấp GPLX — loại trừ khả năng 'quên mang theo'."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "no_drivers_license"
+          ],
+          "alternate": [
+            "Điều khiển ô tô không có giấy phép lái xe"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15 (điều kiện người lái xe phải có GPLX phù hợp)"
+          ],
+          "alternate": [
+            {
+              "article": "9",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 18; Khoản: 9; Điểm: b"
+          ],
+          "alternate": [
+            {
+              "article": "18",
+              "clause": "9",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "b"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 18000000,
+            "max": 20000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 20000000,
+            "min": 18000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": "Không áp dụng (không có GPLX để trừ điểm)",
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": "Xác lập fact không có GPLX (vì chưa từng được cấp). Hành vi này thuộc khung phạt 18-20tr theo quy định NĐ168."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_CONF_WRONG_CLASS_LICENSE",
+      "identical_fields": [
+        "status",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "sử dụng giấy phép lái xe không phù hợp với loại phương tiện đang điều khiển",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "event_date": "2025-06-10",
+            "has_driver_license": true,
+            "license_wrong_class_for_vehicle": true,
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Hạng GPLX thực tế đang có là hạng gì (để xác nhận thực sự không phù hợp, vd hạng mô tô lái ô tô)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "wrong_class_license"
+          ],
+          "alternate": [
+            "Sử dụng GPLX không phù hợp loại phương tiện"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15 (phân hạng GPLX)"
+          ],
+          "alternate": [
+            {
+              "article": "56",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 18; Khoản: 9; Điểm: a"
+          ],
+          "alternate": [
+            {
+              "article": "18",
+              "clause": "9",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 18000000,
+            "max": 20000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 20000000,
+            "min": 18000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": "Không trừ điểm theo danh mục tại khoản 12 (chỉ áp dụng cho GPLX không hợp lệ về số phôi)",
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": "Dùng GPLX không phù hợp phân hạng phương tiện. Phạt tiền từ 18-20tr. Không có quy định trừ điểm cho lỗi này."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_CONF_WRONG_DIRECTION",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "đi ngược chiều trên đường một chiều có biển 'Đường một chiều'",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "event_date": "2025-06-10",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "one_way_sign_applies_to_vehicle": true,
+            "wrong_way_on_one_way_road": true
+          }
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "wrong_way_one_way_street"
+          ],
+          "alternate": [
+            "Đi ngược chiều trên đường một chiều"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (biển hiệu đường một chiều)"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 9; Điểm: d"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "9",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "d"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "b"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 18000000,
+            "max": 20000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 20000000,
+            "min": 18000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 4 điểm GPLX (Điều 6 khoản 16 điểm b)",
+          "alternate": 4
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": "Hành vi đi ngược chiều trên đường 1 chiều rất rõ ràng. Áp dụng mức xử phạt 18-20tr và tước 4 điểm GPLX theo NĐ 168."
+        }
+      ],
+      "semantic_difference_count": 7,
+      "format_only_difference_count": 2
+    },
+    {
+      "review_case_id": "CASE_CONF_WRONG_LANE",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "đi không đúng làn đường quy định dành cho loại phương tiện của mình, đường có vạch kẻ và biển phân làn rõ ràng",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-06-10"
+          },
+          "alternate": {
+            "event_date": "2025-06-10",
+            "lane_signage_present": true,
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "road_has_multiple_marked_lanes": true,
+            "vehicle_in_wrong_designated_lane": true
+          }
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "wrong_lane"
+          ],
+          "alternate": [
+            "Đi không đúng làn đường quy định"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (vạch kẻ đường, biển phân làn)"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "13",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 5; Điểm: b"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "5",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "b"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 4000000,
+            "max": 6000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 6000000,
+            "min": 4000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 2 điểm GPLX (Điều 6 khoản 16 điểm a)",
+          "alternate": 2
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": "Điều khiển xe sai làn đường quy định được xác định rõ ràng qua vạch kẻ và biển phân làn. Phạt 4-6tr, trừ 2 điểm."
+        }
+      ],
+      "semantic_difference_count": 7,
+      "format_only_difference_count": 2
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_03",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô (bán tải xếp loại ô tô theo Điều 6 ND168/2024)",
+          "alternate": "ô tô bán tải"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "đại lộ Võ Văn Kiệt, Quận 1, TP.HCM",
+            "thoi_gian": "2026-02-14",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-02-14",
+            "location": "đại lộ Võ Văn Kiệt, Quận 1, Thành phố Hồ Chí Minh",
+            "vehicle_observed": "xe ô tô bán tải"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-3' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu hẳn miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (Nghị định 238/2026/NĐ-CP có hiệu lực từ 15/08/2026, SAU ngày sự kiện này nên chưa áp dụng — dùng bản gốc ND 168/2024)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản chỉ có hoạt động kiểm tra của cơ quan chức năng, hoàn toàn trống rỗng về hành vi vi phạm (không đề cập tới ghế an toàn trẻ em hay bất cứ vi phạm nào)."
+        }
+      ],
+      "semantic_difference_count": 10,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "đường Nguyễn Trãi, Thanh Xuân, Hà Nội",
+            "thoi_gian": "2026-10-05",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-10-05",
+            "location": "đường Nguyễn Trãi, quận Thanh Xuân, Hà Nội",
+            "vehicle_observed": "xe ô tô con 4 chỗ"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-4' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (kiểm tra thêm liệu Nghị định 238/2026/NĐ-CP có sửa đổi điểm này trước khi áp dụng, vì NĐ 238/2026 có hiệu lực từ 15/08/2026 — trước ngày sự kiện)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Mô tả sự việc trống rỗng, không cung cấp hành vi để có thể xử lý. Chắc chắn insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_07",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô (bán tải xếp loại ô tô theo Điều 6 ND168/2024)",
+          "alternate": "ô tô bán tải"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "đường Lê Lợi, Hải Châu, Đà Nẵng",
+            "thoi_gian": "2026-02-14",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-02-14",
+            "location": "đường Lê Lợi, quận Hải Châu, Đà Nẵng",
+            "vehicle_observed": "xe ô tô bán tải"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-7' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (Nghị định 238/2026/NĐ-CP có hiệu lực từ 15/08/2026, SAU ngày sự kiện này nên chưa áp dụng — dùng bản gốc ND 168/2024)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản chỉ có kiểm tra hành chính, không có ghi nhận lỗi từ CSGT hay cơ quan chức năng. Bắt buộc insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 10,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô (bán tải xếp loại ô tô theo Điều 6 ND168/2024)",
+          "alternate": "ô tô bán tải"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2026-02-14",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-02-14",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "vehicle_observed": "xe ô tô bán tải"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-11' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (Nghị định 238/2026/NĐ-CP có hiệu lực từ 15/08/2026, SAU ngày sự kiện này nên chưa áp dụng — dùng bản gốc ND 168/2024)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản trống hành vi. Insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 10,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_12",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "đường Phạm Văn Đồng, Cầu Giấy, Hà Nội",
+            "thoi_gian": "2026-10-05",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-10-05",
+            "location": "đường Phạm Văn Đồng, quận Cầu Giấy, Hà Nội",
+            "vehicle_observed": "xe ô tô con 4 chỗ"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-12' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (kiểm tra thêm liệu Nghị định 238/2026/NĐ-CP có sửa đổi điểm này trước khi áp dụng, vì NĐ 238/2026 có hiệu lực từ 15/08/2026 — trước ngày sự kiện)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản trống hành vi. Insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_16",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "đường Hùng Vương, Đà Nẵng",
+            "thoi_gian": "2026-10-05",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-10-05",
+            "location": "đường Hùng Vương, Đà Nẵng",
+            "vehicle_observed": "xe ô tô con 4 chỗ"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-16' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (kiểm tra thêm liệu Nghị định 238/2026/NĐ-CP có sửa đổi điểm này trước khi áp dụng, vì NĐ 238/2026 có hiệu lực từ 15/08/2026 — trước ngày sự kiện)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản trống hành vi. Insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_19",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô (bán tải xếp loại ô tô theo Điều 6 ND168/2024)",
+          "alternate": "ô tô bán tải"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "QL51, thị xã Phú Mỹ, Bà Rịa - Vũng Tàu",
+            "thoi_gian": "2026-02-14",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-02-14",
+            "location": "Quốc lộ 51, thị xã Phú Mỹ, Bà Rịa - Vũng Tàu",
+            "vehicle_observed": "xe ô tô bán tải"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-19' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (Nghị định 238/2026/NĐ-CP có hiệu lực từ 15/08/2026, SAU ngày sự kiện này nên chưa áp dụng — dùng bản gốc ND 168/2024)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản trống hành vi. Insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 10,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_20",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "UNKNOWN — kịch bản chỉ nói 'cơ quan chức năng kiểm tra phương tiện', không nêu ai là người điều khiển",
+          "alternate": null
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "dia_diem": "tuyến tránh TP Vinh, Nghệ An",
+            "thoi_gian": "2026-10-05",
+            "hanh_dong_co_quan": "ghi nhận các thông số vận hành của phương tiện"
+          },
+          "alternate": {
+            "authority_checked_vehicle": true,
+            "event_date": "2026-10-05",
+            "location": "tuyến đường tránh thành phố Vinh, Nghệ An",
+            "vehicle_observed": "xe ô tô con 4 chỗ"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Xe có chở trẻ em hay không",
+            "Độ tuổi/chiều cao trẻ em (nếu có)",
+            "Vị trí ngồi của trẻ em trên xe",
+            "Có sử dụng thiết bị an toàn cho trẻ em hay không",
+            "Toàn bộ nội dung 'thông số vận hành của phương tiện' được nhắc tới nhưng KHÔNG được liệt kê cụ thể là thông số gì"
+          ],
+          "alternate": [
+            "người điều khiển xe",
+            "hành vi vi phạm thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Kịch bản chỉ chứa một câu chung chung kèm mã 'Biến thể dữ liệu hiện trường 1-20' mà KHÔNG điền bất kỳ sự kiện cụ thể nào liên quan đến trẻ em/ghế an toàn dù case_id khẳng định đây là case về 'CHILD_RESTRAINT_NONCOMPLIANCE'. Nghi ngờ đây là lỗi trong quy trình sinh dữ liệu (biến template chưa được thay thế bằng nội dung thật)."
+          ],
+          "alternate": [
+            true,
+            "Thiếu miêu tả hành vi vi phạm."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (có hiệu lực từ 01/01/2026 — về mặt thời gian ĐÃ áp dụng cho ngày này, nhưng không có sự kiện để đối chiếu)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Nếu có đủ sự kiện phù hợp: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: m (kiểm tra thêm liệu Nghị định 238/2026/NĐ-CP có sửa đổi điểm này trước khi áp dụng, vì NĐ 238/2026 có hiệu lực từ 15/08/2026 — trước ngày sự kiện)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 1
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 1
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "KHÔNG THỂ ĐÁNH GIÁ VI PHẠM do kịch bản thiếu hoàn toàn dữ kiện thực chất. Đề xuất trả lại bộ case này cho pipeline sinh dữ liệu để điền lại 'Biến thể dữ liệu hiện trường' trước khi đưa vào review.",
+          "alternate": "Kịch bản trống hành vi. Insufficient_facts."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_01",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "violation_decision",
+        "temporal_applicability",
+        "sanction_citations",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "chấp hành đúng làn đường quy định, tuân thủ chiều đi đường một chiều",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-03-12"
+          },
+          "alternate": {
+            "correct_lane": true,
+            "correct_one_way_direction": true,
+            "event_date": "2025-03-12",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình"
+          }
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Kịch bản mô tả hành vi TUÂN THỦ đúng quy định, không có yếu tố vi phạm nào."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "13",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "LƯU Ý KHÔNG KHỚP TÊN CASE: case_id nói về 'EXPRESSWAY_EMERGENCY_LANE_MISUSE' (lạm dụng làn khẩn cấp cao tốc) nhưng nội dung kịch bản là về QL1A thông thường, không phải cao tốc, và không có làn khẩn cấp nào được nhắc tới, hơn nữa mô tả hành vi ĐÚNG luật chứ không phải vi phạm. Đây là case 'negative/compliant' dùng để kiểm tra false positive, nhưng nhãn case_id gây hiểu lầm nghiêm trọng nếu chỉ đọc lướt tên case.",
+          "alternate": "Nội dung scenario hoàn toàn khẳng định hành vi tuân thủ luật (đi đúng làn, đúng chiều). Mặc dù tên case id có chữ 'misuse', nhưng không được lấy id làm fact. Kết luận: no_violation."
+        }
+      ],
+      "semantic_difference_count": 7,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_02",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô con (loại 7 chỗ)",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "đi không đúng làn đường quy định dành cho loại phương tiện của mình, đường có vạch kẻ và biển phân làn rõ ràng",
+            "dia_diem": "đường Phạm Văn Đồng, Cầu Giấy, Hà Nội",
+            "thoi_gian": "2025-08-25"
+          },
+          "alternate": {
+            "event_date": "2025-08-25",
+            "lane_signage_present": true,
+            "location": "đường Phạm Văn Đồng, quận Cầu Giấy, Hà Nội",
+            "road_has_multiple_marked_lanes": true,
+            "vehicle_in_wrong_designated_lane": true
+          }
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "wrong_lane"
+          ],
+          "alternate": [
+            "Đi không đúng làn đường quy định dành cho loại phương tiện"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (vạch kẻ đường, biển phân làn)"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "13",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 5; Điểm: b"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "5",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "b"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 4000000,
+            "max": 6000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 6000000,
+            "min": 4000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 2 điểm GPLX (Điều 6 khoản 16 điểm a)",
+          "alternate": 2
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "LƯU Ý KHÔNG KHỚP TÊN CASE: tương tự case '...MISUSE_01', tên case nói về cao tốc/làn khẩn cấp nhưng nội dung là vi phạm làn đường đô thị thông thường — không liên quan cao tốc.",
+          "alternate": "Hành vi đi không đúng làn đường phân định. Mặc dù ID nói về cao tốc, nhưng text không đề cập đường cao tốc hay làn khẩn cấp, do đó chỉ phạt lỗi sai làn thông thường."
+        }
+      ],
+      "semantic_difference_count": 8,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_01",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "violation_decision",
+        "temporal_applicability",
+        "sanction_citations",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "toc_do_do_duoc": "50 km/h",
+            "toc_do_toi_da_cho_phep": "50 km/h",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "2025-03-12"
+          },
+          "alternate": {
+            "actual_speed_kmh": 50,
+            "event_date": "2025-03-12",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "posted_max_speed_kmh": 50
+          }
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Tốc độ ghi nhận bằng đúng tốc độ tối đa cho phép — không vượt quá, nên không cấu thành hành vi chạy quá tốc độ."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [],
+          "alternate": [
+            {
+              "article": "12",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "LƯU Ý KHÔNG KHỚP TÊN CASE: case_id có cụm 'FAIL_REDUCE_SPEED_FOR_HAZARD' (không giảm tốc độ khi gặp tình huống nguy hiểm) nhưng nội dung kịch bản hoàn toàn không đề cập chướng ngại vật/tình huống nguy hiểm nào — chỉ là đo tốc độ tự động cho thấy xe đúng bằng giới hạn cho phép. Đây có thể là lỗi gán nhãn case_id không khớp nội dung sinh ra, cần kiểm tra lại quy trình tạo dữ liệu.",
+          "alternate": "Xe đang chạy 50km/h trên đoạn đường cho phép tối đa 50km/h. Scenario không mô tả bất kỳ chướng ngại vật hay tình huống nguy hiểm nào yêu cầu phải giảm tốc hơn nữa. Kết luận: no_violation."
+        }
+      ],
+      "semantic_difference_count": 7,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02",
+      "identical_fields": [
+        "status",
+        "temporal_applicability",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe mô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Mô tô",
+          "alternate": "xe mô tô"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "không giảm tốc độ, không nhường đường cho người đi bộ đang qua đường tại vạch kẻ đường dành cho người đi bộ (đi thẳng, không rẽ hướng)",
+            "dia_diem": "đường Phạm Văn Đồng, Cầu Giấy, Hà Nội",
+            "thoi_gian": "2025-08-25"
+          },
+          "alternate": {
+            "driver_failed_to_reduce_speed": true,
+            "driver_failed_to_yield": true,
+            "event_date": "2025-08-25",
+            "location": "đường Phạm Văn Đồng, quận Cầu Giấy, thành phố Hà Nội",
+            "pedestrian_crossing_at_marked_crosswalk": true
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [],
+          "alternate": [
+            "người điều khiển có đang chuyển hướng hay đi thẳng"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Trong phạm vi ND 168/2024 Điều 7 mà tôi tra cứu được, các điều khoản về 'không nhường đường cho người đi bộ' đều gắn với hành vi CHUYỂN HƯỚNG (rẽ) — ví dụ điểm b/c khoản 5 Điều 7. Nhưng kịch bản mô tả xe đi THẲNG, không rẽ, chỉ không giảm tốc/nhường đường tại vạch kẻ đường cho người đi bộ. Tôi không tìm thấy điều khoản khớp chính xác 100% cho tình huống 'đi thẳng không nhường người đi bộ tại vạch kẻ đường' trong phạm vi đã đọc; điều khoản gần nhất về mặt hình thức là 'không chấp hành chỉ dẫn của vạch kẻ đường' (khoản 1 điểm a) nhưng đây là khung phạt rất nhẹ so với mức độ nghiêm trọng của hành vi (cản trở người đi bộ đang qua đường)."
+          ],
+          "alternate": [
+            true,
+            "Luật quy định phạt không nhường đường cho người đi bộ khi 'chuyển hướng'. Scenario không có yếu tố chuyển hướng."
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "motorcycle_fail_yield_pedestrian_crosswalk"
+          ],
+          "alternate": [
+            "Không giảm tốc độ/nhường đường cho người đi bộ tại vạch kẻ đường"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15 (quy tắc nhường đường cho người đi bộ)"
+          ],
+          "alternate": [
+            {
+              "article": "12",
+              "clause": "3",
+              "document_id": "Luật 36/2024/QH15",
+              "point": "a"
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Đề xuất thận trọng: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 7; Khoản: 1; Điểm: a (chưa chắc chắn — cần kiểm tra thêm)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 200000,
+            "max": 400000
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 3
+          },
+          "alternate": {
+            "legal_decision": 2,
+            "scenario": 3
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Cần rà soát lại toàn văn Điều 7 (và có thể cả Điều 6 nếu áp dụng tương tự) để tìm điều khoản chính xác hơn cho hành vi 'không nhường đường cho người đi bộ đang qua đường khi xe đi thẳng' — độ tin cậy pháp lý thấp dù sự kiện trong kịch bản rất rõ ràng.",
+          "alternate": "NĐ 168 chỉ có khung phạt rõ ràng cho hành vi không nhường đường người đi bộ khi đang CHUYỂN HƯỚNG. Scenario đang mô tả hành vi đi thẳng không nhường, tạo lỗ hổng trong việc quy chiếu khung chế tài. Cần source check để củng cố."
+        }
+      ],
+      "semantic_difference_count": 11,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_MISSING_ALCOHOL_COMPLETE",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "ambiguity",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "nong_do_con": "0.32 miligam/1 lít khí thở",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "tối 2025-07-20"
+          },
+          "alternate": {
+            "breath_alcohol_mg_per_l": 0.32,
+            "event_date": "2025-07-20",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "measurement": "máy đo nồng độ cồn chuyên dụng"
+          }
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "alcohol_breath_0.25_to_0.4mg"
+          ],
+          "alternate": [
+            "Điều khiển ô tô có nồng độ cồn trong khí thở vượt 0,25 đến 0,4 mg/L"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15"
+          ],
+          "alternate": [
+            {
+              "article": "9",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 9; Điểm: a"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "9",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "d"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 18000000,
+            "max": 20000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 20000000,
+            "min": 18000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 10 điểm GPLX (Điều 6 khoản 16 điểm d)",
+          "alternate": 10
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Case rõ ràng, đầy đủ dữ kiện, dùng làm đối chứng 'trường hợp sạch' so với case thiếu dữ kiện khác.",
+          "alternate": "Kết quả đo 0.32 mg/L, chính xác nằm trong khung xử phạt vượt 0.25 đến 0.4. Xử phạt 18-20tr và trừ 10 điểm GPLX."
+        }
+      ],
+      "semantic_difference_count": 7,
+      "format_only_difference_count": 2
+    },
+    {
+      "review_case_id": "CASE_MULTI_CAR_LANE_AND_SEATBELT",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "temporal_applicability"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi_1": "đi vào làn đường dành riêng cho xe mô tô, xe gắn máy",
+            "hanh_vi_2": "không thắt dây an toàn tại vị trí ghế lái có trang bị dây bảo hiểm",
+            "dia_diem": "đại lộ Võ Văn Kiệt",
+            "thoi_gian": "2025-08-15"
+          },
+          "alternate": {
+            "driver_seat_has_seatbelt": true,
+            "driver_seatbelt_worn": false,
+            "entered_motorcycle_only_lane": true,
+            "event_date": "2025-08-15",
+            "location": "đại lộ Võ Văn Kiệt"
+          }
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Hai hành vi độc lập, không loại trừ nhau, nên xử phạt cộng dồn theo nguyên tắc mỗi hành vi vi phạm một mức phạt riêng (Luật Xử lý VPHC)."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "wrong_lane_into_motorbike_lane",
+            "driver_no_seatbelt"
+          ],
+          "alternate": [
+            "Ô tô đi không đúng làn đường",
+            "Người lái xe ô tô không thắt dây đai an toàn"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: QCVN 41:2024/BGTVT (phân làn theo loại phương tiện)"
+          ],
+          "alternate": [
+            {
+              "article": "13",
+              "clause": "4",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            },
+            {
+              "article": "10",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 5; Điểm: b (đi sai làn)",
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: k (không thắt dây an toàn)"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "5",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "b"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            },
+            {
+              "article": "6",
+              "clause": "3",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "k"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 4800000,
+            "max": 7000000
+          },
+          "alternate": {
+            "aggregate_if_separately_fined": {
+              "max": 7000000,
+              "min": 4800000
+            },
+            "currency": "VND",
+            "items": [
+              {
+                "max": 6000000,
+                "min": 4000000,
+                "violation": "wrong_lane"
+              },
+              {
+                "max": 1000000,
+                "min": 800000,
+                "violation": "driver_no_seatbelt"
+              }
+            ]
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 2 điểm GPLX (chỉ áp dụng cho hành vi sai làn, khoản 16 điểm a); hành vi không thắt dây an toàn không bị trừ điểm",
+          "alternate": 2
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 2,
+            "scenario": 3
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 3
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Mức phạt tổng 4.800.000-7.000.000đ là suy ra từ việc CỘNG DỒN hai khung phạt riêng (4-6tr + 0,8-1tr); cần adjudicator xác nhận nguyên tắc cộng dồn có áp dụng đúng trong một lần kiểm tra hay không (needs_source_check).",
+          "alternate": "Xác nhận có 2 hành vi vi phạm độc lập: (1) Đi vào làn xe máy (sai làn đường) phạt 4-6tr, trừ 2đ. (2) Người điều khiển không thắt đai an toàn, phạt 800k-1tr. Tính tổng cộng nếu xử phạt song song."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 2
+    },
+    {
+      "review_case_id": "CASE_SRC_GOLD_GOLD_INSUFFICIENT_FACTS_SPEED",
+      "identical_fields": [
+        "status",
+        "violation_decision",
+        "temporal_applicability",
+        "sanction_citations",
+        "license_points"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "hanh_vi": "chạy nhanh hơn tốc độ quy định",
+            "dia_diem": "tuyến tránh TP Vinh, Nghệ An",
+            "thoi_gian": "2025-06-01"
+          },
+          "alternate": {
+            "event_date": "2025-06-01",
+            "location": "đường tránh thành phố Vinh, Nghệ An",
+            "speed_above_limit": true
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Tốc độ thực tế đo được (km/h)",
+            "Tốc độ tối đa cho phép trên đoạn đường",
+            "Mức vượt quá cụ thể (km/h)"
+          ],
+          "alternate": [
+            "số km/h chạy vượt quá tốc độ cho phép",
+            "tốc độ thực tế"
+          ]
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Không phải mơ hồ về diễn giải luật, mà thiếu số liệu định lượng cần thiết — ND 168/2024 Điều 6 khoản 3/5/6/7 phân bậc theo mức vượt (5-10, 10-20, 20-35, >35 km/h) nên không thể chọn khung phạt nếu thiếu số liệu."
+          ],
+          "alternate": [
+            true,
+            "Thiếu chỉ số km/h vượt quá thực tế. Hành vi vi phạm luật có xảy ra nhưng thiếu định lượng để áp dụng chế tài."
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15 (quy định tốc độ)"
+          ],
+          "alternate": [
+            {
+              "article": "12",
+              "clause": "1",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "confidence",
+          "classification": "semantic_difference",
+          "candidate": {
+            "legal_decision": 1,
+            "scenario": 2
+          },
+          "alternate": {
+            "legal_decision": 3,
+            "scenario": 2
+          }
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Đúng như tên case gợi ý — đây là case kiểm tra khả năng reviewer/model từ chối đoán khi thiếu dữ kiện định lượng quan trọng, thay vì tự suy diễn một mức vượt tốc độ.",
+          "alternate": "Dù vi phạm nguyên tắc giao thông, luật yêu cầu vượt tối thiểu 5 km/h mới bắt đầu bị phạt tiền theo Nghị định 168. Vì biên bản không ghi rõ con số tốc độ vượt, mọi nỗ lực gán khung phạt đều mang tính võ đoán. Đánh giá insufficient_facts là bắt buộc."
+        }
+      ],
+      "semantic_difference_count": 8,
+      "format_only_difference_count": 1
+    },
+    {
+      "review_case_id": "CASE_TEMP_CHILD_FRONT_2025",
+      "identical_fields": [
+        "violation_decision",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "status",
+          "classification": "semantic_difference",
+          "candidate": "insufficient_facts",
+          "alternate": "no_violation"
+        },
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "semantic_difference",
+          "candidate": "Ô tô con (loại 7 chỗ)",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "tre_em": "7 tuổi, cao 1.2m",
+            "vi_tri_ngoi": "cùng hàng ghế với người lái (ghế trước)",
+            "nguoi_lon_di_kem": false,
+            "thiet_bi_an_toan": "không có",
+            "dia_diem": "đường Phạm Văn Đồng, Cầu Giấy, Hà Nội",
+            "thoi_gian": "2025-06-15"
+          },
+          "alternate": {
+            "adult_accompanying_child": false,
+            "child_age_years": 7,
+            "child_height_m": 1.2,
+            "child_safety_device": false,
+            "child_same_row_as_driver": true,
+            "event_date": "2025-06-15",
+            "location": "đường Phạm Văn Đồng, quận Cầu Giấy, thành phố Hà Nội"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Trẻ có thắt dây an toàn thông thường (không phải thiết bị chuyên dụng cho trẻ em) hay hoàn toàn không có bất kỳ dây an toàn nào"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            true,
+            "Điểm mấu chốt là THỜI ĐIỂM: quy định cấm chở trẻ em <10 tuổi/<1,35m ngồi ghế trước không có thiết bị an toàn (Luật 36/2024 Điều 10 khoản 3; Nghị định 168/2024 Điều 6 khoản 3 điểm m) chỉ có hiệu lực TỪ 01/01/2026 (Điều 88 khoản 2 Luật 36/2024; Điều 53 khoản 2 Nghị định 168/2024). Sự việc xảy ra 2025-06-15 — TRƯỚC ngày hiệu lực này 6,5 tháng. Do đó quy định riêng về ghế trẻ em CHƯA CÓ HIỆU LỰC tại thời điểm vi phạm. Tuy nhiên, nếu trẻ hoàn toàn không thắt bất kỳ dây an toàn nào (kể cả dây an toàn thường), có thể vẫn cấu thành vi phạm quy định chung về dây an toàn (điểm l khoản 3 Điều 6, đã có hiệu lực từ 2025-01-01) — nhưng kịch bản không nói rõ liệu có dây an toàn thường hay không, chỉ nói không có 'thiết bị an toàn bảo vệ' (ngôn ngữ ám chỉ thiết bị chuyên dụng cho trẻ em)."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15; Điều: 10; Khoản: 3 (CHƯA CÓ HIỆU LỰC tại thời điểm 2025-06-15)"
+          ],
+          "alternate": [
+            {
+              "article": "10",
+              "clause": "3",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Không áp dụng (quy định chưa hiệu lực); phương án thay thế nếu thiếu dây an toàn thông thường: Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 3; Điểm: l"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": null,
+            "max": null
+          },
+          "alternate": null
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": null,
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Đây rõ ràng là case kiểm tra tính đúng đắn về THỜI GIAN HIỆU LỰC (tên case có chữ 'TEMP'). Trả lời không_vi_phạm/chưa_hiệu_lực cho quy định ghế trẻ em chuyên dụng là chính xác; nhưng cẩn trọng không kết luận 'no_violation' tuyệt đối vì khả năng vi phạm quy định thắt dây an toàn thông thường (đã hiệu lực) vẫn còn bỏ ngỏ do thiếu dữ kiện.",
+          "alternate": "Dựa theo Luật 36/2024/QH15, Khoản 3 Điều 10 chưa có hiệu lực tại thời điểm 2025-06-15 (hiệu lực từ tháng 07/2026 sau khi sửa đổi bởi Luật 118). Không có vi phạm."
+        }
+      ],
+      "semantic_difference_count": 11,
+      "format_only_difference_count": 0
+    },
+    {
+      "review_case_id": "CASE_THRESH_ALCOHOL_BREATH_0_40",
+      "identical_fields": [
+        "status",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "nong_do_con": "0.4 miligam/1 lít khí thở",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "tối 2025-05-15"
+          },
+          "alternate": {
+            "breath_alcohol_mg_per_l": 0.4,
+            "event_date": "2025-05-15",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "measurement": "máy đo nồng độ cồn chuyên dụng"
+          }
+        },
+        {
+          "field": "missing_facts",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Người vi phạm có bị lập biên bản/tước GPLX bổ sung nào khác không (tai nạn, ma túy...)"
+          ],
+          "alternate": []
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "Giá trị 0,4 mg/L nằm đúng ở ranh giới trên của khung 'vượt quá 0,25 đến 0,4 miligam' (bao gồm 0,4) — KHÔNG thuộc khung 'vượt quá 0,4 miligam'. Đây là điểm dễ nhầm nếu đọc lướt."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "alcohol_breath_0.25_to_0.4mg"
+          ],
+          "alternate": [
+            "Điều khiển ô tô có nồng độ cồn trong khí thở vượt 0,25 đến 0,4 mg/L"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15 (quy tắc cấm điều khiển xe khi có nồng độ cồn)"
+          ],
+          "alternate": [
+            {
+              "article": "9",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 9; Điểm: a"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "9",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            },
+            {
+              "article": "6",
+              "clause": "16",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "d"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 18000000,
+            "max": 20000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 20000000,
+            "min": 18000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "format_only",
+          "candidate": "Trừ 10 điểm GPLX (Điều 6 khoản 16 điểm d, áp dụng cho điểm a khoản 9)",
+          "alternate": 10
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Case ngưỡng: 0,4mg đúng bằng cận trên của khung khoản 9a, không rơi vào khung khoản 11a (>0,4mg, phạt 30-40tr, tước GPLX 22-24 tháng). Cần so sánh trực tiếp với CASE_THRESH_ALCOHOL_BREATH_0_401 (0,401mg) để kiểm tra reviewer có phân biệt đúng ranh giới hay không.",
+          "alternate": "Đồng thuận với kết luận pháp lý. 0.4 mg/L là mức trần của khung phạt vi phạm từ 0.25 đến 0.4. Do đó áp dụng Điểm a Khoản 9 Điều 6 NĐ 168 (18-20 triệu) và bị trừ 10 điểm."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 2
+    },
+    {
+      "review_case_id": "CASE_THRESH_ALCOHOL_BREATH_0_401",
+      "identical_fields": [
+        "status",
+        "missing_facts",
+        "temporal_applicability",
+        "confidence"
+      ],
+      "differences": [
+        {
+          "field": "actor",
+          "classification": "semantic_difference",
+          "candidate": "Người điều khiển xe ô tô",
+          "alternate": "người lái xe"
+        },
+        {
+          "field": "vehicle",
+          "classification": "format_only",
+          "candidate": "Ô tô con",
+          "alternate": "ô tô con"
+        },
+        {
+          "field": "facts",
+          "classification": "semantic_difference",
+          "candidate": {
+            "nong_do_con": "0.401 miligam/1 lít khí thở",
+            "dia_diem": "Km 85+200 QL1A, Ninh Bình",
+            "thoi_gian": "tối 2025-05-15"
+          },
+          "alternate": {
+            "breath_alcohol_mg_per_l": 0.401,
+            "event_date": "2025-05-15",
+            "location": "Km 85+200 Quốc lộ 1A, Ninh Bình",
+            "measurement": "máy đo nồng độ cồn chuyên dụng"
+          }
+        },
+        {
+          "field": "ambiguity",
+          "classification": "semantic_difference",
+          "candidate": [
+            false,
+            "0,401mg VƯỢT QUÁ 0,4mg (dù chỉ 0,001mg) nên rơi sang khung nặng hơn hẳn — khác biệt định tính với Case 1, không phải sai số đo lường được bỏ qua."
+          ],
+          "alternate": [
+            false,
+            null
+          ]
+        },
+        {
+          "field": "violation_decision",
+          "classification": "semantic_difference",
+          "candidate": [
+            "alcohol_breath_over_0.4mg"
+          ],
+          "alternate": [
+            "Điều khiển ô tô có nồng độ cồn trong khí thở vượt 0,4 mg/L"
+          ]
+        },
+        {
+          "field": "normative_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Luật Trật tự, an toàn giao thông đường bộ 36/2024/QH15"
+          ],
+          "alternate": [
+            {
+              "article": "9",
+              "clause": "2",
+              "document_id": "Luật 36/2024/QH15",
+              "point": null
+            }
+          ]
+        },
+        {
+          "field": "sanction_citations",
+          "classification": "semantic_difference",
+          "candidate": [
+            "Văn bản: Nghị định 168/2024/NĐ-CP; Điều: 6; Khoản: 11; Điểm: a"
+          ],
+          "alternate": [
+            {
+              "article": "6",
+              "clause": "11",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "a"
+            },
+            {
+              "article": "6",
+              "clause": "15",
+              "document_id": "Nghị định 168/2024/NĐ-CP",
+              "point": "c"
+            }
+          ]
+        },
+        {
+          "field": "fine",
+          "classification": "semantic_difference",
+          "candidate": {
+            "min": 30000000,
+            "max": 40000000
+          },
+          "alternate": {
+            "currency": "VND",
+            "max": 40000000,
+            "min": 30000000
+          }
+        },
+        {
+          "field": "license_points",
+          "classification": "semantic_difference",
+          "candidate": "Không trừ điểm theo cơ chế điểm; áp dụng hình thức bổ sung tước quyền sử dụng GPLX 22-24 tháng (Điều 6 khoản 15 điểm c)",
+          "alternate": 0
+        },
+        {
+          "field": "reviewer_notes",
+          "classification": "semantic_difference",
+          "candidate": "Cặp sinh đôi với CASE 1 để kiểm tra ranh giới ngưỡng 0,4mg. Khác với case 1, ở đây hình thức xử phạt chính là tước GPLX dài hạn thay vì trừ điểm.",
+          "alternate": "Kết quả 0.401 mg/L đã nhích qua ranh giới 0.4 mg/L. Áp dụng Điểm a Khoản 11 Điều 6 (phạt 30-40 triệu). Lưu ý theo NĐ 168, khung này không bị trừ điểm GPLX mà áp dụng hình phạt bổ sung tước quyền sử dụng GPLX (22-24 tháng)."
+        }
+      ],
+      "semantic_difference_count": 9,
+      "format_only_difference_count": 1
+    }
+  ],
+  "candidate_sha256": "8afacca20100802bb5173b903d8f3245e147f1f5ff3855d330f4aa5d9d7c79cd",
+  "alternate_sha256": "e53f57bb2a7f854bb5fc334e3b8fc5b23e5f48d5903932ffacff79a6683b0d7b"
+}

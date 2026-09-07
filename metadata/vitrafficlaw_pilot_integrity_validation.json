@@ -1,0 +1,186 @@
+{
+  "raw_evidence_hashes_preserved": true,
+  "raw_checks": [
+    {
+      "path": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_first_pass.jsonl",
+      "expected": "55b21d9cda6ff46d2cc197646741679bf0ff02d68228e58f9d120f051f66b019",
+      "actual": "55b21d9cda6ff46d2cc197646741679bf0ff02d68228e58f9d120f051f66b019",
+      "preserved": true
+    },
+    {
+      "path": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_review_summary.md",
+      "expected": "9871235d217a20fdcdd0592f578823390c5e68d4893f09d6fc7dff7453501e43",
+      "actual": "9871235d217a20fdcdd0592f578823390c5e68d4893f09d6fc7dff7453501e43",
+      "preserved": true
+    },
+    {
+      "path": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R02/R02_candidate_first_pass.jsonl",
+      "expected": "8afacca20100802bb5173b903d8f3245e147f1f5ff3855d330f4aa5d9d7c79cd",
+      "actual": "8afacca20100802bb5173b903d8f3245e147f1f5ff3855d330f4aa5d9d7c79cd",
+      "preserved": true
+    },
+    {
+      "path": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/conflicting_artifacts/R02/R02_alternate_version.txt",
+      "expected": "e53f57bb2a7f854bb5fc334e3b8fc5b23e5f48d5903932ffacff79a6683b0d7b",
+      "actual": "e53f57bb2a7f854bb5fc334e3b8fc5b23e5f48d5903932ffacff79a6683b0d7b",
+      "preserved": true
+    }
+  ],
+  "normalized_records": 75,
+  "human_gold_count": 0,
+  "forms": {
+    "R01": {
+      "count": 25,
+      "opaque_only": true,
+      "forbidden_tokens": [],
+      "annotations": 0
+    },
+    "R02": {
+      "count": 25,
+      "opaque_only": true,
+      "forbidden_tokens": [],
+      "annotations": 0
+    }
+  },
+  "semantic_cases_audited": 950,
+  "generation_defects": 827,
+  "r02_authority_status": "unresolved",
+  "freshness": {
+    "pilot_v0_1_case_ids": [
+      "CASE_CONF_ILLEGAL_PARKING",
+      "CASE_CONF_ILLEGAL_STOPPING",
+      "CASE_CONF_INVALID_DRIVER_LICENSE",
+      "CASE_CONF_NO_DRIVER_LICENSE",
+      "CASE_CONF_WRONG_CLASS_LICENSE",
+      "CASE_CONF_WRONG_DIRECTION",
+      "CASE_CONF_WRONG_LANE",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_03",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_07",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_12",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_16",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_19",
+      "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_20",
+      "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_01",
+      "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_02",
+      "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_01",
+      "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02",
+      "CASE_MISSING_ALCOHOL_COMPLETE",
+      "CASE_MULTI_CAR_LANE_AND_SEATBELT",
+      "CASE_SRC_GOLD_GOLD_INSUFFICIENT_FACTS_SPEED",
+      "CASE_TEMP_CHILD_FRONT_2025",
+      "CASE_THRESH_ALCOHOL_BREATH_0_40",
+      "CASE_THRESH_ALCOHOL_BREATH_0_401"
+    ],
+    "pilot_v0_2_case_ids": [
+      "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_04",
+      "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_04",
+      "CASE_TEMP_CHILD_RESTRAINT_2025",
+      "CASE_MISSING_CHILD_INCOMPLETE",
+      "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_11",
+      "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_ZERO",
+      "CASE_SRC_GOLD_VIO_DRIVE_WITH_INVALID_LICENSE",
+      "CASE_SRC_GOLD_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+      "CASE_GEN_VIO_ILLEGAL_PARKING_04",
+      "CASE_SRC_GOLD_VIO_FAIL_YIELD_TO_PEDESTRIAN",
+      "CASE_MULTI_CAR_SPEED_AND_PHONE",
+      "CASE_MISSING_SPEED_COMPLETE",
+      "CASE_SRC_GOLD_GOLD_HELMET_MOTO",
+      "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_11",
+      "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_18",
+      "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_18",
+      "CASE_GEN_VIO_ILLEGAL_PARKING_18",
+      "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_11",
+      "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_18",
+      "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_04",
+      "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_11",
+      "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T1_UPPER",
+      "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T2_UPPER",
+      "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T3_JUST_ABOVE_T2",
+      "CASE_SRC_GOLD_GOLD_CHILD_RESTRAINT_2025_12_31"
+    ],
+    "exact_case_id_overlap": [],
+    "blocking_overlap_count": 0,
+    "blocking_findings": [],
+    "near_duplicate_threshold": 0.85,
+    "blocked_candidate_examples": [
+      {
+        "candidate_case_id": "CASE_SRC_GOLD_VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+        "v0_1_case_id": "CASE_CONF_NO_DRIVER_LICENSE",
+        "surface": {
+          "score": 0.9602,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_04",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+        "surface": {
+          "score": 0.9959,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_11",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+        "surface": {
+          "score": 0.9493,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_11",
+        "v0_1_case_id": "CASE_CONF_ILLEGAL_STOPPING",
+        "surface": {
+          "score": 0.8663,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_ILLEGAL_STOPPING_11",
+        "v0_1_case_id": "CASE_CONF_ILLEGAL_STOPPING",
+        "surface": {
+          "score": 0.8663,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_IMPROPER_HIGH_BEAM_USE_04",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+        "surface": {
+          "score": 0.9938,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_IMPROPER_HIGH_BEAM_USE_11",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+        "surface": {
+          "score": 0.9474,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_IMPROPER_HORN_USE_04",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+        "surface": {
+          "score": 0.9979,
+          "blocking": true
+        }
+      },
+      {
+        "candidate_case_id": "CASE_GEN_VIO_IMPROPER_HORN_USE_11",
+        "v0_1_case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+        "surface": {
+          "score": 0.9514,
+          "blocking": true
+        }
+      }
+    ],
+    "status": "PASS"
+  },
+  "ready_for_full_human_review": false,
+  "final_benchmark_frozen": false,
+  "status": "PASS"
+}

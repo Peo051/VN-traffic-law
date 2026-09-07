@@ -1,0 +1,25 @@
+{
+  "corrected_benchmark_version": "0.2-candidate",
+  "canonical_files": {
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "fb857fa44a1c72df5a69f1ccaf7d390e2ef41685a8256552bb44f60e4904b303",
+    "benchmark/vitrafficlaw/cases/source_derived_gold.jsonl": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
+    "benchmark/vitrafficlaw/splits/train.jsonl": "0de23f1bec8f08474a10baa1dd07283e53f8ae2372db0be04431f8de89efd1c6",
+    "benchmark/vitrafficlaw/splits/dev.jsonl": "15a254c21e5f58ed47f8a52a7a405c16e05b47ef4f2f464dc0026d910f400564",
+    "benchmark/vitrafficlaw/splits/test_source_gold.jsonl": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3",
+    "benchmark/vitrafficlaw/splits/quarantine.jsonl": "381f0ca6827da87afd71de48ec3f3dbc6bfc3453eeddf4d12bd22a66082229e8",
+    "ontology/violation_concepts.jsonl": "351e5ec4b98653f1c0d66656ac0e4bba2448ef803d2c8d36db7982c051e7c972",
+    "rules/penalty_rule_versions.jsonl": "7562eb232c1add6326e6dbb802eccd77a7cdcf8faec61a88e4010200e4bd57d1",
+    "temporal/temporal_rule_registry.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pilot_files": {
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/pilot_case_mapping.json": "23e53db6ee0b0417ae0f9161ad4332088c9b802fb424f9cd7099777596dfef8b",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/sampling_manifest.json": "969e065036bfe795e77d8fd8d812b4813b2e23cf4788a444a87ead3899e83d20",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/freshness_audit.json": "a520f8db3461ec3d88bffe569cff5f4df74a8b0aaf230441b88677de758b7c49",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R01.jsonl": "f591ca7df32af9dfb9f5441c9c07b264f14fdbe7125d481bd58b5f8b59b1d5f7",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R02.jsonl": "f591ca7df32af9dfb9f5441c9c07b264f14fdbe7125d481bd58b5f8b59b1d5f7"
+  },
+  "corrected_benchmark_stable": true,
+  "pilot_v0_2_stable": true,
+  "opaque_mapping_stable": true,
+  "method": "deterministic selection and repeated preparation; canonical benchmark remains unchanged pending upstream defect repair"
+}

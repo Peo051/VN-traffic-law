@@ -1,0 +1,44 @@
+{
+  "status": "diagnostic_normalized_not_human_gold",
+  "raw_evidence_unchanged": true,
+  "records_normalized": 75,
+  "pilot_records_normalized": 50,
+  "alternate_artifact_records_normalized": 25,
+  "by_artifact": {
+    "R01": {
+      "source": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R01/R01_first_pass.jsonl",
+      "output": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/normalized_annotations/R01_normalized.jsonl"
+    },
+    "R02_CANDIDATE": {
+      "source": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/raw_annotations/R02/R02_candidate_first_pass.jsonl",
+      "output": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/normalized_annotations/R02_candidate_normalized.jsonl"
+    },
+    "R02_ALTERNATE": {
+      "source": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/conflicting_artifacts/R02/R02_alternate_version.txt",
+      "output": "benchmark/vitrafficlaw/human_review/pilot_v0.1_diagnostic/normalized_annotations/R02_alternate_normalized.jsonl"
+    }
+  },
+  "metrics": {
+    "records_normalized": 75,
+    "actor_mappings": 51,
+    "vehicle_mappings": 75,
+    "violation_mappings": 36,
+    "citation_exact": 68,
+    "citation_partial": 60,
+    "citation_unresolved": 15,
+    "license_point_conversions": 36,
+    "fine_conversions": 36,
+    "unmapped_values": 46,
+    "warnings": 99
+  },
+  "traceability": {
+    "required_fields": [
+      "source_raw_sha256",
+      "review_case_id",
+      "source_file"
+    ],
+    "human_gold_count": 0,
+    "r02_authority_status": "unresolved"
+  },
+  "normalization_policy": "Conservative explicit aliases; unresolved values remain in unmapped_raw_values."
+}

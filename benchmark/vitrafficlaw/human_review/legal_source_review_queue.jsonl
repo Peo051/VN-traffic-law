@@ -1,0 +1,22 @@
+{"case_id": "CASE_CONF_ILLEGAL_PARKING", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_CONF_ILLEGAL_STOPPING", "raw_evidence_immutable": true, "reviewer_evidence": ["R01", "R02"], "source_audit_required": true}
+{"case_id": "CASE_CONF_NO_DRIVER_LICENSE", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_CONF_WRONG_CLASS_LICENSE", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_CONF_WRONG_DIRECTION", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_CONF_WRONG_LANE", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_03", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_07", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_12", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_16", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_19", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_20", "raw_evidence_immutable": true, "reviewer_evidence": ["R02"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_02", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02", "raw_evidence_immutable": true, "reviewer_evidence": ["R01", "R02"], "source_audit_required": true}
+{"case_id": "CASE_MISSING_ALCOHOL_COMPLETE", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_MULTI_CAR_LANE_AND_SEATBELT", "raw_evidence_immutable": true, "reviewer_evidence": ["R01", "R02"], "source_audit_required": true}
+{"case_id": "CASE_SRC_GOLD_GOLD_INSUFFICIENT_FACTS_SPEED", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_TEMP_CHILD_FRONT_2025", "raw_evidence_immutable": true, "reviewer_evidence": ["R01"], "source_audit_required": true}
+{"case_id": "CASE_THRESH_ALCOHOL_BREATH_0_40", "raw_evidence_immutable": true, "reviewer_evidence": ["R01", "R02"], "source_audit_required": true}
+{"case_id": "CASE_THRESH_ALCOHOL_BREATH_0_401", "raw_evidence_immutable": true, "reviewer_evidence": ["R01", "R02"], "source_audit_required": true}

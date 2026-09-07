@@ -1,0 +1,47 @@
+{
+  "benchmark_version": "0.1",
+  "correction_phase": "7.3a",
+  "purpose": "Immutable lineage anchor before semantic/protocol corrections.",
+  "source_commit": "b61e468",
+  "files": {
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": {
+      "sha256": "fb857fa44a1c72df5a69f1ccaf7d390e2ef41685a8256552bb44f60e4904b303",
+      "bytes": 1299441
+    },
+    "benchmark/vitrafficlaw/cases/source_derived_gold.jsonl": {
+      "sha256": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
+      "bytes": 108003
+    },
+    "benchmark/vitrafficlaw/splits/train.jsonl": {
+      "sha256": "0de23f1bec8f08474a10baa1dd07283e53f8ae2372db0be04431f8de89efd1c6",
+      "bytes": 910276
+    },
+    "benchmark/vitrafficlaw/splits/dev.jsonl": {
+      "sha256": "15a254c21e5f58ed47f8a52a7a405c16e05b47ef4f2f464dc0026d910f400564",
+      "bytes": 367878
+    },
+    "benchmark/vitrafficlaw/splits/test_source_gold.jsonl": {
+      "sha256": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3",
+      "bytes": 107929
+    },
+    "benchmark/vitrafficlaw/splits/quarantine.jsonl": {
+      "sha256": "381f0ca6827da87afd71de48ec3f3dbc6bfc3453eeddf4d12bd22a66082229e8",
+      "bytes": 22309
+    },
+    "ontology/violation_concepts.jsonl": {
+      "sha256": "351e5ec4b98653f1c0d66656ac0e4bba2448ef803d2c8d36db7982c051e7c972",
+      "bytes": 94438
+    },
+    "rules/penalty_rule_versions.jsonl": {
+      "sha256": "7562eb232c1add6326e6dbb802eccd77a7cdcf8faec61a88e4010200e4bd57d1",
+      "bytes": 123306
+    },
+    "temporal/temporal_rule_registry.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "case_count": 950,
+  "source_gold_count": 74,
+  "source_gold_protected": true
+}
