@@ -1,0 +1,76 @@
+{
+  "benchmark_commit": "d74173951717e1fd8f2cab95be6b496fd85eb686",
+  "benchmark_commit_short": "d741739",
+  "benchmark_version": "0.2-candidate",
+  "pilot_version": "0.2",
+  "guideline_version": "0.2",
+  "sampling_seed": 20260907,
+  "case_count": 25,
+  "opaque_ids": [
+    "HR2_0001",
+    "HR2_0002",
+    "HR2_0003",
+    "HR2_0004",
+    "HR2_0005",
+    "HR2_0006",
+    "HR2_0007",
+    "HR2_0008",
+    "HR2_0009",
+    "HR2_0010",
+    "HR2_0011",
+    "HR2_0012",
+    "HR2_0013",
+    "HR2_0014",
+    "HR2_0015",
+    "HR2_0016",
+    "HR2_0017",
+    "HR2_0018",
+    "HR2_0019",
+    "HR2_0020",
+    "HR2_0021",
+    "HR2_0022",
+    "HR2_0023",
+    "HR2_0024",
+    "HR2_0025"
+  ],
+  "form_hashes": {
+    "R01": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e",
+    "R02": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e"
+  },
+  "artifact_hashes": {
+    "R01": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e",
+    "R02": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e",
+    "internal_mapping": "f122504e205610e0b95069cdcad8b1dbe3342733cc6a46285386f5f3e601c419",
+    "freshness_audit": "5f4245d635424170deb1eedeae7812096a02e3ccf494c1b2885b82fa85cde273",
+    "sampling_manifest": "73462674f7381b628352a1930176a116fe64c75d8ee21d72dacd35fdbc5da70a",
+    "guideline": "fcf5f6e507bcfcfe6798e6260030f6ea3c54c328a3c50c3891b4fb0a9925436c"
+  },
+  "protected_artifact_hashes": {
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "6cd002473ae6b8c88dda40d660fc8c420daef3db7a15424b6dd9b6017f0a3b0e",
+    "benchmark/vitrafficlaw/cases/source_derived_gold.jsonl": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
+    "benchmark/vitrafficlaw/cases/human_reviewed_gold.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark/vitrafficlaw/splits/train.jsonl": "fdb0654be82f26c9390a3c4c67c5aaf5e6761c954ba33d684be2e9f5d16849d7",
+    "benchmark/vitrafficlaw/splits/dev.jsonl": "a903612d0d1c90eb2be9e4e76dc2a9fa172808f4c0a1ef168ce108bf7468323b",
+    "benchmark/vitrafficlaw/splits/test_source_gold.jsonl": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3",
+    "benchmark/vitrafficlaw/splits/quarantine.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rules/penalty_rule_versions.jsonl": "7562eb232c1add6326e6dbb802eccd77a7cdcf8faec61a88e4010200e4bd57d1",
+    "ontology/violation_concepts.jsonl": "351e5ec4b98653f1c0d66656ac0e4bba2448ef803d2c8d36db7982c051e7c972",
+    "temporal/amendment_events.jsonl": "6558644a1332e0bbaf29697f41ea371717e871bf1831031237c4dd6434e181eb",
+    "temporal/provision_versions.jsonl": "55c43a810b5c27efb07c0ac06885affe2b2b79f5cddca379ad7180e2133f9f1b",
+    "temporal/temporal_edges.jsonl": "6075ae4ad1cf311b512d27d17f506cd659216b3367aeb3b6482191304bc29ce1"
+  },
+  "freshness_audit_sha256": "5f4245d635424170deb1eedeae7812096a02e3ccf494c1b2885b82fa85cde273",
+  "internal_mapping_sha256": "f122504e205610e0b95069cdcad8b1dbe3342733cc6a46285386f5f3e601c419",
+  "source_defect_exclusion": {
+    "source_review_defect_case_count": 14,
+    "included_case_ids": [],
+    "included_count": 0,
+    "status": "PASS"
+  },
+  "raw_annotation_counts": {
+    "R01": 0,
+    "R02": 0
+  },
+  "human_gold": 0,
+  "created_at": "2026-09-07T05:08:28Z"
+}
