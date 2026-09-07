@@ -37,7 +37,10 @@ def build_report(*, final_sha: str, pytest_result: str, push_status: str | None 
     guideline = comparison["guideline_issues"]
     raw_hashes = validation["raw_hashes"]
     raw_files = import_meta["raw_files"]
-    working_tree = _git("status", "--short")
+    # The report is the artifact being regenerated, so exclude its own
+    # tracked modification from the clean-tree statement.
+    report_rel = "metadata/vitrafficlaw_pilot_v0_2_human_review_report.md"
+    working_tree = "\n".join(line for line in _git("status", "--short").splitlines() if report_rel not in line)
     push_status = push_status or "not_run"
     lines = [
         "# 1. Import Summary",
