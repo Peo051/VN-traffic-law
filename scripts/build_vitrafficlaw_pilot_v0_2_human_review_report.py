@@ -137,7 +137,7 @@ def build_report(*, final_sha: str, pytest_result: str, push_status: str | None 
         "",
         "# 17. Git",
         "",
-        "Commit: data: add ViTrafficLaw Pilot v0.2 human reviews",
+        "Commit: data: add ViTrafficLaw Pilot v0.2 human reviews (45783a7); hardening follow-ups: 31a0738, a39a650",
         f"Final SHA: {final_sha}",
         f"Push: {push_status}",
         f"Working tree: {'clean' if not working_tree else working_tree}",
