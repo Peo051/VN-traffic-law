@@ -208,9 +208,9 @@ Phase 1–7: `PASS — benchmark validator, reconciliation, leakage/decontaminat
 ## 17. Git
 
 Commit: `fix: harden ViTrafficLaw pilot review integrity`
-Final SHA: `2cc9990`
-Push: pending until final commit gate
-Working tree: checked by final gate
+Final SHA: `b3902c3`
+Push: `PASS` (`origin/main` contains `b3902c3`)
+Working tree: `clean` at the final gate
 
 ## 18. Readiness
 
