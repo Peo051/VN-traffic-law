@@ -8,12 +8,12 @@
     "benchmark/vitrafficlaw/splits/dev.jsonl": "57f12718f5a9174fab6e662143f0bdd67760c82e3cea9c4abe978ace9f00f083",
     "benchmark/vitrafficlaw/splits/split_manifest.json": "9d649a42ef6204cde337d9ed7bb5f1ad0897847be8b7a1f57f13d08be716d138",
     "metadata/vitrafficlaw_answer_leakage_audit.json": "c5267ddaef567590fca2ccfcb863cf3ea1085fcd0cfdf49573b3976e50ca5716",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "0860365edfe5747f505165526e7be7612131d0b3021600effa1d27b483d24998",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "12b110bc41aef86d213bb13f782d05b4c444898ddfd9b67ac3d21550e441148a",
     "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/sampling_manifest.json": "e34b2a1d76b421e2a89d636aee6c9b885a0746b951cbb6cf17b38790cff1022e",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "ee56f7e39af5745991d5f1660e3dbfe2ddd0bcca4d258e1c53650d1f772d9a2d",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "318f1e15b7ca3463cb20330786d3dfc73771dc545eeaa7b447c1aa59202d7c08"
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "e485d596b0a0a7f52a854d30ce4682480c62b7a92fd44d9163ae882bf93679da",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "81f4bbd71d79d4952db913c1eea79b0eafc29bb4eafd85af76304f59ffe977a4",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "81f4bbd71d79d4952db913c1eea79b0eafc29bb4eafd85af76304f59ffe977a4",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "8d93ce486224bafee4e68dfe13551cdc5ccd59c3de84835d59b07de73c08a483"
   },
   "artifact_hashes_run_2": {
     "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "741518741f47732c964aefa61e04ad18ebcb1e70a5f6efe149efdf0cc80581ee",
@@ -21,12 +21,12 @@
     "benchmark/vitrafficlaw/splits/dev.jsonl": "57f12718f5a9174fab6e662143f0bdd67760c82e3cea9c4abe978ace9f00f083",
     "benchmark/vitrafficlaw/splits/split_manifest.json": "9d649a42ef6204cde337d9ed7bb5f1ad0897847be8b7a1f57f13d08be716d138",
     "metadata/vitrafficlaw_answer_leakage_audit.json": "c5267ddaef567590fca2ccfcb863cf3ea1085fcd0cfdf49573b3976e50ca5716",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "0860365edfe5747f505165526e7be7612131d0b3021600effa1d27b483d24998",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "12b110bc41aef86d213bb13f782d05b4c444898ddfd9b67ac3d21550e441148a",
     "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/sampling_manifest.json": "e34b2a1d76b421e2a89d636aee6c9b885a0746b951cbb6cf17b38790cff1022e",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "ee56f7e39af5745991d5f1660e3dbfe2ddd0bcca4d258e1c53650d1f772d9a2d",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "318f1e15b7ca3463cb20330786d3dfc73771dc545eeaa7b447c1aa59202d7c08"
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "e485d596b0a0a7f52a854d30ce4682480c62b7a92fd44d9163ae882bf93679da",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "81f4bbd71d79d4952db913c1eea79b0eafc29bb4eafd85af76304f59ffe977a4",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "81f4bbd71d79d4952db913c1eea79b0eafc29bb4eafd85af76304f59ffe977a4",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "8d93ce486224bafee4e68dfe13551cdc5ccd59c3de84835d59b07de73c08a483"
   },
   "all_artifact_hashes_equal": true,
   "scenario_text_hashes_equal": true,

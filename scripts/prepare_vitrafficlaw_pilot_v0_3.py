@@ -39,7 +39,7 @@ SELECTIONS: tuple[tuple[str, str], ...] = (
     ("CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_03", "status_materiality"),
     ("CASE_GEN_VIO_DRIVE_WITH_INVALID_LICENSE_05", "conditional_sanction"),
     ("CASE_GEN_VIO_DRIVE_WITHOUT_REQUIRED_LICENSE_05", "conditional_sanction"),
-    ("CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_07", "conditional_sanction"),
+    ("CASE_PILOT_V0_3_CONDITIONAL_LICENSE_ALT", "conditional_sanction"),
     ("CASE_TEMP_CHILD_RESTRAINT_2025", "temporal"),
     ("CASE_TEMP_CHILD_RESTRAINT_2026_ND238", "temporal"),
     ("CASE_TEMP_SPEED_CAR_2025", "temporal"),
@@ -52,7 +52,7 @@ SELECTIONS: tuple[tuple[str, str], ...] = (
     ("CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_08", "valid_negative"),
     ("CASE_MISSING_ALCOHOL_INCOMPLETE", "intentional_insufficient"),
     ("CASE_PILOT_V0_3_POINTS_SUSPENSION_ALT", "point_vs_suspension"),
-    ("CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_05", "other_open_world"),
+    ("CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_08", "other_open_world"),
 )
 
 COVERAGE_COUNTS = {
@@ -103,6 +103,33 @@ def _old_scenarios(base_dir: Path) -> tuple[set[str], dict[str, str]]:
             if opaque:
                 scenarios[opaque] = row.get("scenario", "")
     return ids, scenarios
+
+
+def _old_template_fact_signatures(base_dir: Path, old_ids: set[str]) -> dict[str, str]:
+    """Return prior pilot template/fact signatures for the blocking audit."""
+
+    rows: dict[str, dict[str, Any]] = {}
+    for relative in (
+        "benchmark/vitrafficlaw/cases/generated_candidates.jsonl",
+        "benchmark/vitrafficlaw/cases/source_derived_gold.jsonl",
+    ):
+        path = base_dir / relative
+        if path.exists():
+            rows.update({row["case_id"]: row for row in _jsonl(path) if row.get("case_id")})
+    signatures: dict[str, str] = {}
+    for case_id in old_ids:
+        row = rows.get(case_id)
+        if not row:
+            continue
+        signatures[case_id] = json.dumps(
+            {
+                "template": (row.get("generation") or {}).get("template_id"),
+                "facts": row.get("structured_facts", {}),
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+    return signatures
 
 
 def _synthetic_multi_case() -> dict[str, Any]:
@@ -170,6 +197,36 @@ def _synthetic_child_case() -> dict[str, Any]:
     }
 
 
+def _synthetic_conditional_license_case() -> dict[str, Any]:
+    facts = {
+        "actor_type": "driver",
+        "vehicle_type": "car",
+        "driver_license_present": True,
+        "driver_license_valid": False,
+        "license_expiration_duration": None,
+    }
+    return {
+        "case_id": "CASE_PILOT_V0_3_CONDITIONAL_LICENSE_ALT",
+        "case_origin": "pilot_generated",
+        "canonical_case_id": None,
+        "scenario": (
+            "Biên bản ngày 2026-07-18 ghi nhận người điều khiển xe ô tô tại đường Trần Hưng Đạo, "
+            "thành phố Cần Thơ, xuất trình giấy phép lái xe đã hết hiệu lực; hồ sơ không nêu thời gian "
+            "giấy phép đã hết hiệu lực hoặc lý do dẫn đến tình trạng này."
+        ),
+        "event_date": "2026-07-18",
+        "structured_facts": facts,
+        "generation": {
+            "template_id": "TPL_V73D_CONFIRM_CONDITIONAL_LICENSE_ALT",
+            "scenario_family_id": "FAM_CONFIRM_DRIVER_DOCUMENTS",
+            "scenario_renderer_id": "vitrafficlaw.confirmation_renderer",
+            "renderer_version": "0.3.0",
+        },
+        "pilot_only": True,
+        "creation_reason": "fresh confirmation wording for established invalid-license violation with conditional sanction branch",
+    }
+
+
 def _synthetic_points_case() -> dict[str, Any]:
     facts = {
         "actor_type": "driver",
@@ -208,9 +265,15 @@ def build_package(base_dir: Path = ROOT) -> dict[str, Any]:
         row["case_id"]: row
         for row in _jsonl(base_dir / "benchmark/vitrafficlaw/cases/generated_candidates.jsonl")
     }
-    for synthetic in (_synthetic_multi_case(), _synthetic_child_case(), _synthetic_points_case()):
+    for synthetic in (
+        _synthetic_multi_case(),
+        _synthetic_child_case(),
+        _synthetic_conditional_license_case(),
+        _synthetic_points_case(),
+    ):
         candidate_rows[synthetic["case_id"]] = synthetic
     old_ids, old_scenarios = _old_scenarios(base_dir)
+    old_signatures = _old_template_fact_signatures(base_dir, old_ids)
 
     selected: list[tuple[dict[str, Any], str]] = []
     for case_id, category in SELECTIONS:
@@ -240,6 +303,9 @@ def build_package(base_dir: Path = ROOT) -> dict[str, Any]:
         if signature in seen_signatures:
             findings.append({"type": "template_fact_signature", "case_id": row["case_id"], "other": seen_signatures[signature]})
         seen_signatures[signature] = row["case_id"]
+        for old_id, old_signature in old_signatures.items():
+            if signature == old_signature:
+                findings.append({"type": "prior_pilot_template_fact_signature", "case_id": row["case_id"], "other": old_id})
         for other, _ in selected:
             if other is row:
                 continue

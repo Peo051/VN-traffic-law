@@ -714,8 +714,8 @@
       "temporal_pairs": {
         "count": 8,
         "status_counts": {
-          "no_violation": 2,
-          "violation": 6
+          "violation": 6,
+          "no_violation": 2
         },
         "missing": [],
         "unexpected": []

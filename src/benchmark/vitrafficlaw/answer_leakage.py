@@ -131,6 +131,8 @@ def audit_cases(cases: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         # of its expected status.  Source Gold is reported, but remains
         # protected evidence and is not silently rewritten.
         generation_defect = origin == "generated_candidate" and flagged
+        if generation_defect:
+            quality = "generation_defect"
         results.append(
             {
                 "case_id": row.get("case_id"),

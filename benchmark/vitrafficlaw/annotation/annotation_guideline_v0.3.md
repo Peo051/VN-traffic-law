@@ -60,8 +60,9 @@ itself require abstention.
 
 Keep `license_points_status` (`resolved`, `unknown`, or `not_applicable`)
 separate from the numeric `license_points` value. Keep deprivation,
-suspension, revocation, or withdrawal in a separate field; never convert
-those sanctions into points.
+suspension, revocation, or withdrawal in separate fields
+(`license_deprivation_months`, `license_suspension`, and `revocation` where
+applicable); never convert those sanctions into points.
 
 ## 5. Violation versus sanction resolution
 
@@ -80,9 +81,10 @@ never force one branch and never aggregate fines across violations.
 ## 6. Reviewer fields and quality flags
 
 The v0.3 annotation record contains `scenario_quality_status`,
-`violation_status`, `supported_violations`, `material_missing_facts`,
+`violation_status`, `sanction_resolution_status`, `supported_violations`, `material_missing_facts`,
 `temporal_applicability`, `fine_resolution`, `license_points`,
-`license_points_status`, `needs_source_check`, and
+`license_points_status`, `license_deprivation_months`, `license_suspension`,
+`revocation`, `needs_source_check`, and
 `guideline_issue_categories`. Use issue categories
 `GUIDELINE_AMBIGUITY`, `FACT_INTERPRETATION`, `LEGAL_SOURCE_DIFFERENCE`,
 `NORMALIZATION`, and `OTHER`. Do not write semantic case IDs, expected

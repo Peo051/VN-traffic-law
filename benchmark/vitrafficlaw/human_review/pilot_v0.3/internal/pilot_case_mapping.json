@@ -72,16 +72,16 @@
     "template_id": "TPL_V73B_DRIVE_WITHOUT_REQUIRED_LICENSE_3_POS"
   },
   "HR3_0007": {
-    "canonical_case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_07",
-    "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_07",
-    "case_origin": "generated_candidate",
+    "canonical_case_id": null,
+    "case_id": "CASE_PILOT_V0_3_CONDITIONAL_LICENSE_ALT",
+    "case_origin": "pilot_generated",
     "coverage_category": "conditional_sanction",
-    "event_date": "2026-02-14",
-    "pilot_only": false,
-    "scenario_sha256": "80f4d03b7079bf21cfe49c6abd03d0770893b94c175def680f713eb088b53247",
-    "split": "train",
-    "structured_fact_signature": "4d4deefec46e5d51847bccdd391286294faa3df9112ae3f68b7190bec7335f1d",
-    "template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_1_POS"
+    "event_date": "2026-07-18",
+    "pilot_only": true,
+    "scenario_sha256": "d1433b7bb7f12aa2ea6a53040936cb4d0fd0d6db90e0537ce799c81f3649dea9",
+    "split": "pilot_only",
+    "structured_fact_signature": "3fc55c44e129b9d168cedc88809b9c7589a25328d0b0f44d08259c25e4ce879d",
+    "template_id": "TPL_V73D_CONFIRM_CONDITIONAL_LICENSE_ALT"
   },
   "HR3_0008": {
     "canonical_case_id": "CASE_TEMP_CHILD_RESTRAINT_2025",
@@ -228,15 +228,15 @@
     "template_id": "TPL_V73D_CONFIRM_POINTS_SUSPENSION_ALT"
   },
   "HR3_0020": {
-    "canonical_case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_05",
-    "case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_05",
+    "canonical_case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_08",
+    "case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_08",
     "case_origin": "generated_candidate",
     "coverage_category": "other_open_world",
-    "event_date": "2025-03-12",
+    "event_date": "2026-10-05",
     "pilot_only": false,
-    "scenario_sha256": "74079c572b65cb07b002a4a0957b64c4e91c60962d3ee70faa9aea909948e46b",
+    "scenario_sha256": "1c595b29e6e7dfab11c4e52f86a5f1eb0a98a5c929150b30eca3af602f6887be",
     "split": "train",
-    "structured_fact_signature": "1c426f4c9fcd8f414a36037c5737e74a846a52accaa8edbc53e343df2b2a5c61",
-    "template_id": "TPL_V73B_EXPRESSWAY_EMERGENCY_LANE_MISUSE_2_POS"
+    "structured_fact_signature": "13ea5f303ff49a9a1817d37b1d14495c98a77d80545396d7835f1f32709639e8",
+    "template_id": "TPL_V73B_EXPRESSWAY_EMERGENCY_LANE_MISUSE_2_NEG"
   }
 }

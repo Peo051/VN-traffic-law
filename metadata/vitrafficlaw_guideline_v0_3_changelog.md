@@ -11,4 +11,5 @@ corrections to the v0.2 diagnostic findings; it does not adjudicate them.
 | HR2_0008, HR2_0009 — location/expressway classification uncertainty | Require explicit source audit and prohibit inference from terminology alone. |
 | HR2_0023 — GPLX “không còn hiệu lực” sanction branch | Separate established violation from unresolved/conditional exact fine and preserve all conditional ranges. |
 | Pilot v0.2 fine/points disagreements (HR2_0007, HR2_0013, HR2_0017, HR2_0018, HR2_0020, HR2_0023, HR2_0024) | Keep zero/null points distinct; model sanction resolution independently per violation. |
+| Pilot v0.2 point-versus-deprivation confusion | Add separate `license_deprivation_months`, `license_suspension`, and `revocation` fields; a deprivation/suspension sanction is never a point deduction. |
 | Pilot v0.2 R02 temporal field omission (all 25) | Make temporal applicability an explicit v0.3 field and report its denominator independently. |

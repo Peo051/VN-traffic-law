@@ -44,10 +44,26 @@
         "additionalProperties": true
       }
     },
-    "fine_resolution": {"type": "array", "items": {"type": "object"}},
-    "conditional_ranges": {"type": "array", "items": {"type": "object"}},
+    "fine_resolution": {"enum": ["exact", "conditional", "insufficient_facts", "not_applicable"]},
+    "conditional_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["condition", "min_vnd", "max_vnd"],
+        "properties": {
+          "condition": {"type": "string"},
+          "min_vnd": {"type": ["integer", "null"], "minimum": 0},
+          "max_vnd": {"type": ["integer", "null"], "minimum": 0},
+          "source_branch": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
     "license_points": {"type": ["integer", "null"], "minimum": 0, "maximum": 12},
     "license_points_status": {"type": "string", "enum": ["not_applicable", "unknown", "resolved"]},
+    "license_deprivation_months": {"type": ["integer", "null"], "minimum": 0},
+    "license_suspension": {"type": ["boolean", "string", "null"]},
+    "revocation": {"type": ["boolean", "string", "null"]},
     "needs_source_check": {"type": "boolean"},
     "scenario_confidence": {"type": ["integer", "number", "null"]},
     "legal_confidence": {"type": ["integer", "number", "null"]},

@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from src.benchmark.vitrafficlaw.answer_leakage import classify_scenario, find_prohibited_patterns
+from src.benchmark.vitrafficlaw.answer_leakage import audit_cases, classify_scenario, find_prohibited_patterns
 from src.benchmark.vitrafficlaw.methodology import (
     is_material_missing_fact,
     license_points_state,
@@ -30,6 +30,22 @@ def test_known_leakage_patterns_are_fail_closed():
     assert classify_scenario("Hồ sơ có đủ dữ kiện để xác định trách nhiệm pháp lý.")[
         "category"
     ] == "ANSWER_LIKE_LEAKAGE"
+
+
+def test_generated_leakage_is_marked_as_generation_defect():
+    report = audit_cases(
+        [
+            {
+                "case_id": "CASE_TEST_LEAK",
+                "case_origin": "generated_candidate",
+                "scenario": "Hồ sơ nêu không có vi phạm trong tình huống này.",
+                "generation": {"scenario_quality_status": "valid_negative"},
+            }
+        ]
+    )
+    result = report["results"][0]
+    assert result["generation_defect"] is True
+    assert result["scenario_quality_status"] == "generation_defect"
 
 
 def test_repaired_missing_and_temporal_renderings_are_observational():
@@ -75,3 +91,25 @@ def test_phase73d_artifacts_and_pilot_are_ready_but_not_started():
         rows = [json.loads(line) for line in (ROOT / f"benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/{reviewer}.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         assert len(rows) == 20
         assert all(set(row) == {"opaque_review_id", "scenario", "event_date", "instructions", "guideline_help"} for row in rows)
+
+
+def test_v03_annotation_schema_separates_sanction_and_license_states():
+    schema = json.loads(
+        (ROOT / "benchmark/vitrafficlaw/annotation/annotation_form_v0.3.schema.json").read_text(encoding="utf-8")
+    )
+    assert "sanction_resolution_status" in schema["required"]
+    assert schema["properties"]["sanction_resolution_status"]["enum"] == [
+        "resolved",
+        "conditional",
+        "insufficient_facts",
+        "not_applicable",
+    ]
+    assert schema["properties"]["fine_resolution"]["enum"] == [
+        "exact",
+        "conditional",
+        "insufficient_facts",
+        "not_applicable",
+    ]
+    assert "license_deprivation_months" in schema["properties"]
+    assert "license_suspension" in schema["properties"]
+    assert "revocation" in schema["properties"]

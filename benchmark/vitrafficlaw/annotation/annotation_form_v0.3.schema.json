@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": [
     "opaque_review_id", "reviewer_id", "guideline_version", "scenario_quality_status",
-    "violation_status", "supported_violations", "material_missing_facts",
+    "violation_status", "sanction_resolution_status", "supported_violations", "material_missing_facts",
     "temporal_applicability", "fine_resolution", "license_points",
     "license_points_status", "needs_source_check", "guideline_issue_categories"
   ],
@@ -17,27 +17,30 @@
     "guideline_version": {"const": "0.3"},
     "scenario_quality_status": {"enum": ["valid", "ambiguous_but_reviewable", "generation_defect"]},
     "violation_status": {"enum": ["violation", "no_violation", "insufficient_facts", "multiple_violations"]},
+    "sanction_resolution_status": {"enum": ["resolved", "conditional", "insufficient_facts", "not_applicable"]},
     "supported_violations": {"type": "array", "items": {"type": "string"}},
     "material_missing_facts": {"type": "array", "items": {"type": "string"}},
     "temporal_applicability": {"enum": ["applicable", "not_yet_effective", "expired", "insufficient_temporal_information"]},
-    "fine_resolution": {
+    "fine_resolution": {"enum": ["exact", "conditional", "insufficient_facts", "not_applicable"]},
+    "conditional_ranges": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["supported_violation", "status"],
+        "required": ["condition", "min_vnd", "max_vnd"],
         "properties": {
-          "supported_violation": {"type": "string"},
-          "status": {"enum": ["exact", "conditional", "insufficient_facts", "not_applicable"]},
+          "condition": {"type": "string"},
           "min_vnd": {"type": ["integer", "null"], "minimum": 0},
           "max_vnd": {"type": ["integer", "null"], "minimum": 0},
-          "conditional_ranges": {"type": "array", "items": {"type": "object"}},
-          "notes": {"type": "string"}
+          "source_branch": {"type": "string"}
         }
       }
     },
     "license_points": {"type": ["integer", "null"], "minimum": 0, "maximum": 12},
     "license_points_status": {"enum": ["not_applicable", "unknown", "resolved"]},
+    "license_deprivation_months": {"type": ["integer", "null"], "minimum": 0},
+    "license_suspension": {"type": ["boolean", "string", "null"]},
+    "revocation": {"type": ["boolean", "string", "null"]},
     "license_deprivation": {"type": ["string", "null"]},
     "needs_source_check": {"type": "boolean"},
     "guideline_issue_categories": {
