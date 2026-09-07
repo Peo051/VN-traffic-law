@@ -30,6 +30,10 @@ _STATUS_ALIASES = {
     "insufficient facts": "insufficient_facts",
     "multiple_violations": "multiple_violations",
     "multiple violations": "multiple_violations",
+    "violation_supported": "violation",
+    "supported_violation": "violation",
+    "no_supported_violation": "no_violation",
+    "no supported violation": "no_violation",
 }
 
 _ACTOR_ALIASES = {
@@ -37,6 +41,7 @@ _ACTOR_ALIASES = {
     "nguoi lai xe": "driver",
     "nguoi dieu khien xe o to": "driver",
     "nguoi dieu khien xe mo to": "motorcycle_rider",
+    "nguoi dieu khien": "driver",
     "tai xe o to": "driver",
     "tai xe": "driver",
     "motorcycle_rider": "motorcycle_rider",
@@ -68,6 +73,7 @@ _DOC_ALIASES = {
     "nghi dinh 168/2024/nd-cp": "ND_168_2024",
     "nghi dinh 238/2025/nd-cp": "ND_238_2026",
     "nd 168/2024/nd-cp": "ND_168_2024",
+    "luat 118/2025/qh15": "LAW_118_2025",
 }
 _R02_VIOLATION_ALIASES = {
     "alcohol_breath_0.25_to_0.4mg": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
@@ -81,6 +87,15 @@ _R02_VIOLATION_ALIASES = {
     "wrong_lane": "VIO_WRONG_LANE",
     "wrong_lane_into_motorbike_lane": "VIO_WRONG_LANE",
     "wrong_way_one_way_street": "VIO_WRONG_DIRECTION",
+    "car_breath_alcohol_le_0_25": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "motorcycle_breath_alcohol_0_25_to_0_4": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "moped_breath_alcohol_gt_0_4": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "motorcycle_no_driver_license": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+    "car_no_driver_license": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+    "car_speeding_10_to_20": "VIO_SPEED_EXCEED_LIMIT",
+    "car_handheld_phone_while_moving": "VIO_PHONE_USE_WHILE_DRIVING",
+    "car_driver_license_not_effective": "VIO_DRIVE_WITH_INVALID_LICENSE",
+    "motorcycle_driver_license_not_effective": "VIO_DRIVE_WITH_INVALID_LICENSE",
 }
 _NATURAL_VIOLATION_ALIASES = {
     "co nong do con trong khi tho": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
@@ -92,6 +107,14 @@ _NATURAL_VIOLATION_ALIASES = {
     "di nguoc chieu": "VIO_WRONG_DIRECTION",
     "khong co giay phep lai xe": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
     "gplx nhung khong phu hop voi loai xe": "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS",
+    "dung tay cam va su dung dien thoai khi xe dang di chuyen": "VIO_PHONE_USE_WHILE_DRIVING",
+    "dieu khien xe mo to khong co giay phep lai xe": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+    "dieu khien xe o to khong co giay phep lai xe": "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE",
+    "dieu khien xe mo to voi nong do con": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "dieu khien xe o to co nong do con": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "dieu khien xe gan may co nong do con": "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION",
+    "dieu khien xe o to voi giay phep lai xe khong con hieu luc": "VIO_DRIVE_WITH_INVALID_LICENSE",
+    "dieu khien xe mo to voi giay phep lai xe khong con hieu luc": "VIO_DRIVE_WITH_INVALID_LICENSE",
 }
 
 
@@ -231,6 +254,20 @@ def _normalize_violation(value: Any, ontology_ids: set[str], aliases: Mapping[st
     for phrase, concept_id in _NATURAL_VIOLATION_ALIASES.items():
         if phrase in folded:
             return concept_id
+    # v0.2 R02 supplied prose rather than stable IDs.  These mappings are
+    # deliberately conservative, keyed by a distinctive legal fact phrase.
+    if "duong cao toc" in folded and "lan dung" in folded:
+        return "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE"
+    if "khong co giay phep lai xe" in folded:
+        return "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE"
+    if "nong do con" in folded:
+        return "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+    if "qua toc do" in folded:
+        return "VIO_SPEED_EXCEED_LIMIT"
+    if "dien thoai" in folded and ("cam" in folded or "su dung" in folded):
+        return "VIO_PHONE_USE_WHILE_DRIVING"
+    if "khong con hieu luc" in folded and "giay phep lai xe" in folded:
+        return "VIO_DRIVE_WITH_INVALID_LICENSE"
     unmapped.setdefault("violation_ids", []).append(value)
     warnings.append(f"violation_unmapped:{value}")
     return None
@@ -238,6 +275,14 @@ def _normalize_violation(value: Any, ontology_ids: set[str], aliases: Mapping[st
 
 def _document_id(value: Any) -> str | None:
     key = _fold(value)
+    if "law_36_2024" in key:
+        return "LAW_36_2024"
+    if "law_118_2025" in key:
+        return "LAW_118_2025"
+    if "nd_168_2024" in key:
+        return "ND_168_2024"
+    if "nd_238_2026" in key:
+        return "ND_238_2026"
     if key in _DOC_ALIASES:
         return _DOC_ALIASES[key]
     if "36/2024" in key:
@@ -246,6 +291,8 @@ def _document_id(value: Any) -> str | None:
         return "ND_168_2024"
     if "238/2025" in key or "238/2026" in key:
         return "ND_238_2026"
+    if "118/2025" in key:
+        return "LAW_118_2025"
     return None
 
 

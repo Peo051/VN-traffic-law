@@ -1,0 +1,400 @@
+{
+  "adjudication_started": false,
+  "answer_like_scenario_language": {
+    "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+    "finding_count": 14,
+    "findings": [
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "ủa trẻ, chiều cao của trẻ, vị trí ghế của trẻ, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0004",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "ản biện mạnh nhất đối với chính scenario: câu 'là thông tin vật chất cần thiết để kết luận' không đúng tại thời điểm sự kiện, vì quy tắc chưa có hiệu ",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0004",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "ủa trẻ, chiều cao của trẻ, vị trí ghế của trẻ, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0004",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "cenario tự tuyên bố tuổi/chiều cao/vị trí ghế là 'thông tin vật chất cần thiết để kết luận', nhưng do quy định chưa có hiệu lực tại ngày sự kiện, câu ",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0004",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "t quả đo nồng độ cồn, breath_alcohol_mg_per_l, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0005",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "t quả đo nồng độ cồn, breath_alcohol_mg_per_l, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0005",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": " material, nhưng scenario đã tự gắn nhãn meta 'là thông tin vật chất cần thiết để kết luận', làm giảm tính blind của review.",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0005",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "ng cho tình huống này chưa có hiệu lực tại ngày sự kiện nên chưa phát sinh vi phạm theo chế độ đang áp dụng.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0006",
+        "pattern_id": "META_PRESTATED_NO_VIOLATION",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "ng cho tình huống này chưa có hiệu lực tại ngày sự kiện nên chưa phát sinh vi phạm theo chế độ đang áp dụng.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0006",
+        "pattern_id": "META_PRESTATED_NO_VIOLATION",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "lation là đúng theo nguồn pháp luật, nhưng scenario tự nói 'chưa phát sinh vi phạm', trực tiếp làm lộ kết luận reviewer lẽ ra phải tự xác định",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0006",
+        "pattern_id": "META_PRESTATED_NO_VIOLATION",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "t quả đo nồng độ cồn, breath_alcohol_mg_per_l, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0021",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "view vẫn phải ghi vi phạm cao tốc đã được hỗ trợ. Câu meta 'vật chất cần thiết để kết luận' làm lộ cấu trúc intended subcase.\"]",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0021",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R01"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": "t quả đo nồng độ cồn, breath_alcohol_mg_per_l, là thông tin vật chất cần thiết để kết luận.",
+        "field": "scenario",
+        "opaque_review_id": "HR2_0021",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      },
+      {
+        "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
+        "excerpt": " lập rõ ràng là xe mô tô đi trên cao tốc. Câu 'là thông tin vật chất cần thiết để kết luận' chỉ đúng với nhánh nồng độ cồn, không đúng với toàn case.",
+        "field": "reviewer_notes",
+        "opaque_review_id": "HR2_0021",
+        "pattern_id": "META_MATERIAL_FACT",
+        "reviewer": "R02"
+      }
+    ]
+  },
+  "case_count": 25,
+  "diagnostic_only": true,
+  "dimensions": {
+    "actor_type": {
+      "cohen_kappa": 1.0,
+      "denominator": 25,
+      "disagreement_ids": [],
+      "exact_count": 25,
+      "percent": 100.0
+    },
+    "ambiguity": {
+      "cohen_kappa": 0.525316,
+      "denominator": 25,
+      "disagreement_ids": [
+        "HR2_0005",
+        "HR2_0020",
+        "HR2_0021",
+        "HR2_0022",
+        "HR2_0023",
+        "HR2_0025"
+      ],
+      "exact_count": 19,
+      "percent": 76.0
+    },
+    "fine": {
+      "conditional_case_count": 4,
+      "denominator": 25,
+      "exact_count": 21,
+      "percent": 84.0,
+      "unresolved_or_null_case_count": 0
+    },
+    "generation_defect": {
+      "cohen_kappa": 1.0,
+      "denominator": 25,
+      "disagreement_ids": [],
+      "exact_count": 25,
+      "percent": 100.0
+    },
+    "license_points": {
+      "denominator": 25,
+      "exact_count": 18,
+      "null_vs_zero_disagreement_ids": [
+        "HR2_0007",
+        "HR2_0013",
+        "HR2_0017",
+        "HR2_0018",
+        "HR2_0020",
+        "HR2_0023",
+        "HR2_0024"
+      ],
+      "percent": 72.0
+    },
+    "normative_citations": {
+      "denominator": 25,
+      "exact_count": 20,
+      "mean_jaccard": 0.913333,
+      "percent": 80.0,
+      "unresolved_record_count": 0
+    },
+    "sanction_citations": {
+      "denominator": 25,
+      "exact_count": 24,
+      "mean_jaccard": 0.973333,
+      "percent": 96.0,
+      "unresolved_record_count": 0
+    },
+    "scenario_quality_status": {
+      "cohen_kappa": 0.74359,
+      "denominator": 25,
+      "disagreement_ids": [
+        "HR2_0020",
+        "HR2_0022",
+        "HR2_0023",
+        "HR2_0025"
+      ],
+      "exact_count": 21,
+      "percent": 84.0
+    },
+    "status": {
+      "cohen_kappa": 0.772727,
+      "denominator": 25,
+      "disagreement_ids": [
+        "HR2_0016",
+        "HR2_0019",
+        "HR2_0022",
+        "HR2_0025"
+      ],
+      "exact_count": 21,
+      "percent": 84.0
+    },
+    "temporal_applicability": {
+      "cohen_kappa": null,
+      "comparison_note": "R02 first-pass schema omitted temporal_applicability; no temporal value was inferred.",
+      "denominator": 0,
+      "disagreement_ids": [],
+      "exact_count": 0,
+      "not_reported_ids": [
+        "HR2_0001",
+        "HR2_0002",
+        "HR2_0003",
+        "HR2_0004",
+        "HR2_0005",
+        "HR2_0006",
+        "HR2_0007",
+        "HR2_0008",
+        "HR2_0009",
+        "HR2_0010",
+        "HR2_0011",
+        "HR2_0012",
+        "HR2_0013",
+        "HR2_0014",
+        "HR2_0015",
+        "HR2_0016",
+        "HR2_0017",
+        "HR2_0018",
+        "HR2_0019",
+        "HR2_0020",
+        "HR2_0021",
+        "HR2_0022",
+        "HR2_0023",
+        "HR2_0024",
+        "HR2_0025"
+      ],
+      "percent": 0.0,
+      "r01_reported": 25,
+      "r02_reported": 0
+    },
+    "vehicle_type": {
+      "cohen_kappa": 1.0,
+      "denominator": 25,
+      "disagreement_ids": [],
+      "exact_count": 25,
+      "percent": 100.0
+    },
+    "violation_set": {
+      "comparable_denominator": 22,
+      "count_agreement": {
+        "exact_count": 25,
+        "percent": 100.0
+      },
+      "denominator": 25,
+      "exact_count": 22,
+      "mean_f1": 1.0,
+      "mean_jaccard": 1.0,
+      "percent": 88.0,
+      "unresolved_ids": [
+        "HR2_0001",
+        "HR2_0012",
+        "HR2_0021"
+      ],
+      "unresolved_record_count": 3
+    }
+  },
+  "disagreement_case_count": 18,
+  "generation_defect_consensus": {
+    "consensus_scenario_defect": true,
+    "intersection": [
+      "HR2_0004",
+      "HR2_0005",
+      "HR2_0006",
+      "HR2_0021"
+    ],
+    "r01": [
+      "HR2_0004",
+      "HR2_0005",
+      "HR2_0006",
+      "HR2_0021"
+    ],
+    "r02": [
+      "HR2_0004",
+      "HR2_0005",
+      "HR2_0006",
+      "HR2_0021"
+    ],
+    "union": [
+      "HR2_0004",
+      "HR2_0005",
+      "HR2_0006",
+      "HR2_0021"
+    ]
+  },
+  "guideline_issues": {
+    "affected_cases": {
+      "OPEN_WORLD_POSITIVE_LICENSE_SCOPE": [
+        "HR2_0013",
+        "HR2_0016",
+        "HR2_0019",
+        "HR2_0020",
+        "HR2_0022",
+        "HR2_0025"
+      ],
+      "scenario_contains_direct_legal_conclusion": [
+        "HR2_0006"
+      ],
+      "scenario_contains_evaluative_meta_text": [
+        "HR2_0004",
+        "HR2_0005",
+        "HR2_0021"
+      ],
+      "scenario_materiality_claim_conflicts_with_temporal_law": [
+        "HR2_0004"
+      ]
+    },
+    "categories": {
+      "OPEN_WORLD_POSITIVE_LICENSE_SCOPE": 10,
+      "scenario_contains_direct_legal_conclusion": 1,
+      "scenario_contains_evaluative_meta_text": 3,
+      "scenario_materiality_claim_conflicts_with_temporal_law": 1
+    }
+  },
+  "guideline_version": "0.2",
+  "human_gold": 0,
+  "human_gold_promoted": false,
+  "legal_source_review_candidates": [
+    {
+      "opaque_review_id": "HR2_0007",
+      "reasons": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0008",
+      "reasons": [
+        "R01:needs_source_check",
+        "R02:needs_source_check"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0009",
+      "reasons": [
+        "R01:needs_source_check",
+        "R02:needs_source_check"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0012",
+      "reasons": [
+        "substantive_normative_citation_difference",
+        "substantive_sanction_citation_difference"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0017",
+      "reasons": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0020",
+      "reasons": [
+        "substantive_normative_citation_difference"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0023",
+      "reasons": [
+        "R01:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference",
+        "substantive_sanction_citation_difference"
+      ]
+    },
+    {
+      "opaque_review_id": "HR2_0024",
+      "reasons": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ]
+    }
+  ],
+  "material_fact_disagreement_case_count": 18,
+  "normalization_policy": "Existing ontology and reviewer-provided citations/facts only; unresolved values remain unresolved.",
+  "not_final_iaa": true,
+  "pilot_version": "0.2",
+  "status": "diagnostic_only"
+}

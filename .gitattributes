@@ -1,0 +1,3 @@
+# Uploaded reviewer exports are immutable evidence.  Keep Git from applying
+# platform line-ending conversion to their byte-preservation hashes.
+benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/** -text

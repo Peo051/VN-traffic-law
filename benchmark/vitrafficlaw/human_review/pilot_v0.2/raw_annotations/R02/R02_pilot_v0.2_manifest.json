@@ -1,0 +1,20 @@
+{
+  "pilot_version": "0.2",
+  "reviewer": "R02",
+  "annotation_stage": "first_pass",
+  "guideline_version": "0.2",
+  "first_pass_frozen": true,
+  "files": [
+    {
+      "path": "R02_pilot_v0.2_first_pass.jsonl",
+      "size_bytes": 52518,
+      "sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+    },
+    {
+      "path": "R02_pilot_v0.2_summary.md",
+      "size_bytes": 9085,
+      "sha256": "50d92c6e2cfa27e9f0ba50b184e0ebc539d0e3023666ba2ef0cc9aae5cbb8b55"
+    }
+  ],
+  "integrity_note": "Do not overwrite the first-pass annotation after submission. Any correction must be stored as a new revision file."
+}

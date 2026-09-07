@@ -441,17 +441,24 @@ def validate_freeze(root: Path = ROOT, *, require_manifest: bool = False) -> dic
     if not guideline_ok:
         errors.append("guideline v0.2 is missing or has the wrong version")
 
+    # ``annotations/`` is the mutable working area protected by the freeze
+    # gate.  Once a pilot is completed, immutable first-pass exports live in
+    # ``raw_annotations/`` and must not be mistaken for an annotation that
+    # was started before the freeze.  Count both layers separately.
     raw_annotation_counts: dict[str, int] = {}
+    raw_evidence_counts: dict[str, int] = {}
     for reviewer in REVIEWERS:
-        annotation_dir = pilot / "raw_annotations" / reviewer
+        annotation_dir = pilot / "annotations" / reviewer
         if not annotation_dir.exists():
-            errors.append(f"missing empty raw annotation directory {annotation_dir.relative_to(root)}")
+            errors.append(f"missing empty annotation directory {annotation_dir.relative_to(root)}")
             raw_annotation_counts[reviewer] = 0
         else:
             count = len(list(annotation_dir.rglob("*.jsonl")))
             raw_annotation_counts[reviewer] = count
             if count:
-                errors.append(f"{reviewer} raw annotation directory is not empty ({count} JSONL files)")
+                errors.append(f"{reviewer} active annotation directory is not empty ({count} JSONL files)")
+        evidence_dir = pilot / "raw_annotations" / reviewer
+        raw_evidence_counts[reviewer] = len(list(evidence_dir.glob(f"{reviewer}_pilot_v0.2_first_pass.jsonl"))) if evidence_dir.exists() else 0
 
     raw_ok, raw_checks, raw_errors = _load_raw_v01_hashes(root)
     if not raw_ok:
@@ -546,6 +553,7 @@ def validate_freeze(root: Path = ROOT, *, require_manifest: bool = False) -> dic
         "raw_v01_checks": raw_checks,
         "raw_v01_hash_errors": raw_errors,
         "raw_annotation_counts": raw_annotation_counts,
+        "raw_evidence_counts": raw_evidence_counts,
         "generation_defects": semantic.get("generation_defects"),
         "human_gold": 0,
         "guideline_version": GUIDELINE_VERSION,

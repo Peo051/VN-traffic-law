@@ -1,0 +1,95 @@
+{
+  "reviewer": "R01 independent first-pass",
+  "guideline_version": "0.2",
+  "case_count": 25,
+  "review_ids": [
+    "HR2_0001",
+    "HR2_0002",
+    "HR2_0003",
+    "HR2_0004",
+    "HR2_0005",
+    "HR2_0006",
+    "HR2_0007",
+    "HR2_0008",
+    "HR2_0009",
+    "HR2_0010",
+    "HR2_0011",
+    "HR2_0012",
+    "HR2_0013",
+    "HR2_0014",
+    "HR2_0015",
+    "HR2_0016",
+    "HR2_0017",
+    "HR2_0018",
+    "HR2_0019",
+    "HR2_0020",
+    "HR2_0021",
+    "HR2_0022",
+    "HR2_0023",
+    "HR2_0024",
+    "HR2_0025"
+  ],
+  "first_pass_file": "R01_pilot_v0.2_first_pass.jsonl",
+  "first_pass_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0",
+  "source_manifest": {
+    "R01(2).jsonl": {
+      "sha256": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e",
+      "role": "R01_form"
+    },
+    "LAW_35_2024(2).jsonl": {
+      "sha256": "ed2e8486f201ecec7cebc84123dc5cffac5e3c170a99722bc1b08d3826977731",
+      "role": "legal_source_corpus"
+    },
+    "LAW_36_2024(2).jsonl": {
+      "sha256": "ec2fcd9aeab7aa029494d3d71827e332df152f91129c56c8cb625d85498aab52",
+      "role": "legal_source_corpus"
+    },
+    "LAW_112_2025(2).jsonl": {
+      "sha256": "e3588b378157ace61cbda5af1a518878f1097f29bf36a231f269ee7b014a95d5",
+      "role": "legal_source_corpus"
+    },
+    "LAW_118_2025(2).jsonl": {
+      "sha256": "e237f627beda93d4551b27d7af9468d8255e5bc90b0345ae220ee045fcfd17ab",
+      "role": "legal_source_corpus"
+    },
+    "ND_165_2024(2).jsonl": {
+      "sha256": "cdc7d9bbdc5695161dd8d3edc3d2ae4a20e54f6e918a164bfea2cdc34e5933fe",
+      "role": "legal_source_corpus"
+    },
+    "ND_168_2024(2).jsonl": {
+      "sha256": "1dd9a2195c88b793943392edeb8cc99ccd83a74f7c0d5f4ec98d530b808810c7",
+      "role": "legal_source_corpus"
+    },
+    "ND_238_2026(2).jsonl": {
+      "sha256": "6db3d27c113aac3d216e22f49438adae581c19a2bafdcc280678fee0fcfbf240",
+      "role": "legal_source_corpus"
+    },
+    "ND_241_2026(2).jsonl": {
+      "sha256": "99c76c2aa0f65c1af5ce0d81500651c86172e81d41a4a9c82f1adf0730c6a4ca",
+      "role": "legal_source_corpus"
+    },
+    "QCVN_41_2024_BGTVT(1).jsonl": {
+      "sha256": "cf93f322bb7ef673407b7da57cba8636151f736e2fa1f7c038725911c177276c",
+      "role": "legal_source_corpus"
+    },
+    "TT_38_2024(2).jsonl": {
+      "sha256": "fe14cbf31f1c338708b1421f8a7ad31e51e2d25399ad9b5587841969c90c0a16",
+      "role": "legal_source_corpus"
+    },
+    "TT_51_2024(2).jsonl": {
+      "sha256": "ea8844e9a889f72121515cd8076b0d54341f762c91d1193e15f68e3c5e457e55",
+      "role": "legal_source_corpus"
+    }
+  },
+  "blind_exclusions": [
+    "R02 annotations/forms",
+    "internal/pilot_case_mapping.json",
+    "Source Gold",
+    "Rule Engine output",
+    "expected labels",
+    "split",
+    "target_concept",
+    "other reviewer annotations"
+  ],
+  "freeze_rule": "Do not overwrite first_pass. Corrections must use revision_XX."
+}

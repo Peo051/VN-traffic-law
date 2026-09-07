@@ -1,0 +1,98 @@
+{
+  "adjudication_started": false,
+  "diagnostic_only": true,
+  "files": [
+    {
+      "byte_preserved": true,
+      "bytes": 59452,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R01/R01_pilot_v0.2_first_pass.jsonl",
+      "destination_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0",
+      "reviewer": "R01",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R01_pilot_v0.2_first_pass.jsonl",
+      "source_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 6732,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R01/R01_pilot_v0.2_summary.md",
+      "destination_sha256": "bd81a4ba25fbac27b23cf233fd6d273029d20ce160996956918a1355cc176853",
+      "reviewer": "R01",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R01_pilot_v0.2_summary.md",
+      "source_sha256": "bd81a4ba25fbac27b23cf233fd6d273029d20ce160996956918a1355cc176853",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 2881,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R01/R01_pilot_v0.2_freeze_manifest.json",
+      "destination_sha256": "b07059ec4c7e2fbef2d0807a9126c9ef98eab12417ede7b9b2809cbb23aa31a6",
+      "reviewer": "R01",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R01_pilot_v0.2_freeze_manifest.json",
+      "source_sha256": "b07059ec4c7e2fbef2d0807a9126c9ef98eab12417ede7b9b2809cbb23aa31a6",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 98,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R01/R01_pilot_v0.2_first_pass.sha256",
+      "destination_sha256": "8f5a213bc758ba811d7d49131f50dfb8b0fdfc57b014aa2b5d33932e05f739b5",
+      "reviewer": "R01",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R01_pilot_v0.2_first_pass.sha256",
+      "source_sha256": "8f5a213bc758ba811d7d49131f50dfb8b0fdfc57b014aa2b5d33932e05f739b5",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 52518,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R02/R02_pilot_v0.2_first_pass.jsonl",
+      "destination_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5",
+      "reviewer": "R02",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R02_pilot_v0.2_first_pass.jsonl",
+      "source_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 9085,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R02/R02_pilot_v0.2_summary.md",
+      "destination_sha256": "50d92c6e2cfa27e9f0ba50b184e0ebc539d0e3023666ba2ef0cc9aae5cbb8b55",
+      "reviewer": "R02",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R02_pilot_v0.2_summary.md",
+      "source_sha256": "50d92c6e2cfa27e9f0ba50b184e0ebc539d0e3023666ba2ef0cc9aae5cbb8b55",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 637,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R02/R02_pilot_v0.2_manifest.json",
+      "destination_sha256": "1039f4684d44c473f9616cf3a828797cf0d5d9a5c723d6c932a3c28c52295881",
+      "reviewer": "R02",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R02_pilot_v0.2_manifest.json",
+      "source_sha256": "1039f4684d44c473f9616cf3a828797cf0d5d9a5c723d6c932a3c28c52295881",
+      "state": "already_present_same_bytes"
+    },
+    {
+      "byte_preserved": true,
+      "bytes": 285,
+      "destination": "benchmark/vitrafficlaw/human_review/pilot_v0.2/raw_annotations/R02/R02_pilot_v0.2_SHA256SUMS.txt",
+      "destination_sha256": "3a394bfafc41319167dde35dd35cde2a2e44b1ad083f5cdd7c5f918280c2cd76",
+      "reviewer": "R02",
+      "source": "C:\\Users\\HOAI TRAN\\Downloads\\R02_pilot_v0.2_SHA256SUMS.txt",
+      "source_sha256": "3a394bfafc41319167dde35dd35cde2a2e44b1ad083f5cdd7c5f918280c2cd76",
+      "state": "already_present_same_bytes"
+    }
+  ],
+  "guideline_version": "0.2",
+  "human_gold": 0,
+  "human_gold_promoted": false,
+  "imported_at": "2026-09-07T06:15:40Z",
+  "pilot_version": "0.2",
+  "raw_annotations": 50,
+  "records": {
+    "R01": 25,
+    "R02": 25
+  },
+  "source_commit": "c441ecd",
+  "status": "RAW_REVIEW_EVIDENCE_IMPORTED_IMMUTABLE"
+}
