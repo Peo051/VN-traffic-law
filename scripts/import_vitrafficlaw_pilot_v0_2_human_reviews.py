@@ -108,7 +108,7 @@ def _validate_reviewer_input(downloads: Path, reviewer: str) -> tuple[list[dict[
     actual_hash = sha256_bytes(raw_bytes)
     expected_hash = EXPECTED_RAW_SHA256[reviewer]
     if actual_hash != expected_hash:
-        raise RawEvidenceHashMismatch(f"{reviewer} expected {expected_hash}, actual {actual_hash}")
+        raise RawEvidenceHashMismatch(f"RAW_EVIDENCE_HASH_MISMATCH: {reviewer} expected {expected_hash}, actual {actual_hash}")
     rows = read_jsonl_bytes(raw_bytes)
     ids = [row.get("review_case_id") or row.get("opaque_review_id") for row in rows]
     expected_ids = [f"HR2_{index:04d}" for index in range(1, CASE_COUNT + 1)]
@@ -128,12 +128,12 @@ def _validate_reviewer_input(downloads: Path, reviewer: str) -> tuple[list[dict[
     else:
         manifest_path = downloads / "R02_pilot_v0.2_manifest.json"
         manifest = _json(manifest_path) if manifest_path.exists() else {}
-        if manifest and (manifest.get("reviewer") not in (None, "R02") or str(manifest.get("guideline_version")) not in ("0.2", "None")):
+        if manifest and (manifest.get("reviewer") != "R02" or str(manifest.get("guideline_version")) != GUIDELINE_VERSION):
             raise ValueError("R02 supplied manifest has a reviewer/guideline discrepancy")
         declared_path = downloads / "R02_pilot_v0.2_SHA256SUMS.txt"
     declared = _declared_hashes(declared_path) if declared_path.exists() else {}
     if declared.get(jsonl_name) != expected_hash:
-        raise RawEvidenceHashMismatch(f"{reviewer} supplied checksum declaration does not match expected hash")
+        raise RawEvidenceHashMismatch(f"RAW_EVIDENCE_HASH_MISMATCH: {reviewer} supplied checksum declaration does not match expected hash")
     summary_name = f"{reviewer}_pilot_v0.2_summary.md"
     summary_path = downloads / summary_name
     if not summary_path.exists():
@@ -297,7 +297,11 @@ def import_reviews(downloads: Path, *, root: Path = ROOT) -> dict[str, Any]:
 
     metadata_import = {
         "status": "PILOT_V0_2_RAW_REVIEW_COMPLETED",
+        "PILOT_V0_2_RAW_REVIEW_COMPLETED": True,
+        "PILOT_V0_2_STARTED": True,
+        "PILOT_V0_2_COMPLETED": True,
         "pilot_status": "diagnostic_completed_pending_methodology_correction",
+        "PILOT_V0_2_STATUS": "diagnostic_completed_pending_methodology_correction",
         "diagnostic_only": True,
         "not_final_iaa": True,
         "pilot_version": "0.2",

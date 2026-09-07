@@ -545,6 +545,8 @@ def diagnose_v02(records_by_reviewer: Mapping[str, list[dict[str, Any]]]) -> tup
 
     comparison = {
         "status": "diagnostic_only",
+        "PILOT_V0_2_RAW_REVIEW_COMPLETED": True,
+        "PILOT_V0_2_STATUS": "diagnostic_completed_pending_methodology_correction",
         "diagnostic_only": True,
         "not_final_iaa": True,
         "human_gold": 0,

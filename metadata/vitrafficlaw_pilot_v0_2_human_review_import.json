@@ -1,4 +1,8 @@
 {
+  "PILOT_V0_2_COMPLETED": true,
+  "PILOT_V0_2_RAW_REVIEW_COMPLETED": true,
+  "PILOT_V0_2_STARTED": true,
+  "PILOT_V0_2_STATUS": "diagnostic_completed_pending_methodology_correction",
   "adjudication_completed": false,
   "alignment": {
     "event_date_identity": true,

@@ -1,4 +1,6 @@
 {
+  "PILOT_V0_2_RAW_REVIEW_COMPLETED": true,
+  "PILOT_V0_2_STATUS": "diagnostic_completed_pending_methodology_correction",
   "adjudication_started": false,
   "answer_like_scenario_language": {
     "category": "ANSWER_LIKE_SCENARIO_LANGUAGE",
