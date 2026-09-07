@@ -1,0 +1,56 @@
+{
+  "pilot_version": "0.3",
+  "benchmark_version": "0.3-candidate",
+  "guideline_version": "0.3",
+  "selection_seed": 20260907,
+  "case_count": 20,
+  "opaque_ids": [
+    "HR3_0001",
+    "HR3_0002",
+    "HR3_0003",
+    "HR3_0004",
+    "HR3_0005",
+    "HR3_0006",
+    "HR3_0007",
+    "HR3_0008",
+    "HR3_0009",
+    "HR3_0010",
+    "HR3_0011",
+    "HR3_0012",
+    "HR3_0013",
+    "HR3_0014",
+    "HR3_0015",
+    "HR3_0016",
+    "HR3_0017",
+    "HR3_0018",
+    "HR3_0019",
+    "HR3_0020"
+  ],
+  "PILOT_V0_3_STARTED": false,
+  "READY_FOR_CONFIRMATION_PILOT_V0_3": true,
+  "READY_FOR_FULL_HUMAN_REVIEW": false,
+  "HUMAN_GOLD": 0,
+  "FINAL_BENCHMARK_FROZEN": false,
+  "preregistered_acceptance": {
+    "structural_generation_defect_consensus": 0,
+    "answer_like_scenario_language": 0,
+    "reviewer_input_leakage": 0,
+    "status_exact_percent_min": 85,
+    "status_cohen_kappa_min": 0.8,
+    "violation_exact_percent_min": 85,
+    "temporal_exact_percent_min": 90
+  },
+  "artifact_hashes": {
+    "R01_form": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "R02_form": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "internal_mapping": "0860365edfe5747f505165526e7be7612131d0b3021600effa1d27b483d24998",
+    "sampling_manifest": "e34b2a1d76b421e2a89d636aee6c9b885a0746b951cbb6cf17b38790cff1022e",
+    "freshness_audit": "ee56f7e39af5745991d5f1660e3dbfe2ddd0bcca4d258e1c53650d1f772d9a2d",
+    "guideline": "b1d5265d6f59cf8c22f110e0a8ce76e62c9d0a95b9a5f2d07460397b1b6abd24",
+    "blindness_audit": "976190e3576aae666b8cf0d46b21dc1a1b81ed2b2245db3b713e99e0e89fa922"
+  },
+  "raw_annotation_counts": {
+    "R01": 0,
+    "R02": 0
+  }
+}

@@ -34,7 +34,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.2051,
+        "score": 0.2249,
         "class": "different_surface",
         "blocking": false
       },
@@ -52,7 +52,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.1846,
+        "score": 0.1732,
         "class": "different_surface",
         "blocking": false
       },
@@ -70,7 +70,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.1773,
+        "score": 0.2005,
         "class": "different_surface",
         "blocking": false
       },
@@ -88,7 +88,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.2724,
+        "score": 0.2245,
         "class": "different_surface",
         "blocking": false
       },
@@ -106,7 +106,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.1509,
+        "score": 0.2355,
         "class": "different_surface",
         "blocking": false
       },
@@ -142,7 +142,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.1679,
+        "score": 0.1347,
         "class": "different_surface",
         "blocking": false
       },
@@ -160,7 +160,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.1764,
+        "score": 0.2687,
         "class": "different_surface",
         "blocking": false
       },
@@ -214,7 +214,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.166,
+        "score": 0.2924,
         "class": "different_surface",
         "blocking": false
       },
@@ -232,7 +232,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.3434,
+        "score": 0.3802,
         "class": "different_surface",
         "blocking": false
       },
@@ -286,7 +286,7 @@
       "surface_similarity": {
         "method": "difflib.SequenceMatcher over NFKC/casefold/whitespace-normalized text",
         "threshold": 0.85,
-        "score": 0.254,
+        "score": 0.2869,
         "class": "different_surface",
         "blocking": false
       },

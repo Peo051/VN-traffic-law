@@ -349,7 +349,7 @@ class BenchmarkAuditor:
         audit_status = "PASS" if all(section["status"] == "PASS" for section in sections) else "FAIL"
 
         return {
-            "benchmark_name": "ViTrafficLawBench", "benchmark_version": "0.2-candidate", "total_cases": total_count,
+            "benchmark_name": "ViTrafficLawBench", "benchmark_version": "0.3-candidate", "total_cases": total_count,
             "origin_distribution": origins, "status_distribution": statuses,
             "ontology_coverage": {"total_canonical_concepts": len(self.concepts), "covered_concepts": len(covered), "missing_concepts": [c["violation_id"] for c in self.concepts if concept_rows[c["violation_id"]]["positive"] == 0], "coverage_pct": round(len(covered) / len(self.concepts) * 100, 2)},
             "concept_category_coverage": list(concept_rows.values()), "concept_category_exceptions": category_exceptions,
@@ -368,7 +368,7 @@ class BenchmarkAuditor:
 
     def generate_markdown_report(self, report: Dict[str, Any]) -> str:
         lines = [
-            "# ViTrafficLawBench v0.2 Candidate Benchmark Audit Report", "",
+            "# ViTrafficLawBench v0.3 Candidate Benchmark Audit Report", "",
             "## 1. Summary Metrics", f"- **Audit status**: `{report['audit_status']}`", f"- **Total cases**: {report['total_cases']}",
             f"- **Generated candidates (Layer A)**: {report['origin_distribution'].get('generated_candidate', 0)}", f"- **Source-derived Gold (Layer B)**: {report['source_derived_gold_count']}", f"- **Human-reviewed Gold (Layer C)**: {report['human_reviewed_gold_count']} (no human review started)", f"- **Review queue**: {report['review_queue_count']}", "",
             "## 2. Status Distribution", "| Status | Count | Percentage |", "| :--- | ---: | ---: |",

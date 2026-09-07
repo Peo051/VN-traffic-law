@@ -500,7 +500,9 @@ def repair_generated_case(case: ViTrafficLawCase) -> ViTrafficLawCase:
     ]
     case.generation.omitted_material_fact_keys = omitted
     case.generation.generation_warnings = []
-    case.benchmark_version = "0.2-candidate"
+    # Methodology-corrected generated layer.  Source Gold remains version
+    # 0.1 and is protected by the build script.
+    case.benchmark_version = "0.3-candidate"
     return case
 
 

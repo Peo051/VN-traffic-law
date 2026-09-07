@@ -1,0 +1,37 @@
+{
+  "pilot_version": "0.3",
+  "reviewer_forms": {
+    "R01": {
+      "count": 20,
+      "opaque_only": true,
+      "forbidden_tokens": [],
+      "semantic_case_ids_exposed": 0,
+      "target_concepts_exposed": 0,
+      "expected_labels_exposed": 0,
+      "split_origin_exposed": 0
+    },
+    "R02": {
+      "count": 20,
+      "opaque_only": true,
+      "forbidden_tokens": [],
+      "semantic_case_ids_exposed": 0,
+      "target_concepts_exposed": 0,
+      "expected_labels_exposed": 0,
+      "split_origin_exposed": 0
+    }
+  },
+  "forbidden_tokens": [
+    "CASE_",
+    "VIO_",
+    "RULE_",
+    "source_gold",
+    "train",
+    "dev",
+    "quarantine",
+    "expected",
+    "rule_id",
+    "rule_version_id"
+  ],
+  "reviewer_input_leakage_count": 0,
+  "status": "PASS"
+}

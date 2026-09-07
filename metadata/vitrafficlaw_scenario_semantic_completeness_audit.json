@@ -36636,7 +36636,7 @@
       "audit_note": null
     }
   ],
-  "benchmark_version": "0.2-candidate",
+  "benchmark_version": "0.3-candidate",
   "policy": {
     "raw_cases_unchanged": true,
     "source_gold_modified": false,

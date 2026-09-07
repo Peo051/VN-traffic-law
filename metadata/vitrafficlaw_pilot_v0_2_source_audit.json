@@ -1,0 +1,388 @@
+{
+  "audit_version": "0.3d",
+  "pilot_version": "0.2",
+  "diagnostic_only": true,
+  "adjudication_started": false,
+  "human_gold": 0,
+  "reviewer_correctness_adjudicated": false,
+  "candidate_count": 8,
+  "candidates": [
+    {
+      "opaque_review_id": "HR2_0007",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITHOUT_REQUIRED_LICENSE_02",
+      "scenario": "Ngày 2025-08-25, tại tuyến đường tránh thành phố Vinh, tỉnh Nghệ An, người điều khiển xe mô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận không có giấy phép lái xe.",
+      "event_date": "2025-08-25",
+      "reason_codes": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "SOURCE_REVIEW_REQUIRED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": null,
+        "exact_fine_status": "unresolved",
+        "conditional_ranges": [],
+        "recommended_action": "retain raw evidence and resolve against the cited primary source; do not adjudicate reviewer correctness"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh/công suất động cơ hoặc loại mô tô ba bánh để chọn đúng khung phạt."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh hoặc công suất động cơ điện của xe mô tô để chọn chính xác khoản 5 hay khoản 7 Điều 18 NĐ 168."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0008",
+      "case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_03",
+      "scenario": "Ngày 2026-02-14, tại Quốc lộ 51 đoạn qua thị xã Phú Mỹ, tỉnh Bà Rịa - Vũng Tàu, người điều khiển xe ô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận đang sử dụng làn dừng khẩn cấp; không có tình huống khẩn cấp.",
+      "event_date": "2026-02-14",
+      "reason_codes": [
+        "R01:needs_source_check",
+        "R02:needs_source_check"
+      ],
+      "source_finding": {
+        "classification": "SCENARIO_FACT_MISSING",
+        "source_confirmed": false,
+        "scenario_fact_missing": true,
+        "legal_classification_ambiguous": true,
+        "violation_established": false,
+        "exact_fine_status": "not_applicable_until_location_classified",
+        "conditional_ranges": [],
+        "recommended_action": "obtain a primary-source classification of the exact road segment; do not infer expressway status from the route name, emergency-lane wording, or geographic knowledge"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "insufficient_facts",
+          "violation_ids": [],
+          "needs_source_check": true,
+          "missing_facts": [
+            "Phân loại pháp lý của chính đoạn đường tại thời điểm sự kiện: có phải đường cao tốc hay không."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "insufficient_facts",
+          "violation_ids": [],
+          "needs_source_check": true,
+          "missing_facts": [
+            "Tuyến/đoạn đường tại vị trí sự kiện có phải đường cao tốc hay không (hoặc có căn cứ pháp lý tương đương xác lập phạm vi áp dụng quy tắc làn dừng khẩn cấp của đường cao tốc)."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0009",
+      "case_id": "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_04",
+      "scenario": "Ngày 2026-10-05, tại tuyến đường tránh thành phố Vinh, tỉnh Nghệ An, người điều khiển xe ô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận đang sử dụng làn dừng khẩn cấp; không có tình huống khẩn cấp.",
+      "event_date": "2026-10-05",
+      "reason_codes": [
+        "R01:needs_source_check",
+        "R02:needs_source_check"
+      ],
+      "source_finding": {
+        "classification": "SCENARIO_FACT_MISSING",
+        "source_confirmed": false,
+        "scenario_fact_missing": true,
+        "legal_classification_ambiguous": true,
+        "violation_established": false,
+        "exact_fine_status": "not_applicable_until_location_classified",
+        "conditional_ranges": [],
+        "recommended_action": "obtain a primary-source classification of the exact road segment; do not infer expressway status from the route name, emergency-lane wording, or geographic knowledge"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "insufficient_facts",
+          "violation_ids": [],
+          "needs_source_check": true,
+          "missing_facts": [
+            "Phân loại pháp lý của đoạn đường tránh thành phố Vinh tại ngày 2026-10-05: có phải đường cao tốc hay không."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "insufficient_facts",
+          "violation_ids": [],
+          "needs_source_check": true,
+          "missing_facts": [
+            "Tuyến/đoạn đường tại vị trí sự kiện có phải đường cao tốc hay không (hoặc căn cứ xác lập phạm vi áp dụng quy tắc làn/dải dừng khẩn cấp của đường cao tốc)."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0012",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_02",
+      "scenario": "Ngày 2025-08-25, tại tuyến cao tốc Pháp Vân - Cầu Giẽ (Km 192), người điều khiển xe mô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận đã có kết quả đo; phương pháp đo nồng độ cồn: hơi thở; nồng độ cồn trong hơi thở 0.35 mg/l.",
+      "event_date": "2025-08-25",
+      "reason_codes": [
+        "substantive_normative_citation_difference",
+        "substantive_sanction_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "SOURCE_REVIEW_REQUIRED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": null,
+        "exact_fine_status": "unresolved",
+        "conditional_ranges": [],
+        "recommended_action": "retain raw evidence and resolve against the cited primary source; do not adjudicate reviewer correctness"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "multiple_violations",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "multiple_violations",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0017",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITHOUT_REQUIRED_LICENSE_04",
+      "scenario": "Ngày 2026-10-05, tại đường Phạm Văn Đồng, quận Cầu Giấy, thành phố Hà Nội, người điều khiển xe mô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận không có giấy phép lái xe.",
+      "event_date": "2026-10-05",
+      "reason_codes": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "SOURCE_REVIEW_REQUIRED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": null,
+        "exact_fine_status": "unresolved",
+        "conditional_ranges": [],
+        "recommended_action": "retain raw evidence and resolve against the cited primary source; do not adjudicate reviewer correctness"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh/công suất động cơ hoặc loại mô tô ba bánh để chọn đúng khung phạt."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh hoặc công suất động cơ điện để chọn khoản 5 hay khoản 7 Điều 18 NĐ 168."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0020",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_06",
+      "scenario": "Ngày 2025-08-25, tại Quốc lộ 51 đoạn qua thị xã Phú Mỹ, tỉnh Bà Rịa - Vũng Tàu, người điều khiển xe gắn máy được kiểm tra trong tình huống giao thông. Biên bản ghi nhận đã có kết quả đo; phương pháp đo nồng độ cồn: hơi thở; nồng độ cồn trong hơi thở 0.55 mg/l.",
+      "event_date": "2025-08-25",
+      "reason_codes": [
+        "substantive_normative_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "SOURCE_REVIEW_REQUIRED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": null,
+        "exact_fine_status": "unresolved",
+        "conditional_ranges": [],
+        "recommended_action": "retain raw evidence and resolve against the cited primary source; do not adjudicate reviewer correctness"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Người điều khiển có sở hữu GPLX nào để hình thức tước quyền sử dụng GPLX (nếu xét) có đối tượng áp dụng hay không."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Scenario không cho biết người điều khiển có đang sở hữu GPLX nào để áp dụng trên thực tế hình thức tước quyền sử dụng GPLX 22-24 tháng hay không."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0023",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_INVALID_LICENSE_03",
+      "scenario": "Ngày 2026-02-14, tại đại lộ Võ Văn Kiệt, Quận 1, Thành phố Hồ Chí Minh, người điều khiển xe ô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận có giấy phép lái xe; giấy phép lái xe không còn hiệu lực.",
+      "event_date": "2026-02-14",
+      "reason_codes": [
+        "R01:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference",
+        "substantive_sanction_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "VIOLATION_ESTABLISHED_EXACT_FINE_UNRESOLVED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": true,
+        "exact_fine_status": "conditional",
+        "conditional_ranges": [
+          {
+            "condition": "GPLX hết hạn dưới 01 năm",
+            "fine_range_vnd": {
+              "min": 8000000,
+              "max": 10000000
+            },
+            "source_branch": "ND_168_2024_ART_18_CL_8_PT_A"
+          },
+          {
+            "condition": "GPLX hết hạn từ 01 năm trở lên hoặc không còn hiệu lực theo nhánh khác",
+            "fine_range_vnd": {
+              "min": 18000000,
+              "max": 20000000
+            },
+            "source_branch": "ND_168_2024_ART_18_CL_9_PT_A_OR_PT_B"
+          }
+        ],
+        "recommended_action": "confirm the legal branch and exact ranges from the primary source; preserve conditional ranges and do not force 18–20 million VND"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_INVALID_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Lý do GPLX không còn hiệu lực (hết hạn hay bị thu hồi/khác).",
+            "Nếu hết hạn: thời gian đã hết hạn dưới 01 năm hay từ 01 năm trở lên."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_INVALID_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    },
+    {
+      "opaque_review_id": "HR2_0024",
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_INVALID_LICENSE_04",
+      "scenario": "Ngày 2026-10-05, tại đường Nguyễn Trãi, quận Thanh Xuân, thành phố Hà Nội, người điều khiển xe mô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận có giấy phép lái xe; giấy phép lái xe không còn hiệu lực.",
+      "event_date": "2026-10-05",
+      "reason_codes": [
+        "R01:conditional_or_unknown_fine",
+        "R02:conditional_or_unknown_fine",
+        "substantive_normative_citation_difference"
+      ],
+      "source_finding": {
+        "classification": "SOURCE_REVIEW_REQUIRED",
+        "source_confirmed": false,
+        "scenario_fact_missing": false,
+        "legal_classification_ambiguous": false,
+        "violation_established": null,
+        "exact_fine_status": "unresolved",
+        "conditional_ranges": [],
+        "recommended_action": "retain raw evidence and resolve against the cited primary source; do not adjudicate reviewer correctness"
+      },
+      "reviewer_first_pass_summary": {
+        "R01": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_INVALID_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh/công suất động cơ hoặc loại mô tô ba bánh để chọn đúng khung phạt."
+          ],
+          "raw_sha256": "96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0"
+        },
+        "R02": {
+          "status": "violation",
+          "violation_ids": [
+            "VIO_DRIVE_WITH_INVALID_LICENSE"
+          ],
+          "needs_source_check": false,
+          "missing_facts": [
+            "Dung tích xi-lanh hoặc công suất động cơ điện để chọn khoản 5 hay khoản 7 Điều 18 NĐ 168."
+          ],
+          "raw_sha256": "f610c7e1760bb490e7a61a91a44d36a23c43e0cd6b22796b856c5f9baef0c1d5"
+        }
+      },
+      "diagnostic_only": true,
+      "adjudication_started": false
+    }
+  ],
+  "protected_raw_evidence": true,
+  "source_gold_modified": false
+}

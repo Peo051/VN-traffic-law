@@ -51,7 +51,7 @@ def partition_benchmark_cases(
     # 4. Generate Split Manifest
     manifest = {
         "benchmark_name": "ViTrafficLawBench",
-        "benchmark_version": "0.2-candidate",
+        "benchmark_version": "0.3-candidate",
         "split_strategy": "leakage_aware_grouped_stratification",
         "counts": {
             "total_cases": len(train_cases) + len(dev_cases) + len(test_cases),

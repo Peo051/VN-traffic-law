@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Peo051/VN-traffic-law/main/benchmark/vitrafficlaw/annotation/annotation_form_v0.3.schema.json",
+  "title": "ViTrafficLawBench Pilot v0.3 annotation",
+  "description": "Blind human-review record. Machine expected answers and target metadata are never part of the reviewer form.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "opaque_review_id", "reviewer_id", "guideline_version", "scenario_quality_status",
+    "violation_status", "supported_violations", "material_missing_facts",
+    "temporal_applicability", "fine_resolution", "license_points",
+    "license_points_status", "needs_source_check", "guideline_issue_categories"
+  ],
+  "properties": {
+    "opaque_review_id": {"type": "string", "pattern": "^HR3_[0-9]{4}$"},
+    "reviewer_id": {"type": "string", "pattern": "^R[0-9]{2}$"},
+    "guideline_version": {"const": "0.3"},
+    "scenario_quality_status": {"enum": ["valid", "ambiguous_but_reviewable", "generation_defect"]},
+    "violation_status": {"enum": ["violation", "no_violation", "insufficient_facts", "multiple_violations"]},
+    "supported_violations": {"type": "array", "items": {"type": "string"}},
+    "material_missing_facts": {"type": "array", "items": {"type": "string"}},
+    "temporal_applicability": {"enum": ["applicable", "not_yet_effective", "expired", "insufficient_temporal_information"]},
+    "fine_resolution": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["supported_violation", "status"],
+        "properties": {
+          "supported_violation": {"type": "string"},
+          "status": {"enum": ["exact", "conditional", "insufficient_facts", "not_applicable"]},
+          "min_vnd": {"type": ["integer", "null"], "minimum": 0},
+          "max_vnd": {"type": ["integer", "null"], "minimum": 0},
+          "conditional_ranges": {"type": "array", "items": {"type": "object"}},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "license_points": {"type": ["integer", "null"], "minimum": 0, "maximum": 12},
+    "license_points_status": {"enum": ["not_applicable", "unknown", "resolved"]},
+    "license_deprivation": {"type": ["string", "null"]},
+    "needs_source_check": {"type": "boolean"},
+    "guideline_issue_categories": {
+      "type": "array",
+      "items": {"enum": ["GUIDELINE_AMBIGUITY", "FACT_INTERPRETATION", "LEGAL_SOURCE_DIFFERENCE", "NORMALIZATION", "OTHER"]}
+    },
+    "notes": {"type": "string"}
+  }
+}

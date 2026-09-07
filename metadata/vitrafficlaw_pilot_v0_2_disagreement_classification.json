@@ -1,0 +1,45 @@
+{
+  "pilot_version": "0.2",
+  "diagnostic_only": true,
+  "adjudication_started": false,
+  "human_gold": 0,
+  "retroactive_annotation_modification": false,
+  "status_disagreement_count": 4,
+  "categories": [
+    "FACT_INTERPRETATION",
+    "GUIDELINE_AMBIGUITY",
+    "LEGAL_SOURCE_DIFFERENCE",
+    "NORMALIZATION",
+    "OTHER"
+  ],
+  "disagreements": [
+    {
+      "opaque_review_id": "HR2_0016",
+      "r01_status": "insufficient_facts",
+      "r02_status": "no_violation",
+      "category": "GUIDELINE_AMBIGUITY",
+      "reason": "Pilot v0.2 did not delimit the open-world scope for asserted license attributes."
+    },
+    {
+      "opaque_review_id": "HR2_0019",
+      "r01_status": "insufficient_facts",
+      "r02_status": "no_violation",
+      "category": "GUIDELINE_AMBIGUITY",
+      "reason": "Pilot v0.2 did not delimit the open-world scope for asserted license attributes."
+    },
+    {
+      "opaque_review_id": "HR2_0022",
+      "r01_status": "insufficient_facts",
+      "r02_status": "no_violation",
+      "category": "GUIDELINE_AMBIGUITY",
+      "reason": "Pilot v0.2 did not delimit the open-world scope for asserted license attributes."
+    },
+    {
+      "opaque_review_id": "HR2_0025",
+      "r01_status": "insufficient_facts",
+      "r02_status": "no_violation",
+      "category": "GUIDELINE_AMBIGUITY",
+      "reason": "Pilot v0.2 did not delimit the open-world scope for asserted license attributes."
+    }
+  ]
+}

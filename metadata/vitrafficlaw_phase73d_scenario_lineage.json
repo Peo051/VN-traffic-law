@@ -1,0 +1,916 @@
+{
+  "lineage_version": "0.3d",
+  "baseline_ref": "65fd8ab",
+  "repair_scope": "generated_candidate_scenario_wording_only",
+  "generated_cases_before": 876,
+  "generated_cases_after": 876,
+  "changed_case_count": 54,
+  "structured_facts_changed_count": 0,
+  "changed_cases": [
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_01",
+      "old_scenario_sha256": "a4d971b664f4a7497ecd553e701dba8df7edb30c1776b33414a1facb758c4993",
+      "new_scenario_sha256": "faa8e4789590330ffe8dae99283a1f38a3283a58ec9d4bc1d9ce79f113fe242a",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_02",
+      "old_scenario_sha256": "e7126cf595f0db14ccb8e1a2e35d3b2ebbbda41b0774de22db10237922537480",
+      "new_scenario_sha256": "b863a5e67ab42acbead9ff4adc46e473901080ae812e8adecbde3392b509803f",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04",
+      "old_scenario_sha256": "be48d2757752ceb53c34b548b84866cbd1cc88bd1b6a293fbd0c05bcc0a24ad9",
+      "new_scenario_sha256": "6d18f268439e57a939cf3961c7e48af67c38558cb99ee85978c9d5260ccd2f20",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_MISSING",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_05",
+      "old_scenario_sha256": "8e0523d0fa00544367137a2ef04bb70888b552a6372bfaa70990c97533441167",
+      "new_scenario_sha256": "eed794f24d81ecc31ae4a480d673de59d6fb16c81d989ac7a3fa43248c658d68",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_06",
+      "old_scenario_sha256": "9ac712ed4baae7f9cccd439e0a26fb00672ba69b443848204fcfb0b17d9cc51d",
+      "new_scenario_sha256": "931a6d597c02021f760026de0634a099bdc1cf946fa9fd5711a38ca20ddf3089",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_09",
+      "old_scenario_sha256": "21bf80a33ddf5f1091421e9713fdbbe9b095b2c393754dfe81b2df17fcd53c1d",
+      "new_scenario_sha256": "14aba763831c79ad274bd246a930c6515a0bca39652efc6cb4ae5bf7f350b4c7",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_10",
+      "old_scenario_sha256": "5ecd349f614306b1d0bfef524844066adf887db751d695cd758ce4cfcc6d4442",
+      "new_scenario_sha256": "e103433b43f8ec7fbd6ebece739e2980317fbc9d6c88a082f8b3c7002ac91a22",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11",
+      "old_scenario_sha256": "6b821d046aaaac2f38bf24dc71fd60b060bbd243fd46cc2dcde7259ac33d6657",
+      "new_scenario_sha256": "9da94bfa0d86ec7f095ef09e57d897ddcc03c4b1c28fdd3bf22e0eb90839cc25",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_MISSING",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_13",
+      "old_scenario_sha256": "819098c056065e1f2d80a577a811b2f77e9d753999d2ae35bed15608d90a54ed",
+      "new_scenario_sha256": "649199cb9fae95bebd3d62d083ac86c38673d99ab8b4e87c2df8662f01193443",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_14",
+      "old_scenario_sha256": "a0b98931262efa64abd713f16ef080899a793f9a7cbe9f68a3f193c5a868f520",
+      "new_scenario_sha256": "cff2d863127bb0f4226922861b2fe85f4845bc9b359551b0a68f87f71e4f343d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_17",
+      "old_scenario_sha256": "5d7acefeaa6da44a9370a32e987085cf76a03257d45ac9c24e688744908df359",
+      "new_scenario_sha256": "291064ddabb5425898bd1e7b82341a59e9bfd0df1ab619a4ba0b1be65a081ac0",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_2_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_21",
+      "old_scenario_sha256": "53a09955ffcfec244a3a7d7ec710c174c32bb790aac32ce3e0370c888f7f41eb",
+      "new_scenario_sha256": "459278f6c80124b5d1765546aa5a15f64cbfe24088e81eda5a47bb9372dcec0a",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_22",
+      "old_scenario_sha256": "3e53deaa2759819422793484444d6793f70cd7a544ff931203dbd2347b21b9f7",
+      "new_scenario_sha256": "14a4cc41bcbd2d9a9f50e5b065ab6670cce9e07d8c31de50fad9c485e60b5dfa",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_04",
+      "old_scenario_sha256": "62dcd313cb556af78e2edc9d5aed19c9ced4cb4c4b6faab0882671d0bbce6208",
+      "new_scenario_sha256": "4e6cd1f11a118174f612e281520b9d175a3b05685d8fff51183dd34524533d41",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_1_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_11",
+      "old_scenario_sha256": "595060c9a85d0cfb2224aa2fc78515c9260f929927efc613bf4f0a5fff75bf00",
+      "new_scenario_sha256": "58132b9b35671c1510de7ef7a6ed2ab3f19a5428aa0a4bc02abc2b518c5d37d4",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_2_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_18",
+      "old_scenario_sha256": "8b09eeb6ecd2a6b6be5f79aaf4433cc88a546c97e3c121619ddf7603ddbd3988",
+      "new_scenario_sha256": "5c5c4e359806b9f0d11c629cceaf8a8f63054f34d17e5ed3bef2397a8add4409",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_3_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE_04",
+      "old_scenario_sha256": "3c7fceefada9e3d72458e56c6f5a142eed5651ea32ee7121efd4acb24ae3beda",
+      "new_scenario_sha256": "66bac5c8754acb1593238381b6b9e60bd248e1ce17e524f224f7f5e5c2c3beb6",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_2_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE_11",
+      "old_scenario_sha256": "dc34bfb92aa41e7c9b166f63ed003087af776b9907fd24272df0be0e93ec5750",
+      "new_scenario_sha256": "dfa07b98a71c934a94b9ebd36fbe403a278fb447414b91c2264be8cc670bd6f4",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_3_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE_18",
+      "old_scenario_sha256": "d71bebec10b9b8418bc297e7a17f6faf31d58cdcb33095ffe5b1aa60638268b4",
+      "new_scenario_sha256": "183869109580cbf65e536a78741af1480ef2985af15a3de72a6aeafeda60b394",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_1_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_PROHIBITED_SUBSTANCE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_04",
+      "old_scenario_sha256": "4a00db73a6f19b0e5881a89ed189a98b17dd813682d4c62269e46205d22f9412",
+      "new_scenario_sha256": "b1ddf8b2870ab447bf6bbc7fdd2b030cd79ede3a4d52b29010bee363500fb09e",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_1_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_11",
+      "old_scenario_sha256": "c04b55f3e1d2861dae2f540015b0d32e06bbbc17ef1955bde457d8927e974849",
+      "new_scenario_sha256": "c93a796cc00243fb033ab022147971fe6e56d5b4133d5a912c6b211a7f0407dd",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_2_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_18",
+      "old_scenario_sha256": "30fb02c0fb0ceefd595c4122cc3883b31df70ef3afc1c28f4273f384103bc170",
+      "new_scenario_sha256": "2e730b592524ae91adc7e6afcd0f8440c13f659a4ba6afe54ca5ad375984d666",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_3_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_REDUCE_SPEED_FOR_HAZARD_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_04",
+      "old_scenario_sha256": "c71beac0b470b2a01b4411e9a858b93609ffe1ec2986c4fd2cd27caf315dd839",
+      "new_scenario_sha256": "346d0babd225aec4606cf748b309d44e297fbc39e9d7579be3ca391bf7f3b800",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_3_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_11",
+      "old_scenario_sha256": "a594a92f23826ccf455f55700b65f7aad8c19363101aeba9952444295f380fed",
+      "new_scenario_sha256": "e6b148a0c4c3474fc7210a3e0c36a97b20822304d61fa434ef616ab726ecae3d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_1_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_18",
+      "old_scenario_sha256": "a459c915c77e7dc6aa9ac87639eea2725e5907b95009fdea5dd646dc43ae2e9d",
+      "new_scenario_sha256": "8380e92b58a7de5229b635a37e03b5cffc299ebdcb4d6c6debd5c2982bc53389",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_2_MISSING",
+      "new_template_id": "TPL_V73B_FAIL_USE_REQUIRED_HEADLIGHTS_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_04",
+      "old_scenario_sha256": "7f4176cbd2e399973f9203c108b7300d95ac417c6b19027c22c8fb77a7c19840",
+      "new_scenario_sha256": "cd7a35143c2c04b72b6e73a4ac42297e3c6c07c06a5c939cca11c0e1e60a8145",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_PARKING_1_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_PARKING_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_11",
+      "old_scenario_sha256": "93f1bd6075f016998ce53f5f5bb175dcd1c98f3a56ebfa3c39a8eda81da64815",
+      "new_scenario_sha256": "32a3027438ac8f3209d0ebb4ba125e0a54c3a2486cad42260b270b221da6b31d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_PARKING_2_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_PARKING_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_18",
+      "old_scenario_sha256": "464421b7698de8841560214556f2532cd4315571bc72a6e47f5c9e827ce57aa3",
+      "new_scenario_sha256": "8445f795de98ab057e66a51621317da59b926678a259f80533c2981d80133ebd",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_PARKING_3_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_PARKING_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_STOPPING_04",
+      "old_scenario_sha256": "a752f2fee583e6674a334b884a345b44b45e791a61fee9026cc41d0807f8c1fa",
+      "new_scenario_sha256": "4f7fad82a1a002aba374473b882efcffd6db2f5df510582c67e5deff35f68819",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_STOPPING_3_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_STOPPING_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_STOPPING_11",
+      "old_scenario_sha256": "cf7350e3199efa18b1c4e3ee082aa2f0d7522ecf9aa76daf894cfaa9f96ebf42",
+      "new_scenario_sha256": "c478e211afdab7a03cbe23f744e4bd93cad216daf96800728024c88dc14fe2cd",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_STOPPING_1_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_STOPPING_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_ILLEGAL_STOPPING_18",
+      "old_scenario_sha256": "e0f113850a546afc0fd14babbc60a8e0fdc547762d8a0488e5fb410a1956bef1",
+      "new_scenario_sha256": "ad3db1dbd5833672ec4817aa483d9065fab5041f2dc6379c2328605142df8b7f",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_ILLEGAL_STOPPING_2_MISSING",
+      "new_template_id": "TPL_V73B_ILLEGAL_STOPPING_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HIGH_BEAM_USE_04",
+      "old_scenario_sha256": "4491af00801c4d90458a1716c9af19d894791efe4d2a6b080a666f4868742b5f",
+      "new_scenario_sha256": "a99adf199f9496e6424b399bee31b96c626795be7138a00109f27dcd0756e920",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_3_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HIGH_BEAM_USE_11",
+      "old_scenario_sha256": "3ed9eb758dde4b03fbe3011135cb902d8122ee75d31d2f186c32c72bb00beffb",
+      "new_scenario_sha256": "249222213023218dac74e242a2f4d57cf82d0c60de2c870c7891e7f0a04a751f",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_1_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HIGH_BEAM_USE_18",
+      "old_scenario_sha256": "fe16814f7179ad1cc49af8491a73df019c532564d873195894853ee43b8819ff",
+      "new_scenario_sha256": "388a5c707a225c1380a88219def36c6b994b9c98ca263e8b0108ae0e0afba2e2",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_2_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HIGH_BEAM_USE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HORN_USE_04",
+      "old_scenario_sha256": "df74d1a2b8f2b8ebcdf3aeaa4bc7704ab02f86f4949ceeb24606fc49afa56126",
+      "new_scenario_sha256": "c053e650bf25967119102dec78001fc5a29958eff82bc0171e2009fe2ae4ac12",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HORN_USE_2_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HORN_USE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HORN_USE_11",
+      "old_scenario_sha256": "47f4b91f02dd824fa6c1289156931efb8392e20c08aa8d01009dc909ee12fc7a",
+      "new_scenario_sha256": "3a19c1f81705e901c4a626c6429a7a397dc0f9de79a2117f2a4356a6aa65c9e4",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HORN_USE_3_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HORN_USE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_IMPROPER_HORN_USE_18",
+      "old_scenario_sha256": "d1dcf376fb81f16f13ad08dccec6dd04d46e7d9f4012fb7dbff21030fadcff70",
+      "new_scenario_sha256": "b187783297306f645556eed6afa8ba8914ca42d9f797019418d14d6193a7586b",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_IMPROPER_HORN_USE_1_MISSING",
+      "new_template_id": "TPL_V73B_IMPROPER_HORN_USE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_04",
+      "old_scenario_sha256": "fcce076c3f2f285dff1791efa3c92b3e90692261c2b37739dbf3fc84e40f30d3",
+      "new_scenario_sha256": "4193844a3d7352b706becdf2693b689e5618271de73f8a70f4b50b6edd0f90dc",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_2_MISSING",
+      "new_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_11",
+      "old_scenario_sha256": "d0db7bc37607d1c9edd458daa517f1cf9243c9d5d7a8386d9c45a0f00d932f6a",
+      "new_scenario_sha256": "53ca0466f2fb4e55725aad2b66396e4f245389c7c61cf2e251ef7b01606a3f45",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_3_MISSING",
+      "new_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_18",
+      "old_scenario_sha256": "61fa228b4dfe270894c2c3fdc2719947d5745b6034c1fded3a61156921da1943",
+      "new_scenario_sha256": "57b11648a8496b63604c8c3ce2b22531fd16c44abb252499957ba1685071d85d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_1_MISSING",
+      "new_template_id": "TPL_V73B_MOTORCYCLE_HELMET_NONCOMPLIANCE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_04",
+      "old_scenario_sha256": "4e488590c9897df1a75a4eb296901a599edb0c9aaf2f4f27720ee0bc2727d55c",
+      "new_scenario_sha256": "830da977ce3ac5e5e8c97d97721bd335c9893c59a2102cbf4da73fe92bb8be4c",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_2_MISSING",
+      "new_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_11",
+      "old_scenario_sha256": "7a9fa603c8ee12562d6a0f230d22952c0cba95485f3536c4928bcef949b948ab",
+      "new_scenario_sha256": "a8bfd63c208a3edfdf9635cdea3e6413a6679a37534a6a28bd1e534299c74b72",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_3_MISSING",
+      "new_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_18",
+      "old_scenario_sha256": "ca00f9de89e0cb6085a229520b2947bc098775c5e4c7764c3e4c6ae3337d12cf",
+      "new_scenario_sha256": "365383637cdfc1c2bca3a208e2dd7bbe7c2825e84c853dcb350ee8085b7b9a65",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_1_MISSING",
+      "new_template_id": "TPL_V73B_SEATBELT_NONCOMPLIANCE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_04",
+      "old_scenario_sha256": "93a0770b51c89b37aa1ebfc160b2b6b76388cde940b9a0be6352d1a92fbcd319",
+      "new_scenario_sha256": "579a35dd443cf42c9aa7ddd92250c3ebf05c56637dc2cbc4f32e7e0dad6baec9",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_2_MISSING",
+      "new_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_11",
+      "old_scenario_sha256": "497f2c6a3d5c23c6d41d471dda5b28506df405687e32be0e7415c8116090a39e",
+      "new_scenario_sha256": "6b865beb84b95069b5f29c53ac8df8f75180c98d4d08e7464b9a591419717bc0",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_3_MISSING",
+      "new_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_SPEED_EXCEED_LIMIT_18",
+      "old_scenario_sha256": "a1a9dad887677f40c0ca70f26b73070b325ed8ed983abc2ee7114ff21de10860",
+      "new_scenario_sha256": "a5e52a69e989a0c59a6dc950e3cb624414c197eb9934b57b12f8a78d999a766d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_1_MISSING",
+      "new_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_UNSAFE_FOLLOWING_DISTANCE_04",
+      "old_scenario_sha256": "da201163f1b557aa8da1b7bd13a68df6cd9f11da6c38d0d387fc81b806027f8b",
+      "new_scenario_sha256": "32a25168be7ca4023a3955c85a7d771404ed1e62d7c59971594e099b42936f33",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_2_MISSING",
+      "new_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_UNSAFE_FOLLOWING_DISTANCE_11",
+      "old_scenario_sha256": "495c708abc01a0a073410d56489d0c6c83f617d8b1ce6e2ed3d78a9ce8f5b58b",
+      "new_scenario_sha256": "a084fd8d24c1bc6cd4d201a2fcdcc90d5281e8023cdb7563e5cea41c5df96ece",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_3_MISSING",
+      "new_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_GEN_VIO_UNSAFE_FOLLOWING_DISTANCE_18",
+      "old_scenario_sha256": "5b9b66b5143dcef2ef71cccffa425968803d50b72eefd589785120ae240ae26b",
+      "new_scenario_sha256": "f357790d3b61da5c117650759bfd7d65daccec8cf0deab98ea61cd5c389a28e9",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_1_MISSING",
+      "new_template_id": "TPL_V73B_UNSAFE_FOLLOWING_DISTANCE_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_MISSING_ALCOHOL_INCOMPLETE",
+      "old_scenario_sha256": "5379825705aa0c216941decd817f7812ae37c7433fec70c2925f0a9f107db6ea",
+      "new_scenario_sha256": "e9a7f8fcb7c4eb0935ead88a95d293828ae15fa6352367095524c145ae794cc5",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_2_MISSING",
+      "new_template_id": "TPL_V73B_DRIVE_WITH_ALCOHOL_CONCENTRATION_2_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_MISSING_CHILD_INCOMPLETE",
+      "old_scenario_sha256": "77042f985f86a0651155ba896e973277f5f4a19eb146350b3638c6dd423e162e",
+      "new_scenario_sha256": "a62318b296b2dd58be887a91d30233dc4074cb1f0efef4367e51207d576e5af2",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_MISSING",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_3_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_MISSING_SPEED_INCOMPLETE",
+      "old_scenario_sha256": "84183013bff3b5f54751a6271ec9789880667ded3e7b5478b3ffe1beaae91d7e",
+      "new_scenario_sha256": "ce18526d14101118da042da9e432672eedf374df7797ff1bd5c7a9bf3e0250be",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "ANSWER_DIRECTION_HINT",
+        "MATERIALITY_META_LANGUAGE"
+      ],
+      "old_category": "ANSWER_LIKE_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_1_MISSING",
+      "new_template_id": "TPL_V73B_SPEED_EXCEED_LIMIT_1_MISSING",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_TEMP_CHILD_FRONT_2025",
+      "old_scenario_sha256": "3e4c4bc1d8d321dcf3bc5d51635ecfbade4d9974214df2355e136e14690f7195",
+      "new_scenario_sha256": "7323c1241d90fd2118b9c2ca7a3c909c347290c6b68b4b0e8d3a2928689e87f7",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    },
+    {
+      "case_id": "CASE_TEMP_CHILD_RESTRAINT_2025",
+      "old_scenario_sha256": "6294a5d453d238a8adc1de876b7533ba9a4da741afd1a0d604a2c36d625af160",
+      "new_scenario_sha256": "bd07af983ffc652a456caa60a9af73e9247b57aede53c5d2994b41b8c4a63b2d",
+      "reason": "upstream renderer wording repair; preserve observations and remove evaluator/legal conclusion",
+      "leakage_type": [
+        "DIRECT_LEGAL_CONCLUSION"
+      ],
+      "old_category": "LEGAL_CONCLUSION_LEAKAGE",
+      "renderer_template_changed": true,
+      "old_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "new_template_id": "TPL_V73B_CHILD_RESTRAINT_NONCOMPLIANCE_1_TEMPORAL_NEG",
+      "structured_facts_changed": false,
+      "event_date_preserved": true,
+      "case_origin": "generated_candidate"
+    }
+  ]
+}

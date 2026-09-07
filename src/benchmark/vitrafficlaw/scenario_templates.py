@@ -6,6 +6,8 @@ guaranteeing 100% text-fact consistency.
 
 from typing import Any, Dict, Iterable, Tuple
 
+from .answer_leakage import find_prohibited_patterns
+
 
 LOCATIONS = [
     "đoạn Km 85+200 Quốc lộ 1A qua địa phận tỉnh Ninh Bình",
@@ -962,10 +964,17 @@ def render_scenario_for_concepts(
             raise ScenarioRendererUnavailable(f"{ScenarioRendererUnavailable.code}: no material omission")
         available = "; ".join(clauses)
         omitted = ", ".join(_FIELD_LABELS.get(field, field) for field in missing)
-        text = f"{context} Hồ sơ ghi nhận {available or 'sự việc đang được kiểm tra'}; tuy nhiên chưa xác định {omitted}, là thông tin vật chất cần thiết để kết luận."
+        # State the missing observation, but never state that it is material or
+        # announce the resulting legal status.  Materiality is the reviewer's
+        # open-world decision under guideline v0.3.
+        text = f"{context} Hồ sơ ghi nhận {available or 'sự việc đang được kiểm tra'}; biên bản chưa ghi nhận {omitted}."
         suffix = "MISSING"
     elif scenario_type == "temporal_negative":
-        text = f"{context} Các dữ kiện được ghi nhận: {'; '.join(clauses)}. Quy định áp dụng cho tình huống này chưa có hiệu lực tại ngày sự kiện nên chưa phát sinh vi phạm theo chế độ đang áp dụng."
+        # Keep the event date and the observed facts while removing the
+        # renderer's former legal conclusion about the temporal result.  The
+        # event date remains the temporal signal; no new "unknown law" fact is
+        # invented merely to replace the old conclusion.
+        text = f"{context} Hồ sơ ghi nhận {'; '.join(clauses)}."
         suffix = "TEMPORAL_NEG"
     elif scenario_type == "negative":
         text = f"{context} Kết quả kiểm tra xác nhận {'; '.join(clauses)}."
@@ -973,6 +982,12 @@ def render_scenario_for_concepts(
     else:
         text = f"{context} Biên bản ghi nhận {'; '.join(clauses)}."
         suffix = "POS"
+    prohibited = find_prohibited_patterns(text)
+    if prohibited:
+        pattern_ids = ",".join(item["pattern_id"] for item in prohibited)
+        raise ScenarioRendererUnavailable(
+            f"{ScenarioRendererUnavailable.code}: prohibited scenario wording {pattern_ids}"
+        )
     concept_token = "_".join(concept.removeprefix("VIO_") for concept in resolved)
     template_id = f"TPL_V73B_{concept_token}_{variant_idx % 3 + 1}_{suffix}"
     family_id = f"FAM_{family.upper()}"

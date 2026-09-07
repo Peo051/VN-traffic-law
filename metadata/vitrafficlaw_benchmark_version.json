@@ -1,13 +1,15 @@
 {
-  "previous_version": "0.1-diagnostic",
-  "current_candidate_version": "0.2-candidate",
+  "previous_version": "0.2-candidate",
+  "current_candidate_version": "0.3-candidate",
+  "methodology": "Phase 7.3d answer-leakage and open-world decision correction",
   "canonical_cases_changed": true,
   "source_gold_protected": true,
   "human_gold_count": 0,
   "final_benchmark_frozen": false,
-  "readiness": "ready_for_pilot_v0_2_pending_human_start",
+  "readiness": "ready_for_confirmation_pilot_v0_3",
   "generation_defects": 0,
+  "generated_answer_leakage": 0,
   "source_gold_defects_reported_separately": 14,
-  "pilot_v0_2_started": false,
+  "pilot_v0_3_started": false,
   "ready_for_full_human_review": false
 }

@@ -25,8 +25,8 @@
     },
     "benchmark_version": {
       "type": "string",
-      "enum": ["0.1", "0.2-candidate"],
-      "description": "Benchmark release candidate version; Source Gold remains at 0.1 while rebuilt generated cases use 0.2-candidate"
+      "enum": ["0.1", "0.2-candidate", "0.3-candidate"],
+      "description": "Benchmark release candidate version; Source Gold remains at 0.1 while methodology-corrected generated cases use 0.3-candidate"
     },
     "case_origin": {
       "type": "string",

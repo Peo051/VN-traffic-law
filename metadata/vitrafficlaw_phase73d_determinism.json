@@ -1,0 +1,37 @@
+{
+  "phase": "7.3d",
+  "benchmark_version": "0.3-candidate",
+  "repeated_builds": 2,
+  "artifact_hashes_run_1": {
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "741518741f47732c964aefa61e04ad18ebcb1e70a5f6efe149efdf0cc80581ee",
+    "benchmark/vitrafficlaw/splits/train.jsonl": "305d4780d9f866bc2081464c3a69b3c55de259fc6c2b7317c643c732e7c6a5f4",
+    "benchmark/vitrafficlaw/splits/dev.jsonl": "57f12718f5a9174fab6e662143f0bdd67760c82e3cea9c4abe978ace9f00f083",
+    "benchmark/vitrafficlaw/splits/split_manifest.json": "9d649a42ef6204cde337d9ed7bb5f1ad0897847be8b7a1f57f13d08be716d138",
+    "metadata/vitrafficlaw_answer_leakage_audit.json": "c5267ddaef567590fca2ccfcb863cf3ea1085fcd0cfdf49573b3976e50ca5716",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "0860365edfe5747f505165526e7be7612131d0b3021600effa1d27b483d24998",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/sampling_manifest.json": "e34b2a1d76b421e2a89d636aee6c9b885a0746b951cbb6cf17b38790cff1022e",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "ee56f7e39af5745991d5f1660e3dbfe2ddd0bcca4d258e1c53650d1f772d9a2d",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "318f1e15b7ca3463cb20330786d3dfc73771dc545eeaa7b447c1aa59202d7c08"
+  },
+  "artifact_hashes_run_2": {
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "741518741f47732c964aefa61e04ad18ebcb1e70a5f6efe149efdf0cc80581ee",
+    "benchmark/vitrafficlaw/splits/train.jsonl": "305d4780d9f866bc2081464c3a69b3c55de259fc6c2b7317c643c732e7c6a5f4",
+    "benchmark/vitrafficlaw/splits/dev.jsonl": "57f12718f5a9174fab6e662143f0bdd67760c82e3cea9c4abe978ace9f00f083",
+    "benchmark/vitrafficlaw/splits/split_manifest.json": "9d649a42ef6204cde337d9ed7bb5f1ad0897847be8b7a1f57f13d08be716d138",
+    "metadata/vitrafficlaw_answer_leakage_audit.json": "c5267ddaef567590fca2ccfcb863cf3ea1085fcd0cfdf49573b3976e50ca5716",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/pilot_case_mapping.json": "0860365edfe5747f505165526e7be7612131d0b3021600effa1d27b483d24998",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/sampling_manifest.json": "e34b2a1d76b421e2a89d636aee6c9b885a0746b951cbb6cf17b38790cff1022e",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/internal/freshness_audit.json": "ee56f7e39af5745991d5f1660e3dbfe2ddd0bcca4d258e1c53650d1f772d9a2d",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R01.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/reviewer_forms/R02.jsonl": "25a8c9a4a83344d8fe2ab61df163303fb5ea5814f7cdb1393d932f058046bc35",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.3/integrity/pilot_freeze_manifest.json": "318f1e15b7ca3463cb20330786d3dfc73771dc545eeaa7b447c1aa59202d7c08"
+  },
+  "all_artifact_hashes_equal": true,
+  "scenario_text_hashes_equal": true,
+  "split_hashes_equal": true,
+  "leakage_audit_equal": true,
+  "pilot_sample_equal": true,
+  "status": "PASS"
+}

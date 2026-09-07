@@ -1,4 +1,4 @@
-# ViTrafficLawBench v0.2 Candidate Benchmark Audit Report
+# ViTrafficLawBench v0.3 Candidate Benchmark Audit Report
 
 ## 1. Summary Metrics
 - **Audit status**: `PASS`

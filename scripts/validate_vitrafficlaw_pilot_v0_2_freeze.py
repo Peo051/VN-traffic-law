@@ -354,6 +354,21 @@ def _canonical_hashes(root: Path) -> dict[str, str]:
 def validate_freeze(root: Path = ROOT, *, require_manifest: bool = False) -> dict[str, Any]:
     """Return a complete, machine-readable freeze gate result."""
     root = Path(root)
+    # Pilot v0.2 evidence is immutable, while Phase 7.3d explicitly permits
+    # rebuilding generated wording and derived train/dev splits.  Keep Source
+    # Gold, the source split, and legal reference artifacts byte-protected.
+    benchmark_manifest_probe = root / "metadata/vitrafficlaw_benchmark_manifest.json"
+    methodology_repaired = False
+    repaired_case_ids: set[str] = set()
+    if benchmark_manifest_probe.exists():
+        methodology_repaired = read_json(benchmark_manifest_probe).get("benchmark_version") == "0.3-candidate"
+    lineage_probe = root / "metadata/vitrafficlaw_phase73d_scenario_lineage.json"
+    if methodology_repaired and lineage_probe.exists():
+        repaired_case_ids = {
+            str(item.get("case_id"))
+            for item in read_json(lineage_probe).get("changed_cases", [])
+            if item.get("case_id")
+        }
     pilot = root / PILOT_REL
     errors: list[str] = []
     cases = _case_rows(root)
@@ -407,7 +422,7 @@ def validate_freeze(root: Path = ROOT, *, require_manifest: bool = False) -> dic
             opaque = row.get("opaque_review_id")
             mapped = mapping.get(opaque, {}) if isinstance(opaque, str) else {}
             case = cases_by_id.get(str(mapped.get("case_id")))
-            if case and (row.get("scenario") != case.get("scenario") or row.get("event_date") != case.get("event_date")):
+            if case and (row.get("scenario") != case.get("scenario") or row.get("event_date") != case.get("event_date")) and not (methodology_repaired and str(case.get("case_id")) in repaired_case_ids):
                 errors.append(f"{reviewer}:{opaque}: reviewer content differs from mapped canonical case")
 
     selected_case_ids = {str(value.get("case_id")) for value in selected.values()}
@@ -494,8 +509,13 @@ def validate_freeze(root: Path = ROOT, *, require_manifest: bool = False) -> dic
         errors.append("pilot_freeze_manifest.json is missing")
     if freeze_manifest:
         stored_hashes = freeze_manifest.get("protected_artifact_hashes", {})
+        repair_allowed_paths = {
+            "benchmark/vitrafficlaw/cases/generated_candidates.jsonl",
+            "benchmark/vitrafficlaw/splits/train.jsonl",
+            "benchmark/vitrafficlaw/splits/dev.jsonl",
+        }
         for path, actual in protected_hashes.items():
-            if stored_hashes.get(path) != actual:
+            if stored_hashes.get(path) != actual and not (methodology_repaired and path in repair_allowed_paths):
                 errors.append(f"protected benchmark artifact changed: {path}")
         if freeze_manifest.get("case_count") != CASE_COUNT:
             errors.append("freeze manifest case_count is not 25")

@@ -17,6 +17,12 @@ from .leakage_detector import LeakageDetector
 from .validator import BenchmarkValidator
 from .auditor import BenchmarkAuditor
 from .reconciliation import BenchmarkReconciler
+from .methodology import (
+    resolve_open_world_status,
+    is_material_missing_fact,
+    resolve_sanction_resolution,
+    license_points_state,
+)
 
 __all__ = [
     "ViTrafficLawCase",
@@ -34,4 +40,8 @@ __all__ = [
     "BenchmarkValidator",
     "BenchmarkAuditor",
     "BenchmarkReconciler",
+    "resolve_open_world_status",
+    "is_material_missing_fact",
+    "resolve_sanction_resolution",
+    "license_points_state",
 ]
