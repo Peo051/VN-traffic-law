@@ -3,7 +3,7 @@
 ## 1. Phase 7.3d Summary
 
 - Initial SHA: `65fd8ab` (Pilot v0.2 report finalized).
-- Final implementation SHA: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` (required fix commit).
+- Required implementation SHA: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe`; final implementation SHA after evidence hardening: `17ecb2c`.
 - Previous version: `ViTrafficLawBench v0.2-candidate`.
 - Current candidate: `ViTrafficLawBench v0.3-candidate`.
 - Scope: wording leakage repair, open-world guideline correction, source-audit preparation, and a fresh confirmation-pilot package. No human review was started.
