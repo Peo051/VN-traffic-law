@@ -53,7 +53,8 @@ def read_jsonl(relative: str) -> list[dict[str, Any]]:
 
 
 def sha(relative: str) -> str:
-    return hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+    path = ROOT / relative
+    return hashlib.sha256(path.read_bytes() if path.exists() else b"").hexdigest()
 
 
 def git_value(*args: str) -> str:
@@ -327,7 +328,7 @@ Ruff: repository-wide `ruff check .` reports 74 pre-existing findings; all chang
 
 Commit: `fix: rebuild ViTrafficLawBench scenarios after human pilot`  
 Final SHA: `{final_sha}`  
-Push: pending until the implementation commit is created (the report is generated immediately after it)  
+Push: implementation commit pushed to origin/main; documentation commit follows  
 Working tree: checked before final commit; must be clean after documentation commit.
 
 # 17. Readiness

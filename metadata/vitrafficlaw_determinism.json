@@ -1,25 +1,32 @@
 {
   "corrected_benchmark_version": "0.2-candidate",
   "canonical_files": {
-    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "fb857fa44a1c72df5a69f1ccaf7d390e2ef41685a8256552bb44f60e4904b303",
+    "benchmark/vitrafficlaw/cases/generated_candidates.jsonl": "6cd002473ae6b8c88dda40d660fc8c420daef3db7a15424b6dd9b6017f0a3b0e",
     "benchmark/vitrafficlaw/cases/source_derived_gold.jsonl": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
-    "benchmark/vitrafficlaw/splits/train.jsonl": "0de23f1bec8f08474a10baa1dd07283e53f8ae2372db0be04431f8de89efd1c6",
-    "benchmark/vitrafficlaw/splits/dev.jsonl": "15a254c21e5f58ed47f8a52a7a405c16e05b47ef4f2f464dc0026d910f400564",
+    "benchmark/vitrafficlaw/splits/train.jsonl": "fdb0654be82f26c9390a3c4c67c5aaf5e6761c954ba33d684be2e9f5d16849d7",
+    "benchmark/vitrafficlaw/splits/dev.jsonl": "a903612d0d1c90eb2be9e4e76dc2a9fa172808f4c0a1ef168ce108bf7468323b",
     "benchmark/vitrafficlaw/splits/test_source_gold.jsonl": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3",
-    "benchmark/vitrafficlaw/splits/quarantine.jsonl": "381f0ca6827da87afd71de48ec3f3dbc6bfc3453eeddf4d12bd22a66082229e8",
+    "benchmark/vitrafficlaw/splits/quarantine.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ontology/violation_concepts.jsonl": "351e5ec4b98653f1c0d66656ac0e4bba2448ef803d2c8d36db7982c051e7c972",
     "rules/penalty_rule_versions.jsonl": "7562eb232c1add6326e6dbb802eccd77a7cdcf8faec61a88e4010200e4bd57d1",
     "temporal/temporal_rule_registry.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "pilot_files": {
-    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/pilot_case_mapping.json": "23e53db6ee0b0417ae0f9161ad4332088c9b802fb424f9cd7099777596dfef8b",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/sampling_manifest.json": "969e065036bfe795e77d8fd8d812b4813b2e23cf4788a444a87ead3899e83d20",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/freshness_audit.json": "a520f8db3461ec3d88bffe569cff5f4df74a8b0aaf230441b88677de758b7c49",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R01.jsonl": "f591ca7df32af9dfb9f5441c9c07b264f14fdbe7125d481bd58b5f8b59b1d5f7",
-    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R02.jsonl": "f591ca7df32af9dfb9f5441c9c07b264f14fdbe7125d481bd58b5f8b59b1d5f7"
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/pilot_case_mapping.json": "f122504e205610e0b95069cdcad8b1dbe3342733cc6a46285386f5f3e601c419",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/sampling_manifest.json": "73462674f7381b628352a1930176a116fe64c75d8ee21d72dacd35fdbc5da70a",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/internal/freshness_audit.json": "5f4245d635424170deb1eedeae7812096a02e3ccf494c1b2885b82fa85cde273",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R01.jsonl": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e",
+    "benchmark/vitrafficlaw/human_review/pilot_v0.2/reviewer_forms/R02.jsonl": "1f72b4e8a56d0a616927ed73b14ae0f95ee62d443a596c0b3d38e93c769c2b1e"
   },
   "corrected_benchmark_stable": true,
   "pilot_v0_2_stable": true,
   "opaque_mapping_stable": true,
-  "method": "deterministic selection and repeated preparation; canonical benchmark remains unchanged pending upstream defect repair"
+  "verification": {
+    "repeated_rebuilds": 2,
+    "all_selected_artifact_hashes_equal": true,
+    "split_counts_equal": true,
+    "semantic_audit_equal": true,
+    "pilot_sample_equal": true
+  },
+  "method": "two complete deterministic rebuild/audit/prepare runs after the final generator and family-order fixes"
 }
