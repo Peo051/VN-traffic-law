@@ -1,7 +1,7 @@
 # Phase 7.3a Summary
 
 Initial SHA: `b61e468`
-Final SHA: `2cc9990`
+Final SHA: `b3902c3`
 
 Previous benchmark version: `0.1 diagnostic`
 Corrected benchmark version: `0.2-candidate` (canonical cases unchanged; readiness is blocked by audited defects)
