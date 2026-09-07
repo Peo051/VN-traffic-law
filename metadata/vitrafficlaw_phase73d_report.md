@@ -54,8 +54,9 @@ Two complete rebuild/audit/preparation runs produced identical generated scenari
 
 ## 13. Tests
 
-- `pytest`: **249 passed in 147.80s** (`python -m pytest -q`).
+- `pytest`: **251 passed in 82.85s** (`python -m pytest -q`).
 - Changed-file Ruff checks: **PASS** (`python -m ruff check ...`).
+- Full-repository Ruff remains a baseline diagnostic: 73 pre-existing findings outside the changed files; no unrelated cleanup was included.
 - Validators: benchmark validation `PASS`, semantic completeness `950/950` with 0 generated defects, answer-leakage audit `PASS`, benchmark leakage `PASS`, v0.2 freeze validator `PASS`, Phase 7.3d gates `PASS`.
 
 ## 14. Git
@@ -63,9 +64,10 @@ Two complete rebuild/audit/preparation runs produced identical generated scenari
 - Initial SHA: `65fd8ab`.
 - Required commit message: `fix: refine ViTrafficLaw methodology after Pilot v0.2`.
 - Push target: `origin/main`, no force push.
-- Commit: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` — `fix: refine ViTrafficLaw methodology after Pilot v0.2`.
-- Final SHA: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` for the implementation state; this report update is documentation-only.
-- Push: `PASS` to `origin/main` (no force push).
+- Required implementation commit: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` — `fix: refine ViTrafficLaw methodology after Pilot v0.2`.
+- Follow-up hardening commit: `17ecb2c` — `fix: harden ViTrafficLaw v0.3 evidence gates`.
+- Final implementation SHA: `17ecb2c` (this report is updated in a subsequent documentation commit).
+- Push: `PASS` to `origin/main` (no force push; required and follow-up commits are published).
 - Working tree: clean after the report update commit; branch tracks `origin/main`.
 
 ## 15. Readiness
