@@ -246,12 +246,14 @@ def import_reviews(downloads: Path, *, root: Path = ROOT) -> dict[str, Any]:
             target.write_bytes(b"")
 
     raw_files = [{**item, "reviewer": next(reviewer for reviewer in REVIEWERS if f"/raw_annotations/{reviewer}/" in item["destination"].replace("\\", "/"))} for item in imported]
+    existing_raw_manifest_path = pilot / "integrity/raw_annotation_manifest.json"
+    existing_raw_manifest = _json(existing_raw_manifest_path) if existing_raw_manifest_path.exists() else {}
     raw_manifest = {
         "status": "RAW_REVIEW_EVIDENCE_IMPORTED_IMMUTABLE",
         "diagnostic_only": True,
         "pilot_version": "0.2",
         "guideline_version": GUIDELINE_VERSION,
-        "imported_at": _now(),
+        "imported_at": existing_raw_manifest.get("imported_at") or _now(),
         "source_commit": "c441ecd",
         "files": raw_files,
         "records": {reviewer: source_meta[reviewer]["record_count"] for reviewer in REVIEWERS},
