@@ -3,7 +3,7 @@
 ## 1. Phase 7.3d Summary
 
 - Initial SHA: `65fd8ab` (Pilot v0.2 report finalized).
-- Final implementation SHA: recorded in the Git section after commit.
+- Final implementation SHA: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` (required fix commit).
 - Previous version: `ViTrafficLawBench v0.2-candidate`.
 - Current candidate: `ViTrafficLawBench v0.3-candidate`.
 - Scope: wording leakage repair, open-world guideline correction, source-audit preparation, and a fresh confirmation-pilot package. No human review was started.
@@ -63,7 +63,10 @@ Two complete rebuild/audit/preparation runs produced identical generated scenari
 - Initial SHA: `65fd8ab`.
 - Required commit message: `fix: refine ViTrafficLaw methodology after Pilot v0.2`.
 - Push target: `origin/main`, no force push.
-- Final implementation SHA is filled after the required commit and push; working tree and branch tracking are checked immediately before delivery.
+- Commit: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` — `fix: refine ViTrafficLaw methodology after Pilot v0.2`.
+- Final SHA: `bac72a2beda70c04e2f12e3fb5f21131b1b191fe` for the implementation state; this report update is documentation-only.
+- Push: `PASS` to `origin/main` (no force push).
+- Working tree: clean after the report update commit; branch tracks `origin/main`.
 
 ## 15. Readiness
 
