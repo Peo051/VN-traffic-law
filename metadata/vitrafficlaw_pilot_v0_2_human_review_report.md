@@ -1,7 +1,7 @@
 # 1. Import Summary
 
 Initial SHA: c441ecd
-Final SHA: 45783a7
+Final SHA: a39a650
 R01 records: 25
 R02 records: 25
 R01 SHA expected: 96b85b9fdfed80abf2e32fc21afbd9aef4d1425c1631870a0685748fc56265f0
@@ -91,12 +91,12 @@ Raw Pilot v0.1: pass
 
 # 16. Tests
 
-Exact pytest result: 244 passed in 138.79s (0:02:18)
+Exact pytest result: 244 passed in 180.10s (0:03:00)
 
 # 17. Git
 
-Commit: data: add ViTrafficLaw Pilot v0.2 human reviews
-Final SHA: 45783a7
+Commit: data: add ViTrafficLaw Pilot v0.2 human reviews (45783a7); hardening follow-ups: 31a0738, a39a650
+Final SHA: a39a650
 Push: PASS
 Working tree: clean
 
