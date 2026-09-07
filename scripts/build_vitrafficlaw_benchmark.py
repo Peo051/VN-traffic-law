@@ -26,6 +26,12 @@ def main():
     cases_dir = base_path / "benchmark" / "vitrafficlaw" / "cases"
     diag_dir = base_path / "benchmark" / "vitrafficlaw" / "diagnostics"
     splits_dir = base_path / "benchmark" / "vitrafficlaw" / "splits"
+    # Source Gold and its test split are protected evidence.  Keep the
+    # existing split bytes (including its historical line endings) when the
+    # case IDs are unchanged; only Layer A candidates and derived splits are
+    # rebuilt.
+    source_split_path = splits_dir / "test_source_gold.jsonl"
+    source_split_original = source_split_path.read_bytes() if source_split_path.exists() else None
 
     cases_dir.mkdir(parents=True, exist_ok=True)
     diag_dir.mkdir(parents=True, exist_ok=True)
@@ -84,9 +90,26 @@ def main():
     with open(splits_dir / "dev.jsonl", "w", encoding="utf-8") as f:
         for c in dev_cases:
             f.write(c.to_json() + "\n")
-    with open(splits_dir / "test_source_gold.jsonl", "w", encoding="utf-8") as f:
-        for c in test_cases:
-            f.write(c.to_json() + "\n")
+    if source_split_original is not None:
+        try:
+            original_ids = [
+                json.loads(line)["case_id"]
+                for line in source_split_original.decode("utf-8").splitlines()
+                if line.strip()
+            ]
+        except (UnicodeDecodeError, json.JSONDecodeError, KeyError):
+            original_ids = []
+        current_ids = [c.case_id for c in test_cases]
+        if original_ids == current_ids:
+            source_split_path.write_bytes(source_split_original)
+        else:
+            with open(source_split_path, "w", encoding="utf-8") as f:
+                for c in test_cases:
+                    f.write(c.to_json() + "\n")
+    else:
+        with open(source_split_path, "w", encoding="utf-8") as f:
+            for c in test_cases:
+                f.write(c.to_json() + "\n")
     with open(splits_dir / "split_manifest.json", "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
 

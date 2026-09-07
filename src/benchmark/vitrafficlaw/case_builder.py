@@ -23,6 +23,7 @@ from .threshold_pair_builder import build_threshold_pairs
 from .missing_fact_builder import build_missing_fact_pairs
 from .confusion_builder import build_confusion_pairs
 from .multi_violation_builder import build_multi_violation_cases
+from .generation_repair import repair_generated_cases
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -279,4 +280,8 @@ class BenchmarkCaseBuilder:
                     )
                 )
 
-        return all_cases
+        # All generated candidates pass through one deterministic repair
+        # boundary.  It materialises concept-specific facts and re-renders the
+        # scenario; Source-Derived Gold is built/read separately and is never
+        # modified by this step.
+        return repair_generated_cases(all_cases)

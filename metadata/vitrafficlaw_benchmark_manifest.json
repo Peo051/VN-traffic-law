@@ -1,6 +1,6 @@
 {
   "benchmark_name": "ViTrafficLawBench",
-  "benchmark_version": "0.1",
+  "benchmark_version": "0.2-candidate",
   "counts": {
     "total_cases": 950,
     "generated_candidates": 876,
@@ -14,12 +14,12 @@
     "coverage_pct": 100.0
   },
   "artifact_hashes": {
-    "generated_candidates": "fb857fa44a1c72df5a69f1ccaf7d390e2ef41685a8256552bb44f60e4904b303",
+    "generated_candidates": "6cd002473ae6b8c88dda40d660fc8c420daef3db7a15424b6dd9b6017f0a3b0e",
     "source_derived_gold": "9dcc32359b2c057ae85cf9a4151368a2b0d63166b18cd181c0aa1da84b92a355",
     "human_reviewed_gold": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "review_queue": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "train_split": "0de23f1bec8f08474a10baa1dd07283e53f8ae2372db0be04431f8de89efd1c6",
-    "dev_split": "15a254c21e5f58ed47f8a52a7a405c16e05b47ef4f2f464dc0026d910f400564",
+    "train_split": "fdb0654be82f26c9390a3c4c67c5aaf5e6761c954ba33d684be2e9f5d16849d7",
+    "dev_split": "a903612d0d1c90eb2be9e4e76dc2a9fa172808f4c0a1ef168ce108bf7468323b",
     "test_split": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3"
   },
   "readiness": {

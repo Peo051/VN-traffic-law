@@ -91,14 +91,35 @@ class GenerationMeta:
     template_id: str
     lexical_variant_id: Optional[str] = None
     rule_seed_ids: List[str] = field(default_factory=list)
+    # Quality/provenance fields are populated for rebuilt generated cases.
+    # They are optional so pre-repair and independent Source Gold records keep
+    # their original wire representation.
+    scenario_quality_status: Optional[str] = None
+    scenario_renderer_id: Optional[str] = None
+    renderer_version: Optional[str] = None
+    rendered_fact_keys: List[str] = field(default_factory=list)
+    omitted_material_fact_keys: List[str] = field(default_factory=list)
+    generation_warnings: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        result = {
             "scenario_family_id": self.scenario_family_id,
             "template_id": self.template_id,
             "lexical_variant_id": self.lexical_variant_id,
             "rule_seed_ids": list(self.rule_seed_ids),
         }
+        if self.scenario_quality_status is not None:
+            result.update(
+                {
+                    "scenario_quality_status": self.scenario_quality_status,
+                    "scenario_renderer_id": self.scenario_renderer_id,
+                    "renderer_version": self.renderer_version,
+                    "rendered_fact_keys": list(self.rendered_fact_keys),
+                    "omitted_material_fact_keys": list(self.omitted_material_fact_keys),
+                    "generation_warnings": list(self.generation_warnings),
+                }
+            )
+        return result
 
 
 @dataclass
@@ -210,6 +231,12 @@ class ViTrafficLawCase:
                 template_id=gen.get("template_id", "TPL_UNKNOWN"),
                 lexical_variant_id=gen.get("lexical_variant_id"),
                 rule_seed_ids=gen.get("rule_seed_ids", []),
+                scenario_quality_status=gen.get("scenario_quality_status"),
+                scenario_renderer_id=gen.get("scenario_renderer_id"),
+                renderer_version=gen.get("renderer_version"),
+                rendered_fact_keys=gen.get("rendered_fact_keys", []),
+                omitted_material_fact_keys=gen.get("omitted_material_fact_keys", []),
+                generation_warnings=gen.get("generation_warnings", []),
             ),
             review=ReviewMeta(
                 status=rev.get("status", "not_reviewed"),

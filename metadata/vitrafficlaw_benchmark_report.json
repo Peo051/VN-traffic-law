@@ -1,6 +1,6 @@
 {
   "benchmark_name": "ViTrafficLawBench",
-  "benchmark_version": "0.1",
+  "benchmark_version": "0.2-candidate",
   "total_cases": 950,
   "origin_distribution": {
     "generated_candidate": 876,
@@ -598,9 +598,9 @@
     {
       "family": "speed",
       "concepts_count": 3,
-      "cases_count": 107,
+      "cases_count": 106,
       "source_gold_count": 24,
-      "diagnostic_cases_count": 107
+      "diagnostic_cases_count": 106
     },
     {
       "family": "intersection_and_right_of_way",
@@ -647,9 +647,9 @@
     {
       "family": "driver_distraction",
       "concepts_count": 1,
-      "cases_count": 19,
+      "cases_count": 20,
       "source_gold_count": 1,
-      "diagnostic_cases_count": 19
+      "diagnostic_cases_count": 20
     },
     {
       "family": "vehicle_documents",
@@ -816,7 +816,7 @@
         "case_id": "CASE_THRESH_CAR_SPEED_9_999",
         "vehicle_type": "car",
         "tier": "T1",
-        "speed_excess": 9.999,
+        "speed_excess": 9.999000000000002,
         "expected_points": 0,
         "actual_points": 0,
         "expected_point_rule_id": null,
@@ -846,7 +846,7 @@
         "case_id": "CASE_THRESH_CAR_SPEED_20_001",
         "vehicle_type": "car",
         "tier": "T3",
-        "speed_excess": 20.001,
+        "speed_excess": 20.001000000000005,
         "expected_points": 4,
         "actual_points": 4,
         "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_B",
@@ -866,7 +866,7 @@
         "case_id": "CASE_THRESH_CAR_SPEED_35_001",
         "vehicle_type": "car",
         "tier": "T4",
-        "speed_excess": 35.001,
+        "speed_excess": 35.001000000000005,
         "expected_points": 6,
         "actual_points": 6,
         "expected_point_rule_id": "RULE_PT_ND168_ART6_CL16_PT_C",
@@ -876,7 +876,7 @@
         "case_id": "CASE_THRESH_MOTO_SPEED_9_999",
         "vehicle_type": "motorcycle",
         "tier": "T1",
-        "speed_excess": 9.999,
+        "speed_excess": 9.999000000000002,
         "expected_points": 0,
         "actual_points": 0,
         "expected_point_rule_id": null,
@@ -906,7 +906,7 @@
         "case_id": "CASE_THRESH_MOTO_SPEED_20_001",
         "vehicle_type": "motorcycle",
         "tier": "T3",
-        "speed_excess": 20.001,
+        "speed_excess": 20.000999999999998,
         "expected_points": 4,
         "actual_points": 4,
         "expected_point_rule_id": "RULE_PT_ND168_ART7_CL13_PT_B",

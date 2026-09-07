@@ -1,4 +1,4 @@
-# ViTrafficLawBench v0.1 Diagnostic Benchmark Audit Report
+# ViTrafficLawBench v0.2 Candidate Benchmark Audit Report
 
 ## 1. Summary Metrics
 - **Audit status**: `PASS`
@@ -27,14 +27,14 @@
 | `driver_documents` | 3 | 60 | 3 | 60 |
 | `alcohol_and_substances` | 2 | 54 | 6 | 54 |
 | `lane_and_direction` | 4 | 78 | 4 | 78 |
-| `speed` | 3 | 107 | 24 | 107 |
+| `speed` | 3 | 106 | 24 | 106 |
 | `intersection_and_right_of_way` | 4 | 76 | 4 | 76 |
 | `overtaking` | 2 | 38 | 2 | 38 |
 | `pedestrian_and_crossing` | 2 | 38 | 2 | 38 |
 | `special_maneuvers` | 8 | 152 | 8 | 152 |
 | `stopping_and_parking` | 2 | 40 | 2 | 40 |
 | `vehicle_condition` | 2 | 38 | 2 | 38 |
-| `driver_distraction` | 1 | 19 | 1 | 19 |
+| `driver_distraction` | 1 | 20 | 1 | 20 |
 | `vehicle_documents` | 1 | 19 | 1 | 19 |
 | `road_sign_compliance` | 2 | 38 | 2 | 38 |
 | `traffic_signal` | 2 | 38 | 2 | 38 |

@@ -1,0 +1,387 @@
+{
+  "HR2_0001": {
+    "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_04",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "speed_threshold"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_speed",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_car"
+    ],
+    "split": "train"
+  },
+  "HR2_0002": {
+    "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_04",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_alcohol_and_substances",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_car"
+    ],
+    "split": "train"
+  },
+  "HR2_0003": {
+    "case_id": "CASE_TEMP_CHILD_RESTRAINT_2025",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "child_restraint",
+      "temporal_change",
+      "valid_negative"
+    ],
+    "diagnostic_tags": [
+      "VALID_NEGATIVE",
+      "child_restraint",
+      "effective_boundary_nd168",
+      "temporal_pair",
+      "temporal_triplet"
+    ],
+    "split": "dev"
+  },
+  "HR2_0004": {
+    "case_id": "CASE_MISSING_CHILD_INCOMPLETE",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "child_restraint",
+      "missing_material_facts",
+      "stopping_parking"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "abstention_required",
+      "child_restraint",
+      "missing_fact_pair"
+    ],
+    "split": "dev"
+  },
+  "HR2_0005": {
+    "case_id": "CASE_GEN_VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION_11",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_alcohol_and_substances",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_motorcycle"
+    ],
+    "split": "train"
+  },
+  "HR2_0006": {
+    "case_id": "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_ZERO",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "valid_negative"
+    ],
+    "diagnostic_tags": [
+      "VALID_NEGATIVE",
+      "family_alcohol_and_substances",
+      "source_derived_gold",
+      "status_no_violation"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0007": {
+    "case_id": "CASE_SRC_GOLD_VIO_DRIVE_WITH_INVALID_LICENSE",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "license_confusion",
+      "no_point_suspension"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "coverage_expansion",
+      "family_driver_documents",
+      "source_derived_gold"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0008": {
+    "case_id": "CASE_SRC_GOLD_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "point_deduction",
+      "wrong_lane_direction"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "coverage_expansion",
+      "family_lane_and_direction",
+      "source_derived_gold"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0009": {
+    "case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_04",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "stopping_parking"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_stopping_and_parking",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_car"
+    ],
+    "split": "train"
+  },
+  "HR2_0010": {
+    "case_id": "CASE_SRC_GOLD_VIO_FAIL_YIELD_TO_PEDESTRIAN",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "no_point_suspension",
+      "pedestrian_right_of_way"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "coverage_expansion",
+      "family_pedestrian_and_crossing",
+      "source_derived_gold"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0011": {
+    "case_id": "CASE_MULTI_CAR_SPEED_AND_PHONE",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "multi_violation",
+      "point_deduction",
+      "speed_threshold"
+    ],
+    "diagnostic_tags": [
+      "GENERATION_DEFECT",
+      "driver_distraction",
+      "multi_violation",
+      "speed"
+    ],
+    "split": "dev"
+  },
+  "HR2_0012": {
+    "case_id": "CASE_MISSING_SPEED_COMPLETE",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "point_deduction",
+      "speed_threshold"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "complete_counterpart",
+      "missing_fact_pair",
+      "speed"
+    ],
+    "split": "dev"
+  },
+  "HR2_0013": {
+    "case_id": "CASE_SRC_GOLD_GOLD_HELMET_MOTO",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "no_point_suspension"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "family_safety_equipment",
+      "source_derived_gold",
+      "status_violation"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0014": {
+    "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_11",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "speed_threshold"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_speed",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_motorcycle"
+    ],
+    "split": "train"
+  },
+  "HR2_0015": {
+    "case_id": "CASE_GEN_VIO_FAIL_REDUCE_SPEED_FOR_HAZARD_18",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "speed_threshold"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_speed",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_moped"
+    ],
+    "split": "train"
+  },
+  "HR2_0016": {
+    "case_id": "CASE_GEN_VIO_FAIL_USE_REQUIRED_HEADLIGHTS_18",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_safety_equipment",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_moped"
+    ],
+    "split": "train"
+  },
+  "HR2_0017": {
+    "case_id": "CASE_GEN_VIO_ILLEGAL_PARKING_18",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts",
+      "stopping_parking"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_stopping_and_parking",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_moped"
+    ],
+    "split": "train"
+  },
+  "HR2_0018": {
+    "case_id": "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_11",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_safety_equipment",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_motorcycle"
+    ],
+    "split": "train"
+  },
+  "HR2_0019": {
+    "case_id": "CASE_GEN_VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE_18",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_safety_equipment",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_moped"
+    ],
+    "split": "dev"
+  },
+  "HR2_0020": {
+    "case_id": "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_04",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_safety_equipment",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_car"
+    ],
+    "split": "dev"
+  },
+  "HR2_0021": {
+    "case_id": "CASE_GEN_VIO_SEATBELT_NONCOMPLIANCE_11",
+    "case_origin": "generated_candidate",
+    "coverage_categories": [
+      "missing_material_facts"
+    ],
+    "diagnostic_tags": [
+      "INTENTIONAL_INSUFFICIENT_FACTS",
+      "family_safety_equipment",
+      "missing_fact_case",
+      "status_insufficient_facts",
+      "vehicle_car"
+    ],
+    "split": "dev"
+  },
+  "HR2_0022": {
+    "case_id": "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T1_UPPER",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "point_deduction"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "family_alcohol_and_substances",
+      "source_derived_gold",
+      "status_violation"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0023": {
+    "case_id": "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T2_UPPER",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "point_deduction"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "family_alcohol_and_substances",
+      "source_derived_gold",
+      "status_violation"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0024": {
+    "case_id": "CASE_SRC_GOLD_GOLD_ALCOHOL_BREATH_T3_JUST_ABOVE_T2",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "alcohol_threshold",
+      "point_deduction"
+    ],
+    "diagnostic_tags": [
+      "VALID_POSITIVE",
+      "family_alcohol_and_substances",
+      "source_derived_gold",
+      "status_violation"
+    ],
+    "split": "test_source_gold"
+  },
+  "HR2_0025": {
+    "case_id": "CASE_SRC_GOLD_GOLD_CHILD_RESTRAINT_2025_12_31",
+    "case_origin": "source_derived_gold",
+    "coverage_categories": [
+      "valid_negative"
+    ],
+    "diagnostic_tags": [
+      "VALID_NEGATIVE",
+      "family_safety_equipment",
+      "source_derived_gold",
+      "status_no_violation"
+    ],
+    "split": "test_source_gold"
+  }
+}

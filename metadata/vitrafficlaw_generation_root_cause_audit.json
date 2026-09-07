@@ -1,0 +1,580 @@
+{
+  "phase": "7.3b",
+  "benchmark_version": "0.2-candidate_pre_repair",
+  "original_generation_defects": 827,
+  "generated_candidate_defects": 815,
+  "protected_source_gold_defects": 12,
+  "root_cause_taxonomy": {
+    "PLACEHOLDER_OR_VARIANT_RESIDUE": 798,
+    "SOURCE_GOLD_PROTECTED_DEFECT": 12,
+    "STRUCTURED_FACT_MISSING": 17
+  },
+  "root_cause_secondary_evidence": {
+    "GENERIC_FALLBACK_USED": 798,
+    "PLACEHOLDER_OR_VARIANT_RESIDUE": 798,
+    "STRUCTURED_FACT_MISSING": 653,
+    "STRUCTURED_FACT_NOT_RENDERED": 50,
+    "SCENARIO_CONTRADICTS_FACTS": 0
+  },
+  "root_cause_definitions": {
+    "MISSING_CONCEPT_RENDERER": "No concept-aware renderer branch; family falls through or uses another concept's text.",
+    "GENERIC_FALLBACK_USED": "Generic authority-check filler was emitted for an unsupported concept/family path.",
+    "STRUCTURED_FACT_MISSING": "Required material fact was absent from the structured generated case.",
+    "STRUCTURED_FACT_NOT_RENDERED": "A present material structured fact was not communicated in scenario text.",
+    "WRONG_TEMPLATE_SELECTED": "Renderer branch/template describes a different concept or polarity.",
+    "STATUS_TEMPLATE_MISMATCH": "Expected status and rendered scenario polarity disagree.",
+    "NEGATIVE_TEMPLATE_MISMATCH": "Negative case omits the facts needed to demonstrate compliance.",
+    "INSUFFICIENT_CASE_NOT_MARKED_INTENTIONAL": "Missing-fact case lacks explicit abstention metadata.",
+    "SCENARIO_CONTRADICTS_FACTS": "Scenario polarity conflicts with a structured boolean fact.",
+    "PLACEHOLDER_OR_VARIANT_RESIDUE": "Variant placeholder text remained in a benchmark scenario.",
+    "SOURCE_GOLD_PROTECTED_DEFECT": "Independent Source Gold mismatch; not a generator defect and not mutated.",
+    "OTHER": "Defect not covered by the deterministic categories above."
+  },
+  "architecture": {
+    "renderer_file": "src/benchmark/vitrafficlaw/scenario_templates.py",
+    "renderer_function": "render_scenario_text",
+    "family_branch_tests": [
+      "family == 'alcohol_and_substances'",
+      "family == 'driver_distraction'",
+      "family == 'driver_documents'",
+      "family == 'intersection_and_right_of_way'",
+      "family == 'lane_and_direction'",
+      "family == 'overtaking'",
+      "family == 'pedestrian_and_crossing'",
+      "family == 'road_sign_compliance'",
+      "family == 'safety_equipment'",
+      "family == 'special_maneuvers'",
+      "family == 'speed'",
+      "family == 'stopping_and_parking'",
+      "family == 'traffic_signal'",
+      "family == 'vehicle_condition'",
+      "family == 'vehicle_documents'"
+    ],
+    "generic_fallback_present": true,
+    "generic_fallback_line": 492,
+    "fallback_policy_before": "emit_generic_authority_checked_vehicle_text"
+  },
+  "concept_coverage_before": {
+    "VIO_CHILD_RESTRAINT_NONCOMPLIANCE": {
+      "case_count": 37,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": true,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": true,
+      "vehicle_variants_supported_before": false,
+      "generation_defects_before": 30
+    },
+    "VIO_DRIVE_WITHOUT_REQUIRED_LICENSE": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_DRIVE_WITH_ALCOHOL_CONCENTRATION": {
+      "case_count": 30,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 21
+    },
+    "VIO_DRIVE_WITH_INVALID_LICENSE": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_DRIVE_WITH_PROHIBITED_SUBSTANCE": {
+      "case_count": 23,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 19
+    },
+    "VIO_DRIVE_WITH_WRONG_LICENSE_CLASS": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": false,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_REDUCE_SPEED_FOR_HAZARD": {
+      "case_count": 19,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_USE_REQUIRED_HEADLIGHTS": {
+      "case_count": 19,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_FAIL_YIELD_AT_INTERSECTION": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_YIELD_TO_OVERTAKING_VEHICLE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_YIELD_TO_PEDESTRIAN": {
+      "case_count": 19,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 18
+    },
+    "VIO_FAIL_YIELD_TO_PRIORITY_VEHICLE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_YIELD_WHEN_MEETING_ONCOMING": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_FAIL_YIELD_WHEN_TURNING": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_ILLEGAL_OVERTAKE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_ILLEGAL_PARKING": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 13
+    },
+    "VIO_ILLEGAL_STOPPING": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 13
+    },
+    "VIO_ILLEGAL_U_TURN": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_IMPROPER_HIGH_BEAM_USE": {
+      "case_count": 19,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_IMPROPER_HORN_USE": {
+      "case_count": 19,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_LICENSE_PLATE_OBSCURED_OR_ALTERED": {
+      "case_count": 16,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_MOTORCYCLE_EXCESS_PASSENGERS": {
+      "case_count": 16,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_MOTORCYCLE_HELMET_NONCOMPLIANCE": {
+      "case_count": 20,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_MOTORCYCLE_STUNT_RIDING": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_OPERATE_UNROADWORTHY_VEHICLE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_PEDESTRIAN_CROSSING_NONCOMPLIANCE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": false,
+      "generation_defects_before": 15
+    },
+    "VIO_PHONE_USE_WHILE_DRIVING": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_RAIL_CROSSING_NONCOMPLIANCE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_REQUIRED_VEHICLE_DOCUMENT_NOT_CARRIED": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_REVERSING_IN_PROHIBITED_LOCATION": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_ROAD_MARKING_NONCOMPLIANCE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_ROAD_SIGN_NONCOMPLIANCE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_SEATBELT_NONCOMPLIANCE": {
+      "case_count": 20,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": false,
+      "generation_defects_before": 17
+    },
+    "VIO_SPEED_EXCEED_LIMIT": {
+      "case_count": 54,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": true,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_TRAFFIC_CONTROLLER_NONCOMPLIANCE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_TRAFFIC_SIGNAL_NONCOMPLIANCE": {
+      "case_count": 17,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 16
+    },
+    "VIO_UNSAFE_DOOR_OPENING": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": false,
+      "generation_defects_before": 15
+    },
+    "VIO_UNSAFE_FOLLOWING_DISTANCE": {
+      "case_count": 19,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": true,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_UNSAFE_LANE_CHANGE": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_UNSAFE_REVERSING": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_UNSAFE_TURN_OR_NO_SIGNAL": {
+      "case_count": 16,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 15
+    },
+    "VIO_WRONG_DIRECTION": {
+      "case_count": 17,
+      "positive_renderer_exists_before": false,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 17
+    },
+    "VIO_WRONG_LANE": {
+      "case_count": 18,
+      "positive_renderer_exists_before": true,
+      "negative_renderer_exists_before": false,
+      "intentional_insufficient_renderer_exists_before": false,
+      "required_facts_supported_before": true,
+      "optional_facts_supported_before": false,
+      "temporal_variant_supported_before": false,
+      "vehicle_variants_supported_before": true,
+      "generation_defects_before": 17
+    }
+  },
+  "root_causes": [
+    {
+      "id": "RC-1",
+      "cause": "concept_hint_mismatch",
+      "evidence": "case_builder stores full VIO_* concept hints while scenario_templates compares short strings such as child_restraint/helmet",
+      "affected": "concept-specific family branches"
+    },
+    {
+      "id": "RC-2",
+      "cause": "family_only_fallback",
+      "evidence": "unsupported concepts fall through to the generic authority-checked vehicle text",
+      "affected": "all 44 concepts, especially safety, maneuver and document families"
+    },
+    {
+      "id": "RC-3",
+      "cause": "structured_fact_population_gap",
+      "evidence": "case_builder only populates dedicated facts for speed, alcohol and child restraint; other concepts retain actor/vehicle only",
+      "affected": "required fact groups for 39 concepts and multi-violation cases"
+    },
+    {
+      "id": "RC-4",
+      "cause": "non_semantic_variant_suffix",
+      "evidence": "all generated scenarios append 'Biến thể dữ liệu hiện trường ...', which is detected as placeholder residue",
+      "affected": "generated candidate scenario quality"
+    },
+    {
+      "id": "RC-5",
+      "cause": "specialized_builder_bypasses_renderer",
+      "evidence": "multi-violation builder writes hand-composed text with non-canonical fact keys and no renderer trace",
+      "affected": "multi-violation structured/text consistency"
+    }
+  ],
+  "policy": {
+    "expected_labels_not_used_to_patch_text": true,
+    "source_gold_untouched": true,
+    "repair_strategy": "repair renderer/fact construction upstream, then rebuild Layer A deterministically"
+  }
+}

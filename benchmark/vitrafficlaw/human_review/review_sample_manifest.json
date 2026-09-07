@@ -3,7 +3,7 @@
   "benchmark_version": "0.1",
   "sampling_seed": 20260906,
   "sampling_algorithm_version": "vitrafficlaw-review-sampler-v1",
-  "source_benchmark_hash": "4a38b5d546dc3aabaf37dc5708ef76f22b82e8ea28cf102c79767c69697d62af",
+  "source_benchmark_hash": "ded90e8819ff36708c406ca7593f62b3f8c7cf8eed0d7be894c58fb9e23c8881",
   "target_size": 300,
   "total_selected": 300,
   "source_gold_selected": 74,
@@ -460,10 +460,9 @@
     "temporal": 14
   },
   "split_distribution": {
-    "dev": 74,
-    "quarantine": 4,
+    "dev": 75,
     "test_source_gold": 74,
-    "train": 148
+    "train": 151
   },
   "origin_distribution": {
     "generated_candidate": 226,
@@ -497,15 +496,14 @@
   "human_review_completed": false,
   "final_benchmark_frozen": false,
   "ready_for_human_review_execution": true,
-  "source_gold_contamination_status": "PASS",
-  "scenario_overlap_status": "PASS",
-  "quarantine_case_count_selected": 4,
+  "original_split_membership_preserved": true,
+  "quarantine_case_count_selected": 0,
   "split_hashes": {
-    "train": "0de23f1bec8f08474a10baa1dd07283e53f8ae2372db0be04431f8de89efd1c6",
-    "dev": "15a254c21e5f58ed47f8a52a7a405c16e05b47ef4f2f464dc0026d910f400564",
+    "train": "fdb0654be82f26c9390a3c4c67c5aaf5e6761c954ba33d684be2e9f5d16849d7",
+    "dev": "a903612d0d1c90eb2be9e4e76dc2a9fa172808f4c0a1ef168ce108bf7468323b",
     "test_source_gold": "8c96fbd898145611de82faa0deee7b6b78975eab307854758ae3dddc1149b7b3",
-    "quarantine": "381f0ca6827da87afd71de48ec3f3dbc6bfc3453eeddf4d12bd22a66082229e8"
+    "quarantine": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "review_sample_hash": "3f9b94b9b27c7e44177aab27f0fb335903db0a6c884e2bed0a6d2c0a59916c92",
+  "review_sample_hash": "1407696ebd2d9beb1f8204c4c95b35bc109c230ec355e7d563267438c95e79b8",
   "pilot_hash": "1def290f5a03f73c9947c4b04e5ad71ff063c532a333a58985c49b097291d950"
 }

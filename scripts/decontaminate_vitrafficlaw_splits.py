@@ -47,6 +47,20 @@ def _case_map() -> dict[str, dict]:
     return {row["case_id"]: row for row in load_all_cases()}
 
 
+def _dedupe_rows(rows: list[dict]) -> list[dict]:
+    """Keep the first row for each case ID while preserving deterministic order."""
+
+    seen: set[str] = set()
+    unique: list[dict] = []
+    for row in rows:
+        case_id = row["case_id"]
+        if case_id in seen:
+            continue
+        seen.add(case_id)
+        unique.append(row)
+    return unique
+
+
 def _baseline_split_membership(current: dict[str, list[dict]]) -> dict[str, str]:
     """Recover the pre-7.2a train/dev membership once, then persist it."""
     membership: dict[str, str] = {}
@@ -68,7 +82,7 @@ def _split_manifest(splits: dict[str, list[dict]], *, quarantined: set[str]) -> 
     model_splits = {name: rows for name, rows in splits.items() if name in {"train", "dev", "test_source_gold", "quarantine"}}
     manifest = {
         "benchmark_name": "ViTrafficLawBench",
-        "benchmark_version": "0.1",
+        "benchmark_version": "0.2-candidate",
         "split_strategy": "leakage_aware_grouped_stratification_with_source_gold_quarantine",
         "counts": {name: len(rows) for name, rows in model_splits.items()},
         "counts_total": sum(len(rows) for rows in model_splits.values()),
@@ -138,6 +152,8 @@ def _reconcile_review_package(split_map: dict[str, str], original_map: dict[str,
 
 def main() -> int:
     current = load_split_cases()
+    protected_test_path = SPLITS / "test_source_gold.jsonl"
+    protected_test_bytes = protected_test_path.read_bytes() if protected_test_path.exists() else None
     original_map = {row["case_id"]: split for split in ("train", "dev", "test_source_gold", "quarantine") for row in current[split]}
     previous_audit_path = METADATA / "vitrafficlaw_contamination_audit.json"
     previous_audit = json.loads(previous_audit_path.read_text(encoding="utf-8")) if previous_audit_path.exists() else {}
@@ -192,17 +208,41 @@ def main() -> int:
     restored_train = [case_map[case_id] for case_id in sorted(restore_ids) if original_case_split.get(case_id) == "train"]
     restored_dev = [case_map[case_id] for case_id in sorted(restore_ids) if original_case_split.get(case_id) == "dev"]
 
+    # A Layer A rebuild rewrites train/dev but intentionally leaves the
+    # quarantine evidence file in place.  Released IDs can therefore already
+    # be present in the freshly partitioned train/dev lists.  Append only
+    # genuinely absent restorations so this reconciliation remains idempotent
+    # and cannot create duplicate primary-split memberships.
+    train_rows = [row for row in current["train"] if row["case_id"] not in quarantine_ids]
+    train_ids = {row["case_id"] for row in train_rows}
+    train_rows.extend(row for row in restored_train if row["case_id"] not in train_ids)
+    dev_rows = [row for row in current["dev"] if row["case_id"] not in quarantine_ids]
+    dev_ids = {row["case_id"] for row in dev_rows}
+    dev_rows.extend(row for row in restored_dev if row["case_id"] not in dev_ids)
     next_splits = {
-        "train": [row for row in current["train"] if row["case_id"] not in quarantine_ids] + restored_train,
-        "dev": [row for row in current["dev"] if row["case_id"] not in quarantine_ids] + restored_dev,
-        "test_source_gold": list(current["test_source_gold"]),
+        "train": _dedupe_rows(train_rows),
+        "dev": _dedupe_rows(dev_rows),
+        "test_source_gold": _dedupe_rows(list(current["test_source_gold"])),
         "quarantine": [
             {**case_map[case_id], "split": "quarantine", "quarantine_reason": "source_gold_contamination"}
             for case_id in sorted(quarantine_ids)
         ],
     }
     for name, rows in next_splits.items():
-        write_jsonl(SPLITS / f"{name}.jsonl", rows)
+        target = SPLITS / f"{name}.jsonl"
+        if name == "test_source_gold" and protected_test_bytes is not None:
+            try:
+                original_ids = [
+                    json.loads(line)["case_id"]
+                    for line in protected_test_bytes.decode("utf-8").splitlines()
+                    if line.strip()
+                ]
+            except (UnicodeDecodeError, json.JSONDecodeError, KeyError):
+                original_ids = []
+            if original_ids == [row["case_id"] for row in rows]:
+                target.write_bytes(protected_test_bytes)
+                continue
+        write_jsonl(target, rows)
 
     corrected_map = {row["case_id"]: split for split in next_splits for row in next_splits[split]}
     _reconcile_review_package(corrected_map, original_map, quarantine_ids)

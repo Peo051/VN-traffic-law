@@ -25,8 +25,8 @@
     },
     "benchmark_version": {
       "type": "string",
-      "const": "0.1",
-      "description": "Benchmark release candidate version"
+      "enum": ["0.1", "0.2-candidate"],
+      "description": "Benchmark release candidate version; Source Gold remains at 0.1 while rebuilt generated cases use 0.2-candidate"
     },
     "case_origin": {
       "type": "string",
@@ -213,6 +213,34 @@
           "type": ["string", "null"]
         },
         "rule_seed_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scenario_quality_status": {
+          "type": ["string", "null"],
+          "enum": ["valid_positive", "valid_negative", "intentional_insufficient", "generation_defect", null]
+        },
+        "scenario_renderer_id": {
+          "type": ["string", "null"]
+        },
+        "renderer_version": {
+          "type": ["string", "null"]
+        },
+        "rendered_fact_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "omitted_material_fact_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "generation_warnings": {
           "type": "array",
           "items": {
             "type": "string"

@@ -93,8 +93,11 @@ def test_scenario_overlap_audit_explicitly_covers_phase71_warnings():
 def test_source_gold_contamination_audit_surfaces_near_duplicates_as_blocking():
     report = audit_source_contamination()
     assert report["test_source_gold_count"] == 74
-    assert report["train_count"] == 615
-    assert report["dev_count"] == 247
+    # Phase 7.3b rebuilds Layer A and decontaminates the derived splits; the
+    # protected Source Gold test split remains 74 while eligible generated
+    # rows are now 625 train / 251 dev.
+    assert report["train_count"] == 625
+    assert report["dev_count"] == 251
     assert report["exact_duplicates"] == []
     assert report["normalized_duplicates"] == []
     assert report["near_identical_count"] == 0

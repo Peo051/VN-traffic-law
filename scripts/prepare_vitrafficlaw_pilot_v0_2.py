@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import sys
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -73,7 +74,16 @@ def main() -> int:
     old_scenarios = {row["review_case_id"]: row.get("scenario", "") for row in old_rows}
     semantic_report = json.loads((ROOT / "metadata/vitrafficlaw_scenario_semantic_completeness_audit.json").read_text(encoding="utf-8"))
     audited = {row["case_id"]: row for row in semantic_report["results"]}
-    candidates = [row for row in cases if row["case_id"] not in old_ids and audited[row["case_id"]]["classification"] != "GENERATION_DEFECT"]
+    # Pilot v0.2 samples the repaired Layer A only.  Source Gold remains an
+    # independent protected test layer and is not silently mixed into the
+    # pre-review pilot pool.
+    candidates = [
+        row
+        for row in cases
+        if row.get("case_origin") == "generated_candidate"
+        and row["case_id"] not in old_ids
+        and audited[row["case_id"]]["classification"] != "GENERATION_DEFECT"
+    ]
     selected: list[dict] = []
     covered: set[str] = set()
     blocked: list[dict] = []
@@ -138,6 +148,22 @@ def main() -> int:
                 covered.update(_categories(row, audited[row["case_id"]]["classification"]))
     selected = selected[:25]
     output_root = ROOT / "benchmark/vitrafficlaw/human_review/pilot_v0.2"
+    # Preserve the Phase 7.3a package as immutable history before replacing
+    # the working path with the post-repair sample.  No reviewer artifact is
+    # deleted or rewritten in-place without an archived copy.
+    archive_root = ROOT / "benchmark/vitrafficlaw/history/pilot_v0.2_pre_repair_draft"
+    if output_root.exists() and not archive_root.exists():
+        for source in output_root.rglob("*"):
+            if source.is_file():
+                destination = archive_root / source.relative_to(output_root)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(source, destination)
+        (archive_root / "STATUS.md").write_text(
+            "# SUPERSEDED_PRE_REPAIR_DRAFT\n\n"
+            "This Pilot v0.2 package was generated before the Phase 7.3b upstream scenario repair. "
+            "It is retained for history only and must not be used for human annotation.\n",
+            encoding="utf-8",
+        )
     for directory in (output_root / "internal", output_root / "reviewer_forms", output_root / "annotations/R01", output_root / "annotations/R02"):
         directory.mkdir(parents=True, exist_ok=True)
     mapping = {}
@@ -174,6 +200,8 @@ def main() -> int:
         "source_gold_protected": True,
         "human_annotations_started": False,
         "selected_semantic_defect_fallbacks": selected_defect_fallback,
+        "status": "READY_FOR_PILOT_V0_2" if len(selected) == 25 and not selected_defect_fallback else "BLOCKED",
+        "pilot_started": False,
     }
     (output_root / "internal" / "sampling_manifest.json").write_text(json.dumps(sample_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     freshness = {

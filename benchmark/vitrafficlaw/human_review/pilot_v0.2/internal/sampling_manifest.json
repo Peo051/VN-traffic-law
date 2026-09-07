@@ -48,7 +48,7 @@
   "coverage_gaps": [],
   "source_gold_protected": true,
   "human_annotations_started": false,
-  "selected_semantic_defect_fallbacks": [
-    "CASE_MULTI_CAR_SPEED_AND_PHONE"
-  ]
+  "selected_semantic_defect_fallbacks": [],
+  "status": "READY_FOR_PILOT_V0_2",
+  "pilot_started": false
 }

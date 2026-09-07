@@ -59,7 +59,7 @@ def main():
     # 3. Write Manifest
     manifest = {
         "benchmark_name": "ViTrafficLawBench",
-        "benchmark_version": "0.1",
+        "benchmark_version": "0.2-candidate",
         "counts": {
             "total_cases": report["total_cases"],
             "generated_candidates": len(candidates),

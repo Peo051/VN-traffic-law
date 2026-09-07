@@ -24,6 +24,105 @@
     "CASE_THRESH_ALCOHOL_BREATH_0_40",
     "CASE_THRESH_ALCOHOL_BREATH_0_401"
   ],
+  "classifications": {
+    "CASE_CONF_ILLEGAL_PARKING": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_CONF_ILLEGAL_STOPPING": {
+      "classification": "SCENARIO_DEFECT",
+      "basis": "cản trở is not treated as ùn tắc without explicit fact"
+    },
+    "CASE_CONF_NO_DRIVER_LICENSE": {
+      "classification": "SOURCE_CONFIRMED",
+      "basis": "scenario explicitly says never licensed; keep license-state distinction"
+    },
+    "CASE_CONF_WRONG_CLASS_LICENSE": {
+      "classification": "SOURCE_CONFIRMED",
+      "basis": "scenario states mismatch; preserve required license-class fields"
+    },
+    "CASE_CONF_WRONG_DIRECTION": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_CONF_WRONG_LANE": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_03": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_04": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_07": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_11": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_12": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_16": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_19": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_CHILD_RESTRAINT_NONCOMPLIANCE_20": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_EXPRESSWAY_EMERGENCY_LANE_MISUSE_02": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02": {
+      "classification": "SOURCE_CONFIRMED",
+      "basis": "pedestrian sanction category A source audit"
+    },
+    "CASE_MISSING_ALCOHOL_COMPLETE": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_MULTI_CAR_LANE_AND_SEATBELT": {
+      "classification": "GUIDELINE_CLARIFICATION",
+      "basis": "per-violation fine/points retained; no aggregate canonical score"
+    },
+    "CASE_SRC_GOLD_GOLD_INSUFFICIENT_FACTS_SPEED": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_TEMP_CHILD_FRONT_2025": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_THRESH_ALCOHOL_BREATH_0_40": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    },
+    "CASE_THRESH_ALCOHOL_BREATH_0_401": {
+      "classification": "UNRESOLVED",
+      "basis": "requires case-specific source confirmation; no independent conclusion recorded"
+    }
+  },
+  "classification_counts": {
+    "SOURCE_CONFIRMED": 3,
+    "SCENARIO_DEFECT": 1,
+    "GUIDELINE_CLARIFICATION": 1,
+    "RULE_KB_DEFECT": 0,
+    "TEMPORAL_DEFECT": 0,
+    "ONTOLOGY_DEFECT": 0,
+    "UNRESOLVED": 17
+  },
   "pedestrian_case": {
     "case_id": "CASE_GEN_VIO_FAIL_YIELD_TO_PEDESTRIAN_02",
     "classification": "A",
@@ -31,9 +130,11 @@
     "scenario_facts": {
       "vehicle_type": "motorcycle",
       "actor_type": "driver",
-      "concept_hint": "vio_fail_yield_to_pedestrian"
+      "concept_hint": "vio_fail_yield_to_pedestrian",
+      "pedestrian_present": true,
+      "yielded_to_pedestrian": false
     },
-    "scenario_text_evidence": "Vào ngày 2025-08-25, trên đường Phạm Văn Đồng, quận Cầu Giấy, thành phố Hà Nội, người điều khiển xe mô tô tay ga không giảm tốc độ và không nhường đường cho người đi bộ đang qua đường tại nơi có vạch kẻ đường dành cho người đi bộ qua đường. Biến thể dữ liệu hiện trường 12-2.",
+    "scenario_text_evidence": "Ngày 2025-08-25, tại đường Lê Lợi, quận Hải Châu, thành phố Đà Nẵng, người điều khiển xe mô tô được kiểm tra trong tình huống giao thông. Biên bản ghi nhận có người đi bộ; không nhường người đi bộ.",
     "normative_provisions": [
       "LAW_36_2024_ART_11_CL_4_PT_A",
       "LAW_36_2024_ART_12_CL_3_PT_A"

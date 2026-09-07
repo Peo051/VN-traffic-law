@@ -49,7 +49,7 @@ def test_conflict_audit_does_not_choose_authority():
     assert report["authority"]["MANUAL_PROVENANCE_DECISION_REQUIRED"] is True
 
 
-def test_semantic_validator_catches_child_fallback_and_allows_intentional_missing():
+def test_semantic_validator_catches_child_fallback_and_rejects_generic_missing():
     child = {
         "case_id": "CASE_CHILD",
         "case_origin": "generated_candidate",
@@ -59,7 +59,10 @@ def test_semantic_validator_catches_child_fallback_and_allows_intentional_missin
     }
     assert audit_case(child)["classification"] == "GENERATION_DEFECT"
     missing = {**child, "case_id": "CASE_CHILD_MISSING", "diagnostic_tags": ["missing_fact_case"], "expected": {"status": "insufficient_facts", "violation_ids": ["VIO_CHILD_RESTRAINT_NONCOMPLIANCE"]}}
-    assert audit_case(missing)["classification"] == "INTENTIONAL_INSUFFICIENT_FACTS"
+    # A missing-fact label does not legitimise the old generic authority
+    # filler; benchmark-eligible cases must carry a meaningful abstention
+    # statement and material context.
+    assert audit_case(missing)["classification"] == "GENERATION_DEFECT"
 
 
 def test_semantic_validator_catches_positive_speed_without_measurement():

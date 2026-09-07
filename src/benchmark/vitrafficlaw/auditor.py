@@ -101,7 +101,11 @@ class BenchmarkAuditor:
         tagged = [tag.removeprefix("family_") for tag in case.diagnostic_tags if tag.startswith("family_")]
         if tagged:
             return tagged[0]
-        for concept_id in self._infer_case_concepts(case):
+        # ``_infer_case_concepts`` returns a set because coverage is
+        # intentionally order-independent.  Sort it here so the fallback
+        # family assignment for multi-violation rows is reproducible across
+        # Python processes (set iteration order is hash-seed dependent).
+        for concept_id in sorted(self._infer_case_concepts(case)):
             family = self.concept_map.get(concept_id, {}).get("family")
             if family:
                 return family
@@ -345,7 +349,7 @@ class BenchmarkAuditor:
         audit_status = "PASS" if all(section["status"] == "PASS" for section in sections) else "FAIL"
 
         return {
-            "benchmark_name": "ViTrafficLawBench", "benchmark_version": "0.1", "total_cases": total_count,
+            "benchmark_name": "ViTrafficLawBench", "benchmark_version": "0.2-candidate", "total_cases": total_count,
             "origin_distribution": origins, "status_distribution": statuses,
             "ontology_coverage": {"total_canonical_concepts": len(self.concepts), "covered_concepts": len(covered), "missing_concepts": [c["violation_id"] for c in self.concepts if concept_rows[c["violation_id"]]["positive"] == 0], "coverage_pct": round(len(covered) / len(self.concepts) * 100, 2)},
             "concept_category_coverage": list(concept_rows.values()), "concept_category_exceptions": category_exceptions,
@@ -364,7 +368,7 @@ class BenchmarkAuditor:
 
     def generate_markdown_report(self, report: Dict[str, Any]) -> str:
         lines = [
-            "# ViTrafficLawBench v0.1 Diagnostic Benchmark Audit Report", "",
+            "# ViTrafficLawBench v0.2 Candidate Benchmark Audit Report", "",
             "## 1. Summary Metrics", f"- **Audit status**: `{report['audit_status']}`", f"- **Total cases**: {report['total_cases']}",
             f"- **Generated candidates (Layer A)**: {report['origin_distribution'].get('generated_candidate', 0)}", f"- **Source-derived Gold (Layer B)**: {report['source_derived_gold_count']}", f"- **Human-reviewed Gold (Layer C)**: {report['human_reviewed_gold_count']} (no human review started)", f"- **Review queue**: {report['review_queue_count']}", "",
             "## 2. Status Distribution", "| Status | Count | Percentage |", "| :--- | ---: | ---: |",

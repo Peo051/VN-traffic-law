@@ -1,9 +1,13 @@
 {
   "previous_version": "0.1-diagnostic",
   "current_candidate_version": "0.2-candidate",
-  "canonical_cases_changed": false,
+  "canonical_cases_changed": true,
   "source_gold_protected": true,
   "human_gold_count": 0,
   "final_benchmark_frozen": false,
-  "readiness": "blocked_pending_upstream_semantic_defect_resolution"
+  "readiness": "ready_for_pilot_v0_2_pending_human_start",
+  "generation_defects": 0,
+  "source_gold_defects_reported_separately": 14,
+  "pilot_v0_2_started": false,
+  "ready_for_full_human_review": false
 }
